@@ -1,0 +1,190 @@
+:root {
+  --bg-color: #050a07;
+  --panel-bg: #0a140e;
+  --neon-green: #00ff66;
+  --dim-green: #008f39;
+  --alert-red: #ff2a55;
+  --cyber-blue: #00e5ff;
+  --font-mono: 'Courier New', Courier, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--neon-green);
+  font-family: var(--font-mono);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 15px;
+}
+
+.crt-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 99;
+}
+
+.terminal-container {
+  width: 100%;
+  max-width: 720px;
+  background: var(--panel-bg);
+  border: 1px solid var(--neon-green);
+  box-shadow: 0 0 20px rgba(0, 255, 102, 0.15);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.terminal-header {
+  border-bottom: 1px dashed var(--dim-green);
+  padding-bottom: 10px;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--cyber-blue);
+  margin-bottom: 8px;
+}
+
+.blink {
+  color: var(--alert-red);
+  animation: blinker 1.2s linear infinite;
+}
+
+@keyframes blinker { 50% { opacity: 0; } }
+
+h1 {
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #88b89b;
+  margin-top: 4px;
+}
+
+.chat-box {
+  height: 360px;
+  overflow-y: auto;
+  border: 1px solid var(--dim-green);
+  background: #030705;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msg {
+  line-height: 1.4;
+  font-size: 0.95rem;
+  word-wrap: break-word;
+}
+
+.msg.system { color: var(--cyber-blue); font-size: 0.85rem; }
+.msg.user { color: #ffffff; }
+.msg.user::before { content: "[KAMU]: "; color: var(--neon-green); font-weight: bold; }
+.msg.target { color: #a8ffcb; }
+.msg.target::before { content: "[SUBJEK]: "; color: var(--alert-red); font-weight: bold; }
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--dim-green);
+  padding: 8px 12px;
+  background: #030705;
+}
+
+.prompt { color: var(--neon-green); font-weight: bold; }
+
+input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+button {
+  background: transparent;
+  border: 1px solid var(--neon-green);
+  color: var(--neon-green);
+  font-family: var(--font-mono);
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--neon-green);
+  color: #000;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.verdict-panel {
+  border-top: 1px dashed var(--dim-green);
+  padding-top: 12px;
+  text-align: center;
+}
+
+.verdict-title {
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+  color: #88b89b;
+}
+
+.verdict-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.btn-human { border-color: var(--cyber-blue); color: var(--cyber-blue); }
+.btn-human:hover { background: var(--cyber-blue); color: #000; }
+
+.btn-ai { border-color: var(--alert-red); color: var(--alert-red); }
+.btn-ai:hover { background: var(--alert-red); color: #000; }
+
+.modal {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+  background: var(--panel-bg);
+  border: 2px solid var(--neon-green);
+  padding: 30px;
+  max-width: 450px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
