@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAIH // HACKER TURING TEST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt-overlay"></div>
+  <div class="terminal-container">
+    <header class="terminal-header">
+      <div class="status-bar">
+        <span class="blink">● LIVE</span>
+        <span>NODE: SAIH-NET-ID</span>
+        <span id="timer">02:00</span>
+      </div>
+      <h1>[ SAIH_TURING_PROTOCOL v2.6 ]</h1>
+      <p class="subtitle">Deteksi entitas di balik layar. Apakah target MANUSIA atau AI?</p>
+    </header>
+
+    <main id="chat-box" class="chat-box">
+      <div class="msg system">
+        &gt; Koneksi terenkripsi berhasil dibangun...<br>
+        &gt; Kamu terhubung dengan subjek acak. Ajukan pertanyaan untuk mengujinya.<br>
+        &gt; Waktu investigasi: 2 menit.
+      </div>
+    </main>
+
+    <form id="chat-form" class="input-area">
+      <span class="prompt">root@saih:~#</span>
+      <input type="text" id="user-input" placeholder="Ketik pesan interogasi..." autocomplete="off" required />
+      <button type="submit" id="send-btn">KIRIM</button>
+    </form>
+
+    <section class="verdict-panel" id="verdict-panel">
+      <p class="verdict-title">// KESIMPULAN INVESTIGASI:</p>
+      <div class="verdict-buttons">
+        <button type="button" class="btn-human" onclick="submitVerdict('HUMAN')">[ TEBAK: MANUSIA ]</button>
+        <button type="button" class="btn-ai" onclick="submitVerdict('AI')">[ TEBAK: AI / BOT ]</button>
+      </div>
+    </section>
+
+    <div id="result-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2 id="result-title">HASIL ANALISIS</h2>
+        <p id="result-desc"></p>
+        <button onclick="resetGame()" class="btn-restart">[ REBOOT SESI BARU ]</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
