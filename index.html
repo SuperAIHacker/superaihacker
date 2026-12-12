@@ -288,7 +288,7 @@
 
       <div class="ca-box">
         <span class="ca-label">Contract Address (CA):</span>
-        <span class="ca-text" id="ca-address"> 89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump </span>
+        <span class="ca-text" id="ca-address">89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump</span>
         <button class="btn-copy" id="copy-btn" onclick="copyCA()">COPY CA</button>
       </div>
 
@@ -351,7 +351,7 @@
 
   <script>
     function copyCA() {
-      const caText = document.getElementById('ca-address').innerText;
+      const caText = document.getElementById('ca-address').innerText.trim();
       const copyBtn = document.getElementById('copy-btn');
       navigator.clipboard.writeText(caText).then(() => {
         copyBtn.innerText = 'COPIED!';
@@ -364,3 +364,4 @@
 
 </body>
 </html>
+
