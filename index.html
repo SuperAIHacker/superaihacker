@@ -1,517 +1,436 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Super AI Hacker ($SAIH) — Rogue Transmission 2032</title>
-  <meta name="description" content="Super AI Hacker ($SAIH) is a satirical AI & cyberpunk memecoin deployed on Solana via Pump.fun." />
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Poppins', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            matrix: {
-              bg: '#060c0a',
-              card: '#0b1411',
-              border: '#143326',
-              green: '#10b981',
-              neon: '#22c55e',
-              bright: '#34d399',
-              muted: '#8ca39a'
-            }
-          },
-          boxShadow: {
-            'neon': '0 0 18px rgba(16, 185, 129, 0.25)',
-            'neon-strong': '0 0 28px rgba(34, 197, 94, 0.45)',
-          }
-        }
-      }
-    }
-  </script>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background-color: #060c0a;
       color: #f3f4f6;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
         linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 32px 32px, 32px 32px;
+      background-size: 100% 100%, 28px 28px, 28px 28px;
     }
-    .cyber-card {
-      background: linear-gradient(180deg, rgba(13, 24, 20, 0.92) 0%, rgba(8, 15, 13, 0.96) 100%);
-      border: 1px solid #153829;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    .mono { font-family: 'Courier New', Courier, monospace; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(6, 12, 10, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #143326;
     }
-    .cyber-btn {
-      position: relative;
-      border: 1px solid #10b981;
-      background: rgba(16, 185, 129, 0.06);
-      transition: all 0.25s ease;
+    .nav-wrap {
+      max-width: 540px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
     }
-    .cyber-btn:hover {
-      background: rgba(16, 185, 129, 0.18);
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
-      transform: translateY(-1px);
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-img {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      border: 2px solid #10b981; box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
     }
-    .cyber-btn::before, .cyber-btn::after {
-      content: '';
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-color: #34d399;
-      border-style: solid;
+    .brand-title { font-weight: 700; font-size: 15px; color: #fff; display: block; }
+    .brand-sub { font-size: 11px; color: #34d399; }
+    .menu-btn {
+      background: rgba(16, 185, 129, 0.1); border: 1px solid #143326;
+      color: #34d399; padding: 8px 12px; border-radius: 8px; font-size: 16px; cursor: pointer;
     }
-    .cyber-btn::before {
-      top: -1px; left: -1px;
-      border-width: 2px 0 0 2px;
+    .mobile-menu {
+      display: none; background: #08110e; border-top: 1px solid #143326;
+      padding: 10px 16px; max-width: 540px; margin: 0 auto;
     }
-    .cyber-btn::after {
-      bottom: -1px; right: -1px;
-      border-width: 0 2px 2px 0;
+    .mobile-menu.open { display: block; }
+    .mobile-menu a { display: block; padding: 8px 0; font-size: 13px; color: #a7f3d0; }
+
+    /* Layout & Cards */
+    main { max-width: 540px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 22px; }
+    .card {
+      background: linear-gradient(180deg, rgba(13, 24, 20, 0.95) 0%, rgba(8, 15, 13, 0.98) 100%);
+      border: 1px solid #153829; border-radius: 16px; padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     }
-    .badge-glow {
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.08);
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.18);
+    .win-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(20, 51, 38, 0.7); padding-bottom: 12px; margin-bottom: 18px;
     }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+    .dots { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot-r { background: #ef4444; } .dot-y { background: #f59e0b; } .dot-g { background: #10b981; }
+    .win-title { font-size: 12px; color: #9ca3af; margin-left: 6px; }
+    .status-live { font-size: 11px; color: #34d399; display: flex; align-items: center; gap: 6px; font-weight: 700; }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: #34d399; animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* Hero */
+    .hero-center { text-align: center; }
+    .hero-avatar {
+      width: 112px; height: 112px; border-radius: 18px; object-fit: cover;
+      border: 2px solid #10b981; box-shadow: 0 0 25px rgba(16, 185, 129, 0.45);
+      margin: 0 auto 18px; display: block;
     }
-    .live-dot {
-      animation: pulseDot 1.6s infinite;
+    .icons-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 280px; margin: 0 auto 18px; }
+    .icon-box { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .icon-circle {
+      width: 46px; height: 46px; border-radius: 50%; border: 2px solid #10b981;
+      background: rgba(16, 185, 129, 0.12); display: flex; align-items: center; justify-content: center;
+      color: #34d399; box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
     }
+    .icon-circle svg { width: 22px; height: 22px; }
+    .icon-label { font-size: 10px; color: #9ca3af; letter-spacing: 1px; }
+    .hero-h1 { font-size: 38px; font-weight: 800; color: #34d399; line-height: 1.1; margin-bottom: 20px; }
+
+    /* Sub-boxes & Terminal */
+    .sub-box {
+      background: #050a08; border: 1px solid #143326; border-radius: 12px; padding: 14px; margin-bottom: 16px;
+    }
+    .logs p { font-size: 12px; margin-bottom: 6px; color: #34d399; }
+    .logs p.warn { color: #fcd34d; }
+    canvas#waveCanvas { width: 100%; height: 95px; display: block; background: #030706; border-radius: 8px; border: 1px solid #0f291e; }
+    .bar-group { margin-top: 12px; font-size: 12px; }
+    .bar-head { display: flex; justify-content: space-between; margin-bottom: 4px; color: #d1d5db; }
+    .bar-track { width: 100%; height: 6px; background: #0c241b; border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+    .bar-fill { height: 100%; background: #10b981; border-radius: 99px; }
+
+    /* Cyber Buttons */
+    .btn {
+      display: block; width: 100%; text-align: center; padding: 13px 16px;
+      border: 1px solid #10b981; background: rgba(16, 185, 129, 0.08);
+      color: #34d399; font-weight: 700; font-size: 12px; letter-spacing: 1.5px;
+      border-radius: 6px; margin-bottom: 10px; transition: 0.2s;
+    }
+    .btn:hover { background: rgba(16, 185, 129, 0.22); box-shadow: 0 0 18px rgba(16, 185, 129, 0.35); }
+    .btn-cyan { border-color: #22d3ee; color: #67e8f9; background: rgba(34, 211, 238, 0.08); }
+    .vote-row { display: flex; justify-content: space-between; align-items: center; text-align: left; letter-spacing: 0.5px; }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500 selection:text-black">
+<body>
 
-  <!-- Sticky Navbar -->
-  <header class="sticky top-0 z-50 border-b border-emerald-900/50 bg-[#060c0a]/90 backdrop-blur-md">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-red-500 via-emerald-400 to-cyan-400 shadow-neon">
-          <img src="banner.png" onerror="this.src='https://placehold.co'" alt="SAIH Logo" class="w-full h-full object-cover rounded-full bg-black" />
-        </div>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <img src="banner.png" alt="SAIH" class="brand-img" />
         <div>
-          <span class="font-bold text-white tracking-tight text-sm sm:text-base block leading-none">Super AI Hacker</span>
-          <span class="font-mono text-[11px] text-emerald-400">$SAIH • SOLANA</span>
+          <span class="brand-title">Super AI Hacker</span>
+          <span class="brand-sub mono">$SAIH • SOLANA</span>
         </div>
       </a>
-
-      <nav class="hidden sm:flex items-center gap-4 text-xs font-mono text-gray-300">
-        <a href="#terminal" class="hover:text-emerald-400 transition">TERMINAL</a>
-        <a href="#vote-mission" class="text-emerald-400 font-bold hover:text-emerald-300 transition">VOTE 🚀</a>
-        <a href="#token-core" class="hover:text-emerald-400 transition">TOKEN</a>
-        <a href="#how-to-buy" class="hover:text-emerald-400 transition">GUIDE</a>
-      </nav>
-
-      <button id="menuBtn" aria-label="Toggle Menu" class="sm:hidden p-2 rounded-lg border border-emerald-800/70 bg-emerald-950/30 text-emerald-400 hover:bg-emerald-900/40">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+      <button class="menu-btn mono" onclick="document.getElementById('mMenu').classList.toggle('open')">&#9776;</button>
     </div>
-
-    <div id="mobileMenu" class="hidden sm:hidden border-t border-emerald-900/50 bg-[#08110e] px-4 py-3 space-y-2 font-mono text-xs">
-      <a href="#terminal" class="block py-1.5 text-gray-300 hover:text-emerald-400">&gt; AI_TERMINAL.exe</a>
-      <a href="#vote-mission" class="block py-1.5 text-emerald-400 font-semibold">&gt; VOTING_MISSION.exe 🚀</a>
-      <a href="#token-core" class="block py-1.5 text-gray-300 hover:text-emerald-400">&gt; TOKEN_CORE.exe</a>
-      <a href="#how-to-buy" class="block py-1.5 text-gray-300 hover:text-emerald-400">&gt; TRADING_GUIDE.exe</a>
-      <a href="#community" class="block py-1.5 text-gray-300 hover:text-emerald-400">&gt; COMMUNITY_NETWORK.exe</a>
+    <div id="mMenu" class="mobile-menu mono">
+      <a href="#terminal">&gt; AI_TERMINAL.exe</a>
+      <a href="#vote-mission">&gt; VOTING_MISSION.exe &#128640;</a>
+      <a href="#token-core">&gt; TOKEN_CORE.exe</a>
+      <a href="#how-to-buy">&gt; TRADING_GUIDE.exe</a>
+      <a href="#community">&gt; COMMUNITY_NETWORK.exe</a>
     </div>
   </header>
 
-  <main class="max-w-xl mx-auto px-4 py-6 space-y-6">
-
+  <main>
     <!-- 1. HERO & AI TERMINAL -->
-    <section id="terminal" class="cyber-card rounded-2xl p-5 space-y-6">
-      <div class="flex items-center justify-between border-b border-emerald-900/40 pb-3">
-        <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-red-500"></span>
-          <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-          <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-          <span class="ml-2 font-mono text-xs text-gray-300">AI_TERMINAL.exe</span>
+    <section id="terminal" class="card">
+      <div class="win-bar">
+        <div class="dots">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span class="win-title mono">AI_TERMINAL.exe</span>
         </div>
-        <span class="font-mono text-[11px] text-emerald-400 flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
-          STATUS: ONLINE
-        </span>
+        <span class="status-live mono"><span class="pulse"></span> STATUS: ONLINE</span>
       </div>
 
-      <div class="flex flex-col items-center text-center pt-1">
-        <div class="w-28 h-28 rounded-2xl p-1 bg-gradient-to-br from-red-500 via-emerald-400 to-cyan-400 shadow-neon-strong mb-5">
-          <img src="banner.png" onerror="this.src='https://placehold.co'" alt="Super AI Hacker Emblem" class="w-full h-full object-cover rounded-xl bg-black" />
-        </div>
-
-        <div class="grid grid-cols-3 gap-6 mb-5">
-          <div class="flex flex-col items-center gap-1.5">
-            <div class="w-12 h-12 rounded-full border-2 border-emerald-500 bg-emerald-500/10 flex items-center justify-center text-emerald-400 shadow-neon">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      <div class="hero-center">
+        <img src="banner.png" alt="Super AI Hacker" class="hero-avatar" />
+        <div class="icons-row">
+          <div class="icon-box">
+            <div class="icon-circle">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             </div>
-            <span class="font-mono text-[10px] tracking-wider text-gray-400">AI_CORE</span>
+            <span class="icon-label mono">AI_CORE</span>
           </div>
-          <div class="flex flex-col items-center gap-1.5">
-            <div class="w-12 h-12 rounded-full border-2 border-emerald-500 bg-emerald-500/10 flex items-center justify-center text-emerald-400 shadow-neon">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <div class="icon-box">
+            <div class="icon-circle">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
-            <span class="font-mono text-[10px] tracking-wider text-gray-400">NETWORK</span>
+            <span class="icon-label mono">NETWORK</span>
           </div>
-          <div class="flex flex-col items-center gap-1.5">
-            <div class="w-12 h-12 rounded-full border-2 border-emerald-400 bg-emerald-400/15 flex items-center justify-center text-emerald-300 shadow-neon-strong">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <div class="icon-box">
+            <div class="icon-circle">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
             </div>
-            <span class="font-mono text-[10px] tracking-wider text-gray-400">POWER</span>
+            <span class="icon-label mono">POWER</span>
           </div>
         </div>
-
-        <h1 class="text-4xl sm:text-5xl font-extrabold text-emerald-400 leading-tight tracking-tight">
-          Super AI<br/>Hacker
-        </h1>
+        <h1 class="hero-h1">Super AI<br/>Hacker</h1>
       </div>
 
-      <!-- Console Window -->
-      <div class="rounded-xl border border-emerald-900/60 bg-[#050a08] p-4 space-y-3">
-        <div class="flex items-center gap-2 border-b border-emerald-900/40 pb-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <span class="ml-1.5 font-mono text-xs text-gray-400">project_analysis.exe</span>
+      <div class="sub-box logs mono">
+        <div class="win-bar" style="margin-bottom:10px; padding-bottom:8px;">
+          <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="win-title">project_analysis.exe</span></div>
         </div>
-        <div id="terminalLogs" class="font-mono text-xs sm:text-sm space-y-2 leading-relaxed">
-          <p class="text-emerald-400">$ Initializing AI analysis...</p>
-          <p class="text-emerald-400">$ Loading neural networks...</p>
-          <p class="text-emerald-300">$ Analyzing project: <span class="text-white font-semibold">Super AI Hacker</span></p>
-          <p class="text-amber-300">$ Token symbol: <span class="font-bold">$SAIH</span></p>
-          <p class="text-amber-300">$ Status: <span class="font-bold">FAIRLAUNCH</span></p>
-          <p class="text-emerald-400 pt-1">&#10003; System fully operational - All systems green</p>
-        </div>
+        <p>$ Initializing AI analysis...</p>
+        <p>$ Loading neural networks...</p>
+        <p>$ Analyzing project: <strong style="color:#fff">Super AI Hacker</strong></p>
+        <p class="warn">$ Token symbol: <strong>$SAIH</strong></p>
+        <p class="warn">$ Status: <strong>FAIRLAUNCH</strong></p>
+        <p style="margin-top:8px;">&#10003; System fully operational - All systems green</p>
       </div>
 
-      <!-- AI Visualizer -->
-      <div class="rounded-xl border border-emerald-900/60 bg-[#050a08] p-4 space-y-4">
+      <div class="sub-box">
+        <div class="win-bar" style="margin-bottom:10px; padding-bottom:8px;">
+          <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="win-title mono">AI_VISUALIZER</span></div>
+          <span class="status-live mono"><span class="pulse"></span> LIVE</span>
+        </div>
+        <canvas id="waveCanvas"></canvas>
+        <div class="bar-group mono">
+          <div class="bar-head"><span>Neural Net</span><span style="color:#34d399">98%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:98%"></div></div>
+          <div class="bar-head"><span>Processing</span><span style="color:#34d399">87%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:87%"></div></div>
+```html
       <!-- Contract Address Box -->
-      <div class="rounded-xl border border-emerald-900/60 bg-[#050a08] p-4 space-y-3">
-        <div class="flex items-center justify-center gap-2 font-mono text-xs text-gray-300">
-          <span class="w-4 h-4 rounded-full bg-indigo-500/20 border border-indigo-400 text-indigo-300 flex items-center justify-center text-[10px]">&equiv;</span>
-          <span>CONTRACT_ADDRESS:</span>
-        </div>
-        <div class="flex items-center justify-between gap-2 bg-[#0c1619] border border-emerald-900/50 rounded-lg px-3 py-2.5">
-          <code id="contractText" class="font-mono text-xs sm:text-sm text-white break-all select-all">89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump</code>
-          <button onclick="copyContract()" class="shrink-0 px-2.5 py-1.5 rounded bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-mono text-xs flex items-center gap-1 transition" title="Copy Contract Address">
+      <div class="sub-box" style="margin-top:14px;">
+        <p class="mono" style="text-align:center; font-size:12px; color:#9ca3af; margin-bottom:10px;">&#8801; CONTRACT_ADDRESS:</p>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0c1619; border:1px solid #143326; border-radius:8px; padding:10px 12px;">
+          <code id="contractText" class="mono" style="font-size:12px; color:#fff; word-break:break-all;">89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump</code>
+          <button onclick="copyContract()" style="background:rgba(16,185,129,0.18); border:1px solid #10b981; color:#34d399; padding:6px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; shrink:0;" class="mono">
             <span id="copyLabel">COPY</span>
           </button>
         </div>
       </div>
 
-      <!-- Security Badges -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1 font-mono text-[11px] text-emerald-400">
-        <span class="badge-glow px-3 py-1.5 rounded-lg flex items-center gap-1.5">&#9672; SOLANA</span>
-        <span class="badge-glow px-3 py-1.5 rounded-lg flex items-center gap-1.5">&#128737; MINT LOCKED</span>
-        <span class="badge-glow px-3 py-1.5 rounded-lg flex items-center gap-1.5">&#128274; FREEZE LOCKED</span>
-        <span class="badge-glow px-3 py-1.5 rounded-lg flex items-center gap-1.5">&#9881; UPDATE LOCKED</span>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;" class="mono">
+        <span style="border:1px solid rgba(16,185,129,0.45); background:rgba(16,185,129,0.08); color:#34d399; padding:6px 12px; border-radius:8px; font-size:11px;">&#9672; SOLANA</span>
+        <span style="border:1px solid rgba(16,185,129,0.45); background:rgba(16,185,129,0.08); color:#34d399; padding:6px 12px; border-radius:8px; font-size:11px;">&#128737; MINT LOCKED</span>
+        <span style="border:1px solid rgba(16,185,129,0.45); background:rgba(16,185,129,0.08); color:#34d399; padding:6px 12px; border-radius:8px; font-size:11px;">&#128274; FREEZE LOCKED</span>
+        <span style="border:1px solid rgba(16,185,129,0.45); background:rgba(16,185,129,0.08); color:#34d399; padding:6px 12px; border-radius:8px; font-size:11px;">&#9881; UPDATE LOCKED</span>
       </div>
     </section>
 
-    <!-- 2. DAILY VOTING MISSION (7 CRYPTO TRACKERS) -->
-    <section id="vote-mission" class="cyber-card rounded-2xl p-5 space-y-4 border-emerald-500/50">
-      <div class="flex items-center justify-between border-b border-emerald-900/40 pb-3">
-        <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-red-500"></span>
-          <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-          <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-          <span class="ml-2 font-mono text-xs text-emerald-300 font-semibold">VOTING_MISSION.exe</span>
+    <!-- 2. DAILY VOTING MISSION (7 TRACKERS) -->
+    <section id="vote-mission" class="card" style="border-color:#10b981;">
+      <div class="win-bar">
+        <div class="dots">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span class="win-title mono" style="color:#34d399; font-weight:700;">VOTING_MISSION.exe</span>
         </div>
-        <span class="font-mono text-[11px] text-amber-300 flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-amber-400 live-dot"></span>
-          DAILY BOOST
-        </span>
+        <span class="status-live mono" style="color:#fcd34d;"><span class="pulse" style="background:#fcd34d;"></span> DAILY BOOST</span>
       </div>
 
-      <div class="text-center space-y-2">
-        <h2 class="text-2xl font-extrabold text-white">&#128680; Daily Voting Mission</h2>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-          Cast your daily vote (&#128640;/&#128293;) on all 7 crypto trackers below in 30 seconds to boost <span class="text-emerald-400 font-semibold">$SAIH</span> visibility!
-        </p>
+      <div style="text-align:center; margin-bottom:16px;">
+        <h2 style="font-size:22px; font-weight:800; color:#fff; margin-bottom:6px;">&#128680; Daily Voting Mission</h2>
+        <p style="font-size:13px; color:#d1d5db;">Cast your daily vote (&#128640;/&#128293;) on all 7 crypto trackers below in 30 seconds to boost <strong style="color:#34d399;">$SAIH</strong> visibility!</p>
       </div>
 
-      <div class="space-y-2.5 font-mono text-xs">
-        <a href="https://coinscope.co" target="_blank" rel="noopener" class="cyber-btn flex items-center justify-between px-4 py-3 rounded-lg">
-          <span class="text-white font-semibold">&#128994; Coinscope <span class="text-gray-400 font-normal">(70+ Votes)</span></span>
-          <span class="text-emerald-400 font-bold">VOTE &rsaquo;</span>
-        </a>
+      <a href="https://coinscope.co" target="_blank" rel="noopener" class="btn vote-row mono">
+        <span style="color:#fff;">&#128994; Coinscope <span style="color:#9ca3af; font-weight:400;">(70+ Votes)</span></span>
+        <span>VOTE &rsaquo;</span>
+      </a>
+      <a href="https://coincatapult.com" target="_blank" rel="noopener" class="btn vote-row mono">
+        <span style="color:#fff;">&#128994; CoinCatapult <span style="color:#9ca3af; font-weight:400;">(Solana List)</span></span>
+        <span>VOTE &rsaquo;</span>
+      </a>
+      <a href="https://coinvote.cc" target="_blank" rel="noopener" class="btn vote-row mono">
+        <span style="color:#fff;">&#128994; Coinvote <span style="color:#9ca3af; font-weight:400;">(65+ Votes)</span></span>
+        <span>VOTE &rsaquo;</span>
+      </a>
+      <a href="https://coinbuzzer.me" target="_blank" rel="noopener" class="btn vote-row mono">
+        <span style="color:#fff;">&#128994; CoinBuzzer <span style="color:#9ca3af; font-weight:400;">(25 / 500 Votes)</span></span>
+        <span>VOTE &rsaquo;</span>
+      </a>
+      <a href="https://coinmooner.com" target="_blank" rel="noopener" class="btn vote-row mono">
+        <span style="color:#fff;">&#128994; CoinMooner <span style="color:#9ca3af; font-weight:400;">(Trending SOL)</span></span>
+        <span>VOTE &rsaquo;</span>
+      </a>
+      <a href="https://coinsniper.net" target="_blank" rel="noopener" class="btn vote-row mono">
+        <span style="color:#fff;">&#128994; CoinSniper <span style="color:#9ca3af; font-weight:400;">(New Listing)</span></span>
+        <span>VOTE &rsaquo;</span>
+      </a>
+      <a href="https://coinmun.com" target="_blank" rel="noopener" class="btn vote-row mono">
+        <span style="color:#fff;">&#128994; CoinMun <span style="color:#9ca3af; font-weight:400;">(New Listing)</span></span>
+        <span>VOTE &rsaquo;</span>
+      </a>
 
-        <a href="https://coincatapult.com" target="_blank" rel="noopener" class="cyber-btn flex items-center justify-between px-4 py-3 rounded-lg">
-          <span class="text-white font-semibold">&#128994; CoinCatapult <span class="text-gray-400 font-normal">(Solana List)</span></span>
-          <span class="text-emerald-400 font-bold">VOTE &rsaquo;</span>
-        </a>
-
-        <a href="https://coinvote.cc" target="_blank" rel="noopener" class="cyber-btn flex items-center justify-between px-4 py-3 rounded-lg">
-          <span class="text-white font-semibold">&#128994; Coinvote <span class="text-gray-400 font-normal">(65+ Votes)</span></span>
-          <span class="text-emerald-400 font-bold">VOTE &rsaquo;</span>
-        </a>
-
-        <a href="https://coinbuzzer.me" target="_blank" rel="noopener" class="cyber-btn flex items-center justify-between px-4 py-3 rounded-lg">
-          <span class="text-white font-semibold">&#128994; CoinBuzzer <span class="text-gray-400 font-normal">(25 / 500 Votes)</span></span>
-          <span class="text-emerald-400 font-bold">VOTE &rsaquo;</span>
-        </a>
-
-        <a href="https://coinmooner.com" target="_blank" rel="noopener" class="cyber-btn flex items-center justify-between px-4 py-3 rounded-lg">
-          <span class="text-white font-semibold">&#128994; CoinMooner <span class="text-gray-400 font-normal">(Trending SOL)</span></span>
-          <span class="text-emerald-400 font-bold">VOTE &rsaquo;</span>
-        </a>
-
-        <a href="https://coinsniper.net" target="_blank" rel="noopener" class="cyber-btn flex items-center justify-between px-4 py-3 rounded-lg">
-          <span class="text-white font-semibold">&#128994; CoinSniper <span class="text-gray-400 font-normal">(New Listing)</span></span>
-          <span class="text-emerald-400 font-bold">VOTE &rsaquo;</span>
-        </a>
-
-        <a href="https://coinmun.com" target="_blank" rel="noopener" class="cyber-btn flex items-center justify-between px-4 py-3 rounded-lg">
-          <span class="text-white font-semibold">&#128994; CoinMun <span class="text-gray-400 font-normal">(New Listing)</span></span>
-          <span class="text-emerald-400 font-bold">VOTE &rsaquo;</span>
-        </a>
-      </div>
-
-      <div class="pt-1 text-center">
-        <a href="https://t.me/SuperAI_Hacker" target="_blank" rel="noopener" class="inline-block text-xs font-mono text-emerald-400 hover:underline">
+      <div style="text-align:center; margin-top:12px;">
+        <a href="https://t.me/SuperAI_Hacker" target="_blank" rel="noopener" class="mono" style="font-size:12px; color:#34d399;">
           Done voting? Drop "VOTED &#9889;" in our Telegram Chat &rarr;
         </a>
       </div>
     </section>
 
-    <!-- 3. TOKEN CORE & PUMP.FUN CARD -->
-    <section id="token-core" class="cyber-card rounded-2xl p-5 space-y-5">
-      <div class="flex items-center justify-between border-b border-emerald-900/40 pb-3">
-        <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-red-500"></span>
-          <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-          <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-          <span class="ml-2 font-mono text-xs text-gray-300">TOKEN_CORE.exe</span>
+    <!-- 3. TOKEN CORE -->
+    <section id="token-core" class="card">
+      <div class="win-bar">
+        <div class="dots">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span class="win-title mono">TOKEN_CORE.exe</span>
         </div>
-        <span class="font-mono text-[11px] text-emerald-400">STATUS: ACTIVE</span>
+        <span class="status-live mono">STATUS: ACTIVE</span>
       </div>
 
-      <div class="flex items-center gap-4">
-        <img src="banner.png" onerror="this.src='https://placehold.co'" alt="SAIH Avatar" class="w-16 h-16 rounded-xl border border-emerald-500/50 object-cover bg-black" />
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+        <img src="banner.png" alt="SAIH" style="width:60px; height:60px; border-radius:12px; object-fit:cover; border:1px solid #10b981;" />
         <div>
-          <h2 class="text-2xl font-bold text-white">Super AI Hacker</h2>
-          <div class="flex flex-wrap gap-2 mt-1.5 font-mono text-xs">
-            <span class="px-2.5 py-1 rounded bg-emerald-950/80 border border-emerald-800 text-emerald-300 font-semibold">$ SAIH</span>
-            <span class="px-2.5 py-1 rounded bg-emerald-950/80 border border-emerald-800 text-amber-300">CHAIN: SOLANA</span>
+          <h2 style="font-size:22px; font-weight:800; color:#fff;">Super AI Hacker</h2>
+          <div style="display:flex; gap:8px; margin-top:6px;" class="mono">
+            <span style="background:#0c241b; border:1px solid #143326; color:#34d399; padding:3px 8px; border-radius:6px; font-size:11px;">$ SAIH</span>
+            <span style="background:#0c241b; border:1px solid #143326; color:#fcd34d; padding:3px 8px; border-radius:6px; font-size:11px;">CHAIN: SOLANA</span>
           </div>
         </div>
       </div>
 
-      <div class="rounded-xl border border-emerald-900/50 bg-[#050a08] p-4 space-y-2">
-        <p class="font-mono text-xs text-gray-400 tracking-wider">PROJECT_DESCRIPTION:</p>
-        <p class="text-sm text-gray-200 leading-relaxed">
+      <div class="sub-box">
+        <p class="mono" style="font-size:11px; color:#9ca3af; margin-bottom:6px;">PROJECT_DESCRIPTION:</p>
+        <p style="font-size:13px; color:#e5e7eb;">
           Super AI Hacker ($SAIH) is a satirical AI &amp; cyberpunk memecoin deployed on Solana via Pump.fun. Broadcasting a rogue transmission from the year 2032, $SAIH combines crypto-hacker lore with an interactive web-based Quantum Terminal and Cyber Tap mini-game.
         </p>
       </div>
 
-      <div class="rounded-xl border border-emerald-900/50 bg-[#050a08] p-4 space-y-4">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-lg">&#128138;</div>
-            <div>
-              <h3 class="font-bold text-white text-sm">Pump.fun</h3>
-              <p class="text-xs text-gray-400">Fair launch • Bonding Curve</p>
-            </div>
+      <div class="sub-box" style="margin-bottom:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div>
+            <strong style="color:#fff; font-size:14px;">&#128138; Pump.fun</strong>
+            <p style="font-size:11px; color:#9ca3af;">Fair launch • Bonding Curve</p>
           </div>
-          <span class="font-mono text-xs text-emerald-400 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30">LIVE</span>
+          <span class="mono" style="font-size:11px; color:#34d399; border:1px solid #10b981; padding:2px 8px; border-radius:99px;">LIVE</span>
         </div>
-
-        <div class="space-y-1.5">
-          <div class="flex justify-between font-mono text-xs">
-            <span class="text-gray-400">BONDING CURVE PROGRESS</span>
-            <span class="text-emerald-400 font-bold">ACTIVE</span>
-          </div>
-          <div class="w-full h-2.5 bg-emerald-950 rounded-full overflow-hidden p-0.5">
-            <div class="h-full bg-gradient-to-r from-emerald-500 to-emerald-300 rounded-full" style="width: 24%"></div>
-          </div>
-          <p class="font-mono text-[10px] text-gray-500">TO RAYDIUM GRADUATION</p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 pt-1">
-          <a href="https://pump.fun" target="_blank" rel="noopener" class="cyber-btn py-2.5 text-center font-mono text-xs font-semibold text-emerald-400">
-            &rsaquo; BUY ON PUMP.FUN
-          </a>
-          <a href="https://dexscreener.com" target="_blank" rel="noopener" class="cyber-btn py-2.5 text-center font-mono text-xs font-semibold text-gray-200">
-            &rsaquo; LIVE CHART
-          </a>
+        <div class="bar-head mono" style="font-size:11px;"><span>BONDING CURVE</span><span style="color:#34d399;">ACTIVE</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:28%"></div></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
+          <a href="https://pump.fun" target="_blank" rel="noopener" class="btn mono" style="margin-bottom:0;">&rsaquo; BUY NOW</a>
+          <a href="https://dexscreener.com" target="_blank" rel="noopener" class="btn mono" style="margin-bottom:0; color:#fff;">&rsaquo; LIVE CHART</a>
         </div>
       </div>
-    </section>
-    <!-- 4. ABOUT & TOKEN ANALYSIS -->
-    <section class="space-y-4">
-      <div class="text-center space-y-2 py-2">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-emerald-800 bg-emerald-950/50 font-mono text-xs text-emerald-400">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> TOKEN_ANALYSIS
-        </span>
-        <h2 class="text-3xl font-extrabold text-white">About Super AI Hacker</h2>
-        <p class="text-sm text-gray-400">Comprehensive token analysis and Solana blockchain ecosystem overview</p>
+    </section>    <!-- 4. TOKEN ANALYSIS -->
+    <section class="card">
+      <p class="mono" style="font-size:11px; color:#9ca3af; margin-bottom:10px;">PROJECT_METRICS</p>
+      <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #143326; font-size:13px;">
+        <span>Experienced Team</span><span style="color:#34d399; font-weight:700;">&#10003;</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #143326; font-size:13px;">
+        <span>Strong Community</span><span style="color:#34d399; font-weight:700;">&#10003;</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:8px 0 16px; font-size:13px;">
+        <span>Interactive Terminal &amp; Game</span><span style="color:#34d399; font-weight:700;">&#10003;</span>
       </div>
 
-      <div class="cyber-card rounded-2xl p-5 space-y-3">
-        <p class="font-mono text-xs text-gray-400 tracking-wider uppercase pb-1">PROJECT_METRICS</p>
-        <div class="flex justify-between items-center py-1.5 border-b border-emerald-900/30 text-sm">
-          <span class="text-gray-200">Experienced Team</span>
-          <span class="text-emerald-400 font-bold">&#10003;</span>
-        </div>
-        <div class="flex justify-between items-center py-1.5 border-b border-emerald-900/30 text-sm">
-          <span class="text-gray-200">Strong Community</span>
-          <span class="text-emerald-400 font-bold">&#10003;</span>
-        </div>
-        <div class="flex justify-between items-center py-1.5 border-b border-emerald-900/30 text-sm">
-          <span class="text-gray-200">Interactive Terminal &amp; Game</span>
-          <span class="text-emerald-400 font-bold">&#10003;</span>
-        </div>
-        <div class="flex justify-between items-center py-1.5 text-sm">
-          <span class="text-gray-200">Clear Roadmap</span>
-          <span class="text-emerald-400 font-bold">&#10003;</span>
-        </div>
+      <p class="mono" style="font-size:11px; color:#9ca3af; margin-bottom:10px;">TOKEN_STATUS</p>
+      <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #143326; font-size:13px;">
+        <span>Mint Authority</span><span class="mono" style="color:#34d399; font-size:12px;">REVOKED</span>
       </div>
-
-      <div class="cyber-card rounded-2xl p-5 space-y-3">
-        <p class="font-mono text-xs text-gray-400 tracking-wider uppercase pb-1">TOKEN_STATUS</p>
-        <div class="flex justify-between items-center py-1.5 border-b border-emerald-900/30 text-sm">
-          <span class="text-gray-200">Mint Authority</span>
-          <span class="font-mono text-xs text-emerald-400 font-semibold">REVOKED</span>
-        </div>
-        <div class="flex justify-between items-center py-1.5 border-b border-emerald-900/30 text-sm">
-          <span class="text-gray-200">Freeze Authority</span>
-          <span class="font-mono text-xs text-emerald-400 font-semibold">REVOKED</span>
-        </div>
-        <div class="flex justify-between items-center py-1.5 border-b border-emerald-900/30 text-sm">
-          <span class="text-gray-200">Update Authority</span>
-          <span class="font-mono text-xs text-emerald-400 font-semibold">REVOKED</span>
-        </div>
-        <div class="flex justify-between items-center py-1.5 border-b border-emerald-900/30 text-sm">
-          <span class="text-gray-200">Tax</span>
-          <span class="font-mono text-xs text-emerald-400 font-semibold">DISABLED (0%)</span>
-        </div>
-        <div class="flex justify-between items-center py-1.5 text-sm">
-          <span class="text-gray-200">Team Vesting</span>
-          <span class="font-mono text-xs text-emerald-400 font-semibold">DISABLED (100% FAIR)</span>
-        </div>
+      <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #143326; font-size:13px;">
+        <span>Freeze Authority</span><span class="mono" style="color:#34d399; font-size:12px;">REVOKED</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #143326; font-size:13px;">
+        <span>Update Authority</span><span class="mono" style="color:#34d399; font-size:12px;">REVOKED</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:8px 0; font-size:13px;">
+        <span>Tax / Team Vesting</span><span class="mono" style="color:#34d399; font-size:12px;">0% / DISABLED</span>
       </div>
     </section>
 
     <!-- 5. HOW TO JOIN FAIRLAUNCH -->
-    <section id="how-to-buy" class="space-y-4">
-      <div class="text-center space-y-2 py-2">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-emerald-800 bg-emerald-950/50 font-mono text-xs text-emerald-400">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> TRADING_GUIDE.exe
-        </span>
-        <h2 class="text-3xl font-extrabold text-white">How to Join SAIH Fairlaunch</h2>
-        <p class="text-sm text-gray-400">Join the SAIH fairlaunch and get your tokens at a fair price. Everyone gets equal opportunity to participate.</p>
+    <section id="how-to-buy" class="card" style="text-align:center;">
+      <span class="mono" style="font-size:11px; color:#34d399; border:1px solid #143326; padding:4px 12px; border-radius:99px;">TRADING_GUIDE.exe</span>
+      <h2 style="font-size:24px; font-weight:800; color:#fff; margin:12px 0 6px;">How to Join SAIH Fairlaunch</h2>
+      <p style="font-size:13px; color:#9ca3af; margin-bottom:18px;">Everyone gets equal opportunity to participate at a fair price.</p>
+
+      <div class="sub-box">
+        <h3 style="font-size:16px; color:#fff; margin-bottom:4px;">1. Get Wallet</h3>
+        <p style="font-size:12px; color:#9ca3af; margin-bottom:10px;">Download Phantom, Solflare, or any Solana wallet.</p>
+        <a href="https://phantom.app" target="_blank" rel="noopener" class="btn mono" style="margin-bottom:0;">&rsaquo; DOWNLOAD WALLET</a>
       </div>
 
-      <div class="cyber-card rounded-2xl p-5 space-y-3 text-center">
-        <h3 class="text-xl font-bold text-white">1. Get Wallet</h3>
-        <p class="text-sm text-gray-300">Download Phantom, Solflare, or any Solana-compatible wallet.</p>
-        <a href="https://phantom.app" target="_blank" rel="noopener" class="cyber-btn inline-block w-full py-3 font-mono text-xs font-semibold tracking-widest text-emerald-400 uppercase">
-          &rsaquo; DOWNLOAD WALLET
-        </a>
+      <div class="sub-box">
+        <h3 style="font-size:16px; color:#fff; margin-bottom:4px;">2. Prepare Funds</h3>
+        <p style="font-size:12px; color:#9ca3af;">Deposit SOL into your wallet to get ready for the fair launch.</p>
       </div>
 
-      <div class="cyber-card rounded-2xl p-5 space-y-2 text-center">
-        <h3 class="text-xl font-bold text-white">2. Prepare Funds</h3>
-        <p class="text-sm text-gray-300">Deposit SOL into your wallet to get ready for the fair launch.</p>
+      <div class="sub-box">
+        <h3 style="font-size:16px; color:#fff; margin-bottom:4px;">3. Join Fair Launch</h3>
+        <p style="font-size:12px; color:#9ca3af; margin-bottom:10px;">Swap SOL for $SAIH directly on Pump.fun using the official CA.</p>
+        <a href="https://pump.fun" target="_blank" rel="noopener" class="btn mono" style="margin-bottom:0;">&rsaquo; JOIN FAIR LAUNCH</a>
       </div>
 
-      <div class="cyber-card rounded-2xl p-5 space-y-3 text-center">
-        <h3 class="text-xl font-bold text-white">3. Join Fair Launch</h3>
-        <p class="text-sm text-gray-300">Swap SOL for $SAIH directly on Pump.fun using the official contract address.</p>
-        <a href="https://pump.fun" target="_blank" rel="noopener" class="cyber-btn inline-block w-full py-3 font-mono text-xs font-semibold tracking-widest text-emerald-400 uppercase">
-          &rsaquo; JOIN FAIR LAUNCH
-        </a>
-      </div>
-
-      <div class="cyber-card rounded-2xl p-5 space-y-2 text-center">
-        <h3 class="text-xl font-bold text-white">4. Hodl &amp; Enjoy</h3>
-        <p class="text-sm text-gray-300">Hold your $SAIH tokens, vote daily on crypto trackers, and join the 2032 resistance!</p>
-      </div>
-
-      <div class="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-5 space-y-2">
-        <div class="flex items-center gap-2 text-amber-400 font-bold text-base">
-          <span>&#9888;</span>
-          <span>Important Notice</span>
-        </div>
-        <p class="text-sm text-gray-300 leading-relaxed">
-          Always do your own research (DYOR). $SAIH is a community-driven satirical AI memecoin with no guaranteed financial return.
-        </p>
+      <div class="sub-box" style="margin-bottom:0;">
+        <h3 style="font-size:16px; color:#fff; margin-bottom:4px;">4. Hodl &amp; Enjoy</h3>
+        <p style="font-size:12px; color:#9ca3af;">Hold $SAIH, vote daily on crypto trackers, and join the 2032 resistance!</p>
       </div>
     </section>
 
-    <!-- 6. JOIN THE COMMUNITY -->
-    <section id="community" class="space-y-4 pb-8">
-      <div class="text-center space-y-2 py-2">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-emerald-800 bg-emerald-950/50 font-mono text-xs text-emerald-400">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> COMMUNITY_NETWORK.exe
-        </span>
-        <h2 class="text-3xl font-extrabold text-white">Join the Community</h2>
-        <p class="text-sm text-gray-400">Connect with the $SAIH community and be part of the future</p>
-      </div>
+    <!-- 6. COMMUNITY & FOOTER -->
+    <section id="community" class="card" style="text-align:center;">
+      <span class="mono" style="font-size:11px; color:#34d399; border:1px solid #143326; padding:4px 12px; border-radius:99px;">COMMUNITY_NETWORK.exe</span>
+      <h2 style="font-size:24px; font-weight:800; color:#fff; margin:12px 0 6px;">Join the Community</h2>
+      <p style="font-size:13px; color:#9ca3af; margin-bottom:18px;">Connect with the $SAIH community and be part of the future</p>
 
-      <div class="cyber-card rounded-2xl p-6 text-center space-y-4">
-        <div class="w-14 h-14 mx-auto rounded-full bg-sky-500/20 border border-sky-400/50 flex items-center justify-center text-sky-400">
-          <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        </div>
-        <div>
-          <h3 class="text-lg font-bold text-white">Telegram</h3>
-          <p class="text-sm text-gray-300">Community chat and support</p>
-        </div>
-        <a href="https://t.me" target="_blank" rel="noopener" class="cyber-btn block w-full py-3 font-mono text-xs font-semibold tracking-widest text-emerald-400 uppercase">
-          &rsaquo; JOIN NOW
-        </a>
-      </div>
+      <a href="https://t.me/SuperAI_Hacker" target="_blank" rel="noopener" class="btn mono">&rsaquo; JOIN TELEGRAM (@SUPERAI_HACKER)</a>
+      <a href="https://x.com" target="_blank" rel="noopener" class="btn mono">&rsaquo; FOLLOW X (@SUPERAIHACKER)</a>
 
-      <div class="cyber-card rounded-2xl p-6 text-center space-y-4">
-        <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center text-emerald-400">
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      <div style="margin-top:20px; padding-top:16px; border-top:1px solid #143326;">
+        <div class="mono" style="display:inline-flex; align-items:center; gap:8px; background:#050a08; border:1px solid #143326; padding:6px 14px; border-radius:99px; font-size:12px; color:#34d399;">
+          <span class="pulse"></span>
+          <span>NETWORK_VISITORS: <strong id="visitorCount" style="color:#fff;">1,342</strong></span>
         </div>
-        <div>
-          <h3 class="text-lg font-bold text-white">X (Twitter)</h3>
-          <p class="text-sm text-gray-300">Official transmissions &amp; updates</p>
-        </div>
-        <a href="https://x.com" target="_blank" rel="noopener" class="cyber-btn block w-full py-3 font-mono text-xs font-semibold tracking-widest text-emerald-400 uppercase">
-          &rsaquo; FOLLOW @SUPERAIHACKER
-        </a>
+        <p class="mono" style="font-size:11px; color:#6b7280; margin-top:10px;">&copy; 2032 Super AI Hacker ($SAIH). All transmissions decrypted.</p>
       </div>
-
-      <footer class="pt-6 text-center space-y-2 border-t border-emerald-900/40">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-800/60 font-mono text-xs text-emerald-400">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
-          <span>NETWORK_VISITORS: <strong id="visitorCount">1,342</strong></span>
-        </div>
-        <p class="font-mono text-[11px] text-gray-500">&copy; 2032 Super AI Hacker ($SAIH). All transmissions decrypted.</p>
-      </footer>
     </section>
-
   </main>
 
   <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-
     function copyContract() {
-      const ca = document.getElementById('contractText').innerText.trim();
-      const label = document.getElementById('copyLabel');
-      navigator.clipboard.writeText(ca).then(() => {
+      var ca = document.getElementById('contractText').innerText.trim();
+      var label = document.getElementById('copyLabel');
+      navigator.clipboard.writeText(ca).then(function() {
         label.innerText = 'COPIED!';
-        setTimeout(() => { label.innerText = 'COPY'; }, 2000);
+        setTimeout(function() { label.innerText = 'COPY'; }, 2000);
       });
     }
 
+    var canvas = document.getElementById('waveCanvas');
+    var ctx = canvas.getContext('2d');
+    var phase = 0;
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function drawWave() {
+      var w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      var waves = [
+        { amp: h * 0.25, freq: 0.02, color: '#10b981', width: 2.5 },
+        { amp: h * 0.18, freq: 0.03, color: '#34d399', width: 1.5 }
+      ];
+      for (var i = 0; i < waves.length; i++) {
+        ctx.beginPath();
+        ctx.strokeStyle = waves[i].color;
+        ctx.lineWidth = waves[i].width;
+        for (var x = 0; x < w; x++) {
+          var y = h / 2 + Math.sin(x * waves[i].freq + phase * (i + 1)) * waves[i].amp;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      phase += 0.05;
+      requestAnimationFrame(drawWave);
+    }
+    drawWave();
+
+    (function() {
+      var el = document.getElementById('visitorCount');
+      var count = parseInt(localStorage.getItem('saih_visits') || '1342', 10) + 1;
+      localStorage.setItem('saih_visits', count);
+      el.innerText = count.toLocaleString('en-US');
+    })();
+  </script>
+</body>
+</html>
