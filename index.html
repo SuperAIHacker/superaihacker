@@ -31,7 +31,6 @@
       overflow-x: hidden;
     }
 
-    /* Background Matrix Canvas - Anti-Blokir Klik */
     #matrix-canvas {
       position: fixed;
       top: 0;
@@ -51,7 +50,6 @@
       padding: 16px;
     }
 
-    /* Top Navbar */
     .navbar {
       display: flex;
       justify-content: space-between;
@@ -98,7 +96,6 @@
       text-decoration: underline;
     }
 
-    /* Terminal Box */
     .terminal-box {
       background: var(--panel-bg);
       border: 1px solid var(--border-glow);
@@ -152,12 +149,6 @@
       margin-bottom: 10px;
     }
 
-    h3 {
-      color: var(--neon-green);
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
-
     .cmd-log {
       background: #020504;
       border-left: 3px solid var(--neon-green);
@@ -170,7 +161,6 @@
       margin-bottom: 4px;
     }
 
-    /* Contract Address Box */
     .ca-box {
       display: flex;
       justify-content: space-between;
@@ -203,7 +193,6 @@
       cursor: pointer;
     }
 
-    /* Button Grid */
     .social-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -283,7 +272,7 @@
       border: 1px solid var(--border-glow);
       border-radius: 6px;
       overflow: hidden;
-      height: 420px;
+      height: 440px;
     }
 
     .chart-wrapper iframe {
@@ -315,8 +304,8 @@
       <div class="nav-links">
         <a href="#terminal">&gt; TERMINAL</a>
         <a href="#game">&gt; CYBER_TAP 🎮</a>
-        <a href="#chart">&gt; LIVE_CHART</a>
         <a href="#socials">&gt; ALL_LINKS</a>
+        <a href="#chart">&gt; LIVE_CHART</a>
       </div>
     </nav>
 
@@ -345,18 +334,18 @@
         <button class="copy-btn" onclick="copyCA()">COPY CA</button>
       </div>
 
-      <!-- PRIMARY ACTION BUTTONS -->
+      <!-- PRIMARY TRADING & CHART LINKS -->
       <div class="social-grid">
-        <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-primary">
+        <a href="https://pump.fun/coin/89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-primary">
           🚀 BUY $SAIH (PUMP.FUN)
         </a>
-        <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-primary">
-          📊 DEXSCREENER
+        <a href="https://dexscreener.com/solana/89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-primary">
+          📊 DEXSCREENER CHART
         </a>
         <a href="https://geckoterminal.com" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-primary">
           🦎 GECKOTERMINAL
         </a>
-        <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" class="cyber-btn">
+        <a href="https://pump.fun/c/2a87290c-f234-44ad-b8ea-f519f1d209ea/SAIHacker" target="_blank" rel="noopener noreferrer" class="cyber-btn">
           👤 DEV PROFILE (PUMP)
         </a>
       </div>
@@ -379,7 +368,7 @@
       <h2>🎮 SAIH Cyber Tap Game</h2>
       <p>Tap, upgrade your quantum rig, and compete in the weekly SOL tournament directly on Telegram!</p>
       <div class="social-grid">
-        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-game">
+        <a href="https://t.me/SAIHGame_bot/play" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-game">
           🕹️ PLAY CYBER TAP (@SAIHGame_bot)
         </a>
       </div>
@@ -401,16 +390,16 @@
         <a href="https://x.com/SuperAIHacker" target="_blank" rel="noopener noreferrer" class="cyber-btn">
           𝕏 X (TWITTER)
         </a>
-        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="cyber-btn">
+        <a href="https://www.tiktok.com/@superaihacker" target="_blank" rel="noopener noreferrer" class="cyber-btn">
           🎵 TIKTOK
         </a>
-        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="cyber-btn">
+        <a href="https://www.youtube.com/@SuperAIHacker" target="_blank" rel="noopener noreferrer" class="cyber-btn">
           ▶️ YOUTUBE
         </a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="cyber-btn">
+        <a href="https://www.instagram.com/superaihacker" target="_blank" rel="noopener noreferrer" class="cyber-btn">
           📸 INSTAGRAM
         </a>
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="cyber-btn">
+        <a href="https://www.facebook.com/superaihacker" target="_blank" rel="noopener noreferrer" class="cyber-btn">
           📘 FACEBOOK
         </a>
         <a href="https://superaihacker.netlify.app" target="_blank" rel="noopener noreferrer" class="cyber-btn">
@@ -442,7 +431,6 @@
   </div>
 
   <script>
-    // Copy Contract Address Function
     function copyCA() {
       const ca = document.getElementById('ca-address').innerText;
       navigator.clipboard.writeText(ca).then(() => {
@@ -452,7 +440,6 @@
       });
     }
 
-    // Matrix Rain Background Effect
     const canvas = document.getElementById('matrix-canvas');
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
