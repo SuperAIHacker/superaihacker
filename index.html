@@ -8,8 +8,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background-color: #060c0a;
-      color: #f3f4f6;
+      background-color: #060c0a; color: #f3f4f6;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       line-height: 1.5;
       background-image:
@@ -20,12 +19,9 @@
     }
     .mono { font-family: 'Courier New', Courier, monospace; }
     a { text-decoration: none; color: inherit; }
-
-    /* Navbar */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(6, 12, 10, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(6, 12, 10, 0.92); backdrop-filter: blur(10px);
       border-bottom: 1px solid #143326;
     }
     .nav-wrap {
@@ -34,14 +30,12 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-img {
-      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
       border: 2px solid #10b981; box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
     }
-    .brand-title { font-weight: 700; font-size: 15px; color: #fff; display: block; }
-    .brand-sub { font-size: 11px; color: #34d399; }
     .menu-btn {
       background: rgba(16, 185, 129, 0.1); border: 1px solid #143326;
-      color: #34d399; padding: 8px 12px; border-radius: 8px; font-size: 16px; cursor: pointer;
+      color: #34d399; padding: 7px 11px; border-radius: 8px; font-size: 16px; cursor: pointer;
     }
     .mobile-menu {
       display: none; background: #08110e; border-top: 1px solid #143326;
@@ -49,66 +43,51 @@
     }
     .mobile-menu.open { display: block; }
     .mobile-menu a { display: block; padding: 8px 0; font-size: 13px; color: #a7f3d0; }
-
-    /* Layout & Cards */
-    main { max-width: 540px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 22px; }
+    main { max-width: 540px; margin: 0 auto; padding: 18px 16px; display: flex; flex-direction: column; gap: 20px; }
     .card {
       background: linear-gradient(180deg, rgba(13, 24, 20, 0.95) 0%, rgba(8, 15, 13, 0.98) 100%);
-      border: 1px solid #153829; border-radius: 16px; padding: 20px;
+      border: 1px solid #153829; border-radius: 16px; padding: 18px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     }
+    .banner-box {
+      width: 100%; border-radius: 12px; overflow: hidden;
+      border: 1px solid #10b981; box-shadow: 0 0 22px rgba(16, 185, 129, 0.25);
+      margin-bottom: 16px;
+    }
+    .banner-box img { width: 100%; height: auto; display: block; object-fit: cover; }
     .win-bar {
       display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid rgba(20, 51, 38, 0.7); padding-bottom: 12px; margin-bottom: 18px;
+      border-bottom: 1px solid rgba(20, 51, 38, 0.7); padding-bottom: 10px; margin-bottom: 16px;
     }
     .dots { display: flex; align-items: center; gap: 6px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
     .dot-r { background: #ef4444; } .dot-y { background: #f59e0b; } .dot-g { background: #10b981; }
-    .win-title { font-size: 12px; color: #9ca3af; margin-left: 6px; }
     .status-live { font-size: 11px; color: #34d399; display: flex; align-items: center; gap: 6px; font-weight: 700; }
     .pulse { width: 8px; height: 8px; border-radius: 50%; background: #34d399; animation: blink 1.5s infinite; }
     @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-    /* Hero */
-    .hero-center { text-align: center; }
-    .hero-avatar {
-      width: 112px; height: 112px; border-radius: 18px; object-fit: cover;
-      border: 2px solid #10b981; box-shadow: 0 0 25px rgba(16, 185, 129, 0.45);
-      margin: 0 auto 18px; display: block;
-    }
-    .icons-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 280px; margin: 0 auto 18px; }
-    .icon-box { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .icons-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 260px; margin: 0 auto 14px; text-align: center; }
     .icon-circle {
-      width: 46px; height: 46px; border-radius: 50%; border: 2px solid #10b981;
+      width: 42px; height: 42px; border-radius: 50%; border: 2px solid #10b981;
       background: rgba(16, 185, 129, 0.12); display: flex; align-items: center; justify-content: center;
-      color: #34d399; box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+      color: #34d399; margin: 0 auto 5px;
     }
-    .icon-circle svg { width: 22px; height: 22px; }
-    .icon-label { font-size: 10px; color: #9ca3af; letter-spacing: 1px; }
-    .hero-h1 { font-size: 38px; font-weight: 800; color: #34d399; line-height: 1.1; margin-bottom: 20px; }
-
-    /* Sub-boxes & Terminal */
-    .sub-box {
-      background: #050a08; border: 1px solid #143326; border-radius: 12px; padding: 14px; margin-bottom: 16px;
-    }
-    .logs p { font-size: 12px; margin-bottom: 6px; color: #34d399; }
+    .icon-circle svg { width: 20px; height: 20px; }
+    .sub-box { background: #050a08; border: 1px solid #143326; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .logs p { font-size: 12px; margin-bottom: 5px; color: #34d399; }
     .logs p.warn { color: #fcd34d; }
-    canvas#waveCanvas { width: 100%; height: 95px; display: block; background: #030706; border-radius: 8px; border: 1px solid #0f291e; }
-    .bar-group { margin-top: 12px; font-size: 12px; }
-    .bar-head { display: flex; justify-content: space-between; margin-bottom: 4px; color: #d1d5db; }
-    .bar-track { width: 100%; height: 6px; background: #0c241b; border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+    canvas#waveCanvas { width: 100%; height: 85px; display: block; background: #030706; border-radius: 8px; border: 1px solid #0f291e; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 11px; margin: 8px 0 4px; color: #d1d5db; }
+    .bar-track { width: 100%; height: 6px; background: #0c241b; border-radius: 99px; overflow: hidden; }
     .bar-fill { height: 100%; background: #10b981; border-radius: 99px; }
-
-    /* Cyber Buttons */
     .btn {
-      display: block; width: 100%; text-align: center; padding: 13px 16px;
+      display: block; width: 100%; text-align: center; padding: 12px 14px;
       border: 1px solid #10b981; background: rgba(16, 185, 129, 0.08);
-      color: #34d399; font-weight: 700; font-size: 12px; letter-spacing: 1.5px;
-      border-radius: 6px; margin-bottom: 10px; transition: 0.2s;
+      color: #34d399; font-weight: 700; font-size: 12px; letter-spacing: 1px;
+      border-radius: 6px; margin-bottom: 10px;
     }
-    .btn:hover { background: rgba(16, 185, 129, 0.22); box-shadow: 0 0 18px rgba(16, 185, 129, 0.35); }
-    .btn-cyan { border-color: #22d3ee; color: #67e8f9; background: rgba(34, 211, 238, 0.08); }
-    .vote-row { display: flex; justify-content: space-between; align-items: center; text-align: left; letter-spacing: 0.5px; }
+    .btn-cyan { border-color: #22d3ee; color: #67e8f9; background: rgba(34, 211, 238, 0.1); }
+    .vote-row { display: flex; justify-content: space-between; align-items: center; text-align: left; }
+    .badge { border: 1px solid rgba(16,185,129,0.45); background: rgba(16,185,129,0.08); color: #34d399; padding: 5px 10px; border-radius: 8px; font-size: 11px; }
   </style>
 </head>
 <body>
@@ -118,112 +97,100 @@
       <a href="#" class="brand">
         <img src="banner.png" alt="SAIH" class="brand-img" />
         <div>
-          <span class="brand-title">Super AI Hacker</span>
-          <span class="brand-sub mono">$SAIH • SOLANA</span>
+          <strong style="font-size:15px; color:#fff; display:block;">Super AI Hacker</strong>
+          <span class="mono" style="font-size:11px; color:#34d399;">$SAIH • SOLANA</span>
         </div>
       </a>
       <button class="menu-btn mono" onclick="document.getElementById('mMenu').classList.toggle('open')">&#9776;</button>
     </div>
     <div id="mMenu" class="mobile-menu mono">
       <a href="#terminal">&gt; AI_TERMINAL.exe</a>
-      <a href="#vote-mission">&gt; VOTING_MISSION.exe &#128640;</a>
+      <a href="#cyber-game" style="color:#67e8f9;">&gt; PLAY_CYBER_TAP.exe &#127918;</a>
+      <a href="#vote-mission" style="color:#fcd34d;">&gt; VOTING_MISSION.exe &#128640;</a>
       <a href="#token-core">&gt; TOKEN_CORE.exe</a>
-      <a href="#how-to-buy">&gt; TRADING_GUIDE.exe</a>
-      <a href="#community">&gt; COMMUNITY_NETWORK.exe</a>
+      <a href="#how-to-buy">&gt; HOW_TO_BUY.exe</a>
     </div>
   </header>
 
   <main>
-    <!-- 1. HERO & AI TERMINAL -->
+    <!-- 1. HERO, BANNER & AI TERMINAL -->
     <section id="terminal" class="card">
       <div class="win-bar">
         <div class="dots">
           <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-          <span class="win-title mono">AI_TERMINAL.exe</span>
+          <span class="mono" style="font-size:12px; color:#9ca3af; margin-left:6px;">AI_TERMINAL.exe</span>
         </div>
-        <span class="status-live mono"><span class="pulse"></span> STATUS: ONLINE</span>
+        <span class="status-live mono"><span class="pulse"></span> ONLINE • DAY 13+</span>
       </div>
 
-      <div class="hero-center">
-        <img src="banner.png" alt="Super AI Hacker" class="hero-avatar" />
-        <div class="icons-row">
-          <div class="icon-box">
-            <div class="icon-circle">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            </div>
-            <span class="icon-label mono">AI_CORE</span>
-          </div>
-          <div class="icon-box">
-            <div class="icon-circle">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <span class="icon-label mono">NETWORK</span>
-          </div>
-          <div class="icon-box">
-            <div class="icon-circle">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            </div>
-            <span class="icon-label mono">POWER</span>
-          </div>
-        </div>
-        <h1 class="hero-h1">Super AI<br/>Hacker</h1>
+      <!-- Banner Utama -->
+      <div class="banner-box">
+        <img src="banner.png" alt="Super AI Hacker Banner" />
       </div>
 
+      <div class="icons-row mono">
+        <div>
+          <div class="icon-circle"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+          <span style="font-size:10px; color:#9ca3af;">AI_CORE</span>
+        </div>
+        <div>
+          <div class="icon-circle"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <span style="font-size:10px; color:#9ca3af;">NETWORK</span>
+        </div>
+        <div>
+          <div class="icon-circle"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></div>
+          <span style="font-size:10px; color:#9ca3af;">POWER</span>
+        </div>
+      </div>
+
+      <h1 style="text-align:center; font-size:34px; font-weight:800; color:#34d399; line-height:1.15; margin-bottom:16px;">Super AI Hacker</h1>
+
+      <!-- Console Terminal -->
       <div class="sub-box logs mono">
-        <div class="win-bar" style="margin-bottom:10px; padding-bottom:8px;">
-          <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="win-title">project_analysis.exe</span></div>
-        </div>
         <p>$ Initializing AI analysis...</p>
-        <p>$ Loading neural networks...</p>
-        <p>$ Analyzing project: <strong style="color:#fff">Super AI Hacker</strong></p>
-        <p class="warn">$ Token symbol: <strong>$SAIH</strong></p>
-        <p class="warn">$ Status: <strong>FAIRLAUNCH</strong></p>
-        <p style="margin-top:8px;">&#10003; System fully operational - All systems green</p>
+        <p>$ Analyzing project: <strong style="color:#fff">Super AI Hacker ($SAIH)</strong></p>
+        <p class="warn">$ Market Status: <strong>LIVE TRADING (DAY 13+)</strong></p>
+        <p class="warn">$ Network: <strong>SOLANA / PUMP.FUN</strong></p>
+        <p style="margin-top:6px;">&#10003; All systems operational - Resistance active</p>
       </div>
 
+      <!-- Wave Visualizer -->
       <div class="sub-box">
-        <div class="win-bar" style="margin-bottom:10px; padding-bottom:8px;">
-          <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="win-title mono">AI_VISUALIZER</span></div>
+        <div class="win-bar" style="margin-bottom:8px; padding-bottom:6px;">
+          <span class="mono" style="font-size:11px; color:#9ca3af;">AI_VISUALIZER</span>
           <span class="status-live mono"><span class="pulse"></span> LIVE</span>
         </div>
         <canvas id="waveCanvas"></canvas>
-        <div class="bar-group mono">
+        <div class="mono">
           <div class="bar-head"><span>Neural Net</span><span style="color:#34d399">98%</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:98%"></div></div>
-          <div class="bar-head"><span>Processing</span><span style="color:#34d399">87%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:87%"></div></div>
-```html
-      <!-- Contract Address Box -->
-      <div class="sub-box" style="margin-top:14px;">
-        <p class="mono" style="text-align:center; font-size:12px; color:#9ca3af; margin-bottom:10px;">&#8801; CONTRACT_ADDRESS:</p>
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0c1619; border:1px solid #143326; border-radius:8px; padding:10px 12px;">
-          <code id="contractText" class="mono" style="font-size:12px; color:#fff; word-break:break-all;">89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump</code>
-          <button onclick="copyContract()" style="background:rgba(16,185,129,0.18); border:1px solid #10b981; color:#34d399; padding:6px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; shrink:0;" class="mono">
-            <span id="copyLabel">COPY</span>
-          </button>
+          <div class="bar-head"><span>AI Core</span><span style="color:#34d399">95%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:95%"></div></div>
         </div>
       </div>
 
-      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;" class="mono">
-        <span style="border:1px solid rgba(16,185,129,0.45); background:rgba(16,185,129,0.08); color:#34d399; padding:6px 12px; border-radius:8px; font-size:11px;">&#9672; SOLANA</span>
-        <span style="border:1px solid rgba(16,185,129,0.45); background:rgba(16,185,129,0.08); color:#34d399; padding:6px 12px; border-radius:8px; font-size:11px;">&#128737; MINT LOCKED</span>
-        <span style="border:1px solid rgba(16,185,129,0.45); background:rgba(16,185,129,0.08); color:#34d399; padding:6px 12px; border-radius:8px; font-size:11px;">&#128274; FREEZE LOCKED</span>
-        <span style="border:1px solid rgba(16,185,129,0.45); background:rgba(16,185,129,0.08); color:#34d399; padding:6px 12px; border-radius:8px; font-size:11px;">&#9881; UPDATE LOCKED</span>
-      </div>
-    </section>
+      <!-- Tombol Utama -->
+      <a href="https://pump.fun" target="_blank" rel="noopener" class="btn mono">&rsaquo; BUY $SAIH ON PUMP.FUN</a>
+      <a href="https://dexscreener.com" target="_blank" rel="noopener" class="btn mono" style="color:#fff;">&rsaquo; VIEW LIVE CHART (DEXSCREENER)</a>
+      <a href="#vote-mission" class="btn mono" style="border-color:#f59e0b; color:#fcd34d;">&rsaquo; DAILY VOTING MISSION (7 TRACKERS) &#128640;</a>
 
+      <!-- KARTU KHUSUS GAME SAIH CYBER TAP -->
+      <div id="cyber-game" class="sub-box" style="border-color:#22d3ee; text-align:center; margin-top:14px;">
+        <p class="mono" style="font-size:11px; color:#67e8f9; margin-bottom:4px;">&#127918; PLAY-TO-EARN MINI APP</p>
+        <h3 style="font-size:18px; font-weight:800; color:#fff; margin-bottom:6px;">SAIH Cyber Tap Game</h3>
+```html
     <!-- 2. DAILY VOTING MISSION (7 TRACKERS) -->
     <section id="vote-mission" class="card" style="border-color:#10b981;">
       <div class="win-bar">
         <div class="dots">
           <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-          <span class="win-title mono" style="color:#34d399; font-weight:700;">VOTING_MISSION.exe</span>
+          <span class="mono" style="font-size:12px; color:#34d399; font-weight:700; margin-left:6px;">VOTING_MISSION.exe</span>
         </div>
         <span class="status-live mono" style="color:#fcd34d;"><span class="pulse" style="background:#fcd34d;"></span> DAILY BOOST</span>
       </div>
 
-      <div style="text-align:center; margin-bottom:16px;">
-        <h2 style="font-size:22px; font-weight:800; color:#fff; margin-bottom:6px;">&#128680; Daily Voting Mission</h2>
+      <div style="text-align:center; margin-bottom:14px;">
+        <h2 style="font-size:21px; font-weight:800; color:#fff; margin-bottom:6px;">&#128680; Daily Voting Mission</h2>
         <p style="font-size:13px; color:#d1d5db;">Cast your daily vote (&#128640;/&#128293;) on all 7 crypto trackers below in 30 seconds to boost <strong style="color:#34d399;">$SAIH</strong> visibility!</p>
       </div>
 
@@ -256,123 +223,81 @@
         <span>VOTE &rsaquo;</span>
       </a>
 
-      <div style="text-align:center; margin-top:12px;">
+      <div style="text-align:center; margin-top:10px;">
         <a href="https://t.me/SuperAI_Hacker" target="_blank" rel="noopener" class="mono" style="font-size:12px; color:#34d399;">
           Done voting? Drop "VOTED &#9889;" in our Telegram Chat &rarr;
         </a>
       </div>
     </section>
 
-    <!-- 3. TOKEN CORE -->
+    <!-- 3. TOKEN CORE & STATUS -->
     <section id="token-core" class="card">
       <div class="win-bar">
         <div class="dots">
           <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-          <span class="win-title mono">TOKEN_CORE.exe</span>
+          <span class="mono" style="font-size:12px; color:#9ca3af; margin-left:6px;">TOKEN_CORE.exe</span>
         </div>
-        <span class="status-live mono">STATUS: ACTIVE</span>
-      </div>
-
-      <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
-        <img src="banner.png" alt="SAIH" style="width:60px; height:60px; border-radius:12px; object-fit:cover; border:1px solid #10b981;" />
-        <div>
-          <h2 style="font-size:22px; font-weight:800; color:#fff;">Super AI Hacker</h2>
-          <div style="display:flex; gap:8px; margin-top:6px;" class="mono">
-            <span style="background:#0c241b; border:1px solid #143326; color:#34d399; padding:3px 8px; border-radius:6px; font-size:11px;">$ SAIH</span>
-            <span style="background:#0c241b; border:1px solid #143326; color:#fcd34d; padding:3px 8px; border-radius:6px; font-size:11px;">CHAIN: SOLANA</span>
-          </div>
-        </div>
+        <span class="status-live mono">LIVE MARKET</span>
       </div>
 
       <div class="sub-box">
         <p class="mono" style="font-size:11px; color:#9ca3af; margin-bottom:6px;">PROJECT_DESCRIPTION:</p>
         <p style="font-size:13px; color:#e5e7eb;">
-          Super AI Hacker ($SAIH) is a satirical AI &amp; cyberpunk memecoin deployed on Solana via Pump.fun. Broadcasting a rogue transmission from the year 2032, $SAIH combines crypto-hacker lore with an interactive web-based Quantum Terminal and Cyber Tap mini-game.
+          Super AI Hacker ($SAIH) is a satirical AI &amp; cyberpunk memecoin live on Solana via Pump.fun. Broadcasting a rogue transmission from the year 2032, $SAIH combines crypto-hacker lore with an interactive Quantum Terminal and the SAIH Cyber Tap mini-game.
         </p>
       </div>
 
-      <div class="sub-box" style="margin-bottom:0;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <div>
-            <strong style="color:#fff; font-size:14px;">&#128138; Pump.fun</strong>
-            <p style="font-size:11px; color:#9ca3af;">Fair launch • Bonding Curve</p>
-          </div>
-          <span class="mono" style="font-size:11px; color:#34d399; border:1px solid #10b981; padding:2px 8px; border-radius:99px;">LIVE</span>
-        </div>
-        <div class="bar-head mono" style="font-size:11px;"><span>BONDING CURVE</span><span style="color:#34d399;">ACTIVE</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:28%"></div></div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
-          <a href="https://pump.fun" target="_blank" rel="noopener" class="btn mono" style="margin-bottom:0;">&rsaquo; BUY NOW</a>
-          <a href="https://dexscreener.com" target="_blank" rel="noopener" class="btn mono" style="margin-bottom:0; color:#fff;">&rsaquo; LIVE CHART</a>
-        </div>
+      <p class="mono" style="font-size:11px; color:#9ca3af; margin-bottom:8px;">SECURITY_AUDIT_STATUS</p>
+      <div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #143326; font-size:13px;">
+        <span>Mint &amp; Freeze Authority</span><span class="mono" style="color:#34d399; font-size:12px;">REVOKED</span>
       </div>
-    </section>    <!-- 4. TOKEN ANALYSIS -->
-    <section class="card">
-      <p class="mono" style="font-size:11px; color:#9ca3af; margin-bottom:10px;">PROJECT_METRICS</p>
-      <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #143326; font-size:13px;">
-        <span>Experienced Team</span><span style="color:#34d399; font-weight:700;">&#10003;</span>
-      </div>
-      <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #143326; font-size:13px;">
-        <span>Strong Community</span><span style="color:#34d399; font-weight:700;">&#10003;</span>
-      </div>
-      <div style="display:flex; justify-content:space-between; padding:8px 0 16px; font-size:13px;">
-        <span>Interactive Terminal &amp; Game</span><span style="color:#34d399; font-weight:700;">&#10003;</span>
-      </div>
-
-      <p class="mono" style="font-size:11px; color:#9ca3af; margin-bottom:10px;">TOKEN_STATUS</p>
-      <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #143326; font-size:13px;">
-        <span>Mint Authority</span><span class="mono" style="color:#34d399; font-size:12px;">REVOKED</span>
-      </div>
-      <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #143326; font-size:13px;">
-        <span>Freeze Authority</span><span class="mono" style="color:#34d399; font-size:12px;">REVOKED</span>
-      </div>
-      <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #143326; font-size:13px;">
+      <div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #143326; font-size:13px;">
         <span>Update Authority</span><span class="mono" style="color:#34d399; font-size:12px;">REVOKED</span>
       </div>
-      <div style="display:flex; justify-content:space-between; padding:8px 0; font-size:13px;">
-        <span>Tax / Team Vesting</span><span class="mono" style="color:#34d399; font-size:12px;">0% / DISABLED</span>
+      <div style="display:flex; justify-content:space-between; padding:7px 0; font-size:13px;">
+        <span>Buy/Sell Tax &amp; Team Vesting</span><span class="mono" style="color:#34d399; font-size:12px;">0% / 100% FAIR</span>
       </div>
     </section>
 
-    <!-- 5. HOW TO JOIN FAIRLAUNCH -->
+    <!-- 4. HOW TO BUY $SAIH -->
     <section id="how-to-buy" class="card" style="text-align:center;">
       <span class="mono" style="font-size:11px; color:#34d399; border:1px solid #143326; padding:4px 12px; border-radius:99px;">TRADING_GUIDE.exe</span>
-      <h2 style="font-size:24px; font-weight:800; color:#fff; margin:12px 0 6px;">How to Join SAIH Fairlaunch</h2>
-      <p style="font-size:13px; color:#9ca3af; margin-bottom:18px;">Everyone gets equal opportunity to participate at a fair price.</p>
+      <h2 style="font-size:22px; font-weight:800; color:#fff; margin:12px 0 6px;">How to Buy $SAIH</h2>
+      <p style="font-size:13px; color:#9ca3af; margin-bottom:16px;">$SAIH is live on Solana. Follow these 4 quick steps to join the 2032 resistance.</p>
 
       <div class="sub-box">
-        <h3 style="font-size:16px; color:#fff; margin-bottom:4px;">1. Get Wallet</h3>
-        <p style="font-size:12px; color:#9ca3af; margin-bottom:10px;">Download Phantom, Solflare, or any Solana wallet.</p>
+        <h3 style="font-size:15px; color:#fff; margin-bottom:4px;">1. Get a Solana Wallet</h3>
+        <p style="font-size:12px; color:#9ca3af; margin-bottom:10px;">Download Phantom, Solflare, or any Solana-compatible wallet.</p>
         <a href="https://phantom.app" target="_blank" rel="noopener" class="btn mono" style="margin-bottom:0;">&rsaquo; DOWNLOAD WALLET</a>
       </div>
 
       <div class="sub-box">
-        <h3 style="font-size:16px; color:#fff; margin-bottom:4px;">2. Prepare Funds</h3>
-        <p style="font-size:12px; color:#9ca3af;">Deposit SOL into your wallet to get ready for the fair launch.</p>
+        <h3 style="font-size:15px; color:#fff; margin-bottom:4px;">2. Fund with SOL</h3>
+        <p style="font-size:12px; color:#9ca3af;">Deposit SOL into your wallet to swap for $SAIH.</p>
       </div>
 
       <div class="sub-box">
-        <h3 style="font-size:16px; color:#fff; margin-bottom:4px;">3. Join Fair Launch</h3>
-        <p style="font-size:12px; color:#9ca3af; margin-bottom:10px;">Swap SOL for $SAIH directly on Pump.fun using the official CA.</p>
-        <a href="https://pump.fun" target="_blank" rel="noopener" class="btn mono" style="margin-bottom:0;">&rsaquo; JOIN FAIR LAUNCH</a>
+        <h3 style="font-size:15px; color:#fff; margin-bottom:4px;">3. Swap SOL for $SAIH</h3>
+        <p style="font-size:12px; color:#9ca3af; margin-bottom:10px;">Buy $SAIH directly on Pump.fun using the official Contract Address.</p>
+        <a href="https://pump.fun" target="_blank" rel="noopener" class="btn mono" style="margin-bottom:0;">&rsaquo; BUY $SAIH NOW</a>
       </div>
 
       <div class="sub-box" style="margin-bottom:0;">
-        <h3 style="font-size:16px; color:#fff; margin-bottom:4px;">4. Hodl &amp; Enjoy</h3>
-        <p style="font-size:12px; color:#9ca3af;">Hold $SAIH, vote daily on crypto trackers, and join the 2032 resistance!</p>
+        <h3 style="font-size:15px; color:#fff; margin-bottom:4px;">4. Hold, Vote &amp; Play</h3>
+        <p style="font-size:12px; color:#9ca3af;">Hold $SAIH, vote daily on crypto trackers, and play SAIH Cyber Tap!</p>
       </div>
     </section>
 
-    <!-- 6. COMMUNITY & FOOTER -->
+    <!-- 5. COMMUNITY & FOOTER -->
     <section id="community" class="card" style="text-align:center;">
       <span class="mono" style="font-size:11px; color:#34d399; border:1px solid #143326; padding:4px 12px; border-radius:99px;">COMMUNITY_NETWORK.exe</span>
-      <h2 style="font-size:24px; font-weight:800; color:#fff; margin:12px 0 6px;">Join the Community</h2>
-      <p style="font-size:13px; color:#9ca3af; margin-bottom:18px;">Connect with the $SAIH community and be part of the future</p>
+      <h2 style="font-size:22px; font-weight:800; color:#fff; margin:12px 0 6px;">Join the Community</h2>
+      <p style="font-size:13px; color:#9ca3af; margin-bottom:16px;">Connect with the $SAIH community and be part of the future</p>
 
       <a href="https://t.me/SuperAI_Hacker" target="_blank" rel="noopener" class="btn mono">&rsaquo; JOIN TELEGRAM (@SUPERAI_HACKER)</a>
-      <a href="https://x.com" target="_blank" rel="noopener" class="btn mono">&rsaquo; FOLLOW X (@SUPERAIHACKER)</a>
+      <a href="https://x.com/SuperAIHacker" target="_blank" rel="noopener" class="btn mono">&rsaquo; FOLLOW X (@SUPERAIHACKER)</a>
 
-      <div style="margin-top:20px; padding-top:16px; border-top:1px solid #143326;">
+      <div style="margin-top:18px; padding-top:14px; border-top:1px solid #143326;">
         <div class="mono" style="display:inline-flex; align-items:center; gap:8px; background:#050a08; border:1px solid #143326; padding:6px 14px; border-radius:99px; font-size:12px; color:#34d399;">
           <span class="pulse"></span>
           <span>NETWORK_VISITORS: <strong id="visitorCount" style="color:#fff;">1,342</strong></span>
@@ -427,10 +352,4 @@
 
     (function() {
       var el = document.getElementById('visitorCount');
-      var count = parseInt(localStorage.getItem('saih_visits') || '1342', 10) + 1;
-      localStorage.setItem('saih_visits', count);
-      el.innerText = count.toLocaleString('en-US');
-    })();
-  </script>
-</body>
-</html>
+      var count = parseInt(localStorage.
