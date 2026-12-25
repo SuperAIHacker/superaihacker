@@ -12,6 +12,7 @@
       --neon-green: #00ff88;
       --neon-cyan: #00e5ff;
       --neon-pink: #ff007f;
+      --neon-gold: #ffcc00;
       --text-main: #d8f3e5;
       --text-muted: #7da892;
       --border-glow: rgba(0, 255, 136, 0.35);
@@ -251,6 +252,18 @@
       box-shadow: 0 0 12px rgba(255, 0, 127, 0.6);
     }
 
+    .btn-vote {
+      border-color: var(--neon-gold);
+      color: var(--neon-gold);
+      background: rgba(255, 204, 0, 0.08);
+    }
+
+    .btn-vote:hover {
+      background: var(--neon-gold);
+      color: #040806;
+      box-shadow: 0 0 12px rgba(255, 204, 0, 0.6);
+    }
+
     .audit-tags {
       display: flex;
       flex-wrap: wrap;
@@ -290,6 +303,7 @@
       <div class="nav-links">
         <a href="#terminal">&gt; TERMINAL</a>
         <a href="#game">&gt; CYBER_TAP 🎮</a>
+        <a href="#vote">&gt; DAILY_VOTE 🔥</a>
         <a href="#socials">&gt; SOCIAL_HUBS</a>
       </div>
     </nav>
@@ -347,8 +361,41 @@
       <h2>🎮 SAIH Cyber Tap Game</h2>
       <p>Tap, upgrade your quantum rig, and compete in the weekly SOL tournament directly on Telegram!</p>
       <div class="social-grid">
-        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-game">
+        <a href="https://t.me/SAIHGame_bot/play" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-game">
           🕹️ PLAY CYBER TAP (@SAIHGame_bot)
+        </a>
+      </div>
+    </section>
+
+    <!-- DAILY COMMUNITY VOTING (7 PLATFORMS) -->
+    <section id="vote" class="terminal-box">
+      <div class="terminal-header">
+        <span>DAILY_VOTING_MISSION.exe</span>
+        <span class="status-badge" style="border-color: #ffcc00; color: #ffcc00;">VOTE EVERY 24H</span>
+      </div>
+      <h2>🚨 Daily Voting Mission: $SAIH</h2>
+      <p>Takes 30 seconds! Cast your daily vote (🚀/🔥) across all 7 crypto trackers to boost $SAIH ranking:</p>
+      <div class="social-grid">
+        <a href="https://coinscope.co" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
+          🟢 COINSCOPE
+        </a>
+        <a href="https://coincatapult.com" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
+          🟢 COINCATAPULT
+        </a>
+        <a href="https://coinvote.cc" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
+          🟢 COINVOTE
+        </a>
+        <a href="https://coinbuzzer.me" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
+          🟢 COINBUZZER
+        </a>
+        <a href="https://coinmooner.com" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
+          🟢 COINMOONER
+        </a>
+        <a href="https://coinsniper.net" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
+          🟢 COINSNIPER
+        </a>
+        <a href="https://coinmun.com" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
+          🟢 COINMUN
         </a>
       </div>
     </section>
