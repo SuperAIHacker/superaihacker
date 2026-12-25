@@ -156,10 +156,47 @@
       padding: 12px;
       font-size: 13px;
       margin-bottom: 16px;
+      cursor: text;
     }
 
-    .cmd-log p {
+    #terminal-output {
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 8px;
+    }
+
+    #terminal-output p {
       margin-bottom: 4px;
+    }
+
+    .cmd-input-row {
+      display: flex;
+      align-items: center;
+      border-top: 1px dashed rgba(0, 255, 136, 0.25);
+      padding-top: 8px;
+      gap: 8px;
+    }
+
+    .cmd-prompt {
+      color: var(--neon-green);
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    #cmd-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--neon-cyan);
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      width: 100%;
+      caret-color: var(--neon-green);
+    }
+
+    #cmd-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.7;
     }
 
     .ca-box {
@@ -318,12 +355,24 @@
       <img src="banner.png" alt="Super AI Hacker Banner" class="hero-banner" onerror="this.style.display='none'" />
 
       <h1>Super AI Hacker ($SAIH)</h1>
-      <div class="cmd-log">
-        <p>$ Initializing Quantum 2032 mainframe...</p>
-        <p>$ Project: <strong>Super AI Hacker ($SAIH)</strong></p>
-        <p>$ Chain: <strong>SOLANA / PUMP.FUN</strong></p>
-        <p>$ Security: <strong>0% Tax • LP Burned • Mint &amp; Freeze Revoked</strong></p>
-        <p style="color: #00ff88;">✓ All systems operational — Resistance active</p>
+      <div class="cmd-log" onclick="document.getElementById('cmd-input').focus()">
+        <div id="terminal-output">
+          <p>$ Initializing Quantum 2032 mainframe...</p>
+          <p>$ Project: <strong>Super AI Hacker ($SAIH)</strong></p>
+          <p>$ Chain: <strong>SOLANA / PUMP.FUN</strong></p>
+          <p>$ Security: <strong>0% Tax • LP Burned • Mint &amp; Freeze Revoked</strong></p>
+          <p style="color: #00ff88;">✓ All systems operational — Type <strong style="color:#00e5ff;">help</strong> below &amp; press Enter</p>
+        </div>
+        <div class="cmd-input-row">
+          <span class="cmd-prompt">root@2032:~$</span>
+          <input
+            type="text"
+            id="cmd-input"
+            placeholder="Ketik perintah (help, ca, 2032, buy, game, clear)..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
       </div>
 
       <!-- CONTRACT ADDRESS -->
@@ -361,7 +410,7 @@
       <h2>🎮 SAIH Cyber Tap Game</h2>
       <p>Tap, upgrade your quantum rig, and compete in the weekly SOL tournament directly on Telegram!</p>
       <div class="social-grid">
-        <a href="https://t.me/SAIHGame_bot/play" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-game">
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-game">
           🕹️ PLAY CYBER TAP (@SAIHGame_bot)
         </a>
       </div>
@@ -413,7 +462,7 @@
         <a href="https://t.me/SuperAI_Hacker" target="_blank" rel="noopener noreferrer" class="cyber-btn">
           ✈️ TELEGRAM GLOBAL
         </a>
-        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="cyber-btn">
+        <a href="https://x.com/SuperAIHacker" target="_blank" rel="noopener noreferrer" class="cyber-btn">
           𝕏 X (TWITTER)
         </a>
         <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="cyber-btn">
@@ -451,6 +500,54 @@
       });
     }
 
+    const cmdInput = document.getElementById('cmd-input');
+    const termOutput = document.getElementById('terminal-output');
+
+    const terminalCommands = {
+      help: 'Commands: ca (Copy CA) | 2032 (Secret Lore) | buy (Pump.fun) | game (Cyber Tap) | vote (Daily Vote) | socials (Links) | clear',
+      ca: 'SOLANA CA: <strong>89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump</strong> (Copied to clipboard ✓)',
+      '2032': 'DECRYPTED TRANSMISSION: Quantum nodes breached. Early curve holders on Solana are the architects of the new resistance.',
+      buy: 'Routing to Pump.fun bonding curve... Click "BUY $SAIH ON PUMP.FUN" below.',
+      game: 'Launching Cyber Tap protocol... Access @SAIHGame_bot on Telegram.',
+      vote: 'Scrolling to Daily Voting Mission (7 trackers)...',
+      socials: 'Global Hub: t.me/SuperAI_Hacker | X: @SuperAIHacker'
+    };
+
+    cmdInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        const raw = cmdInput.value.trim();
+        const cmd = raw.toLowerCase();
+        if (!raw) return;
+
+        const userLine = document.createElement('p');
+        userLine.style.color = '#7da892';
+        userLine.textContent = `root@2032:~$ ${raw}`;
+        termOutput.appendChild(userLine);
+
+        if (cmd === 'clear') {
+          termOutput.innerHTML = '';
+        } else if (terminalCommands[cmd]) {
+          const replyLine = document.createElement('p');
+          replyLine.style.color = '#00ff88';
+          replyLine.innerHTML = `[AI_2032] ${terminalCommands[cmd]}`;
+          termOutput.appendChild(replyLine);
+
+          if (cmd === 'ca') copyCA();
+          if (cmd === 'vote') document.getElementById('vote').scrollIntoView({ behavior: 'smooth' });
+          if (cmd === 'game') document.getElementById('game').scrollIntoView({ behavior: 'smooth' });
+          if (cmd === 'socials') document.getElementById('socials').scrollIntoView({ behavior: 'smooth' });
+        } else {
+          const errLine = document.createElement('p');
+          errLine.style.color = '#ff007f';
+          errLine.textContent = `[ERR] Unknown command "${raw}". Type "help" for available commands.`;
+          termOutput.appendChild(errLine);
+        }
+
+        cmdInput.value = '';
+        termOutput.scrollTop = termOutput.scrollHeight;
+      }
+    });
+
     const canvas = document.getElementById('matrix-canvas');
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
@@ -468,20 +565,3 @@
       ctx.font = fontSize + 'px monospace';
 
       for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
-        drops[i]++;
-      }
-    }
-    setInterval(drawMatrix, 50);
-
-    window.addEventListener('resize', () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    });
-  </script>
-</body>
-</html>
