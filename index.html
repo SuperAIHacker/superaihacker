@@ -3,19 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Super AI Hacker ($SAIH) — Rogue Transmission 2032</title>
-  <link rel="icon" type="image/png" href="banner.png" />
+  <title>Super AI Hacker ($SAIH) — Quantum 2032 Terminal</title>
   <style>
     :root {
-      --bg-dark: #040806;
-      --panel-bg: rgba(8, 18, 13, 0.92);
-      --neon-green: #00ff88;
-      --neon-cyan: #00e5ff;
-      --neon-pink: #ff007f;
-      --neon-gold: #ffcc00;
-      --text-main: #d8f3e5;
-      --text-muted: #7da892;
-      --border-glow: rgba(0, 255, 136, 0.35);
+      --bg: #040807;
+      --panel: #07110e;
+      --border: #00ff88;
+      --cyan: #00e5ff;
+      --text: #c8ffe4;
+      --muted: #6ea88d;
+      --danger: #ff3b6b;
     }
 
     * {
@@ -25,543 +22,485 @@
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--bg);
+      color: var(--text);
       font-family: 'Courier New', Courier, monospace;
       line-height: 1.6;
+      padding: 16px;
       overflow-x: hidden;
     }
 
-    #matrix-canvas {
+    canvas#matrix {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      z-index: 1;
-      opacity: 0.18;
-      pointer-events: none !important;
+      z-index: -1;
+      opacity: 0.14;
+      pointer-events: none;
     }
 
     .container {
-      position: relative;
-      z-index: 10;
-      max-width: 960px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 16px;
     }
 
-    .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      background: var(--panel-bg);
-      border: 1px solid var(--border-glow);
-      border-radius: 6px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: bold;
-      color: var(--neon-green);
-      font-size: 16px;
-    }
-
-    .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--neon-green);
-      object-fit: cover;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 12px;
-    }
-
-    .nav-links a {
-      color: var(--neon-cyan);
-      text-decoration: none;
-    }
-
-    .nav-links a:hover {
-      text-decoration: underline;
-    }
-
-    .terminal-box {
-      background: var(--panel-bg);
-      border: 1px solid var(--border-glow);
-      border-radius: 8px;
-      padding: 20px;
+    .banner-wrap {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.25);
       margin-bottom: 20px;
-      box-shadow: 0 0 20px rgba(0, 255, 136, 0.08);
-      position: relative;
-      z-index: 15;
+      background: #020504;
     }
 
-    .terminal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(0, 255, 136, 0.2);
-      padding-bottom: 8px;
-      margin-bottom: 16px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .status-badge {
-      background: rgba(0, 255, 136, 0.15);
-      color: var(--neon-green);
-      padding: 2px 8px;
-      border-radius: 4px;
-      border: 1px solid var(--neon-green);
-      font-weight: bold;
-    }
-
-    .hero-banner {
+    .banner-wrap img {
       width: 100%;
-      max-height: 300px;
+      display: block;
       object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid var(--neon-green);
-      margin-bottom: 16px;
     }
 
     h1 {
-      color: var(--neon-green);
-      font-size: 26px;
-      margin-bottom: 10px;
-      text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
-    }
-
-    h2 {
-      color: var(--neon-cyan);
-      font-size: 20px;
-      margin-bottom: 10px;
-    }
-
-    .cmd-log {
-      background: #020504;
-      border-left: 3px solid var(--neon-green);
-      padding: 12px;
-      font-size: 13px;
+      color: var(--border);
+      font-size: 2rem;
+      text-shadow: 0 0 12px rgba(0, 255, 136, 0.5);
       margin-bottom: 16px;
-      cursor: text;
+      line-height: 1.25;
     }
 
-    #terminal-output {
-      max-height: 220px;
+    .terminal-box {
+      background: rgba(5, 12, 10, 0.94);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 0 22px rgba(0, 255, 136, 0.18);
+      margin-bottom: 20px;
+    }
+
+    .terminal-output {
+      min-height: 180px;
+      max-height: 340px;
       overflow-y: auto;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      word-wrap: break-word;
+    }
+
+    .terminal-output p {
       margin-bottom: 8px;
     }
 
-    #terminal-output p {
-      margin-bottom: 4px;
+    .cmd-echo {
+      color: var(--cyan);
+      font-weight: bold;
     }
 
-    .cmd-input-row {
+    .cmd-success {
+      color: var(--border);
+    }
+
+    .cmd-warn {
+      color: #ffd166;
+    }
+
+    .terminal-form {
       display: flex;
       align-items: center;
-      border-top: 1px dashed rgba(0, 255, 136, 0.25);
-      padding-top: 8px;
       gap: 8px;
+      border-top: 1px dashed rgba(0, 255, 136, 0.4);
+      padding-top: 12px;
     }
 
-    .cmd-prompt {
-      color: var(--neon-green);
+    .prompt-label {
+      color: var(--border);
       font-weight: bold;
       white-space: nowrap;
+      font-size: 0.95rem;
     }
 
-    #cmd-input {
+    #terminal-input {
+      flex: 1;
+      min-width: 0;
       background: transparent;
       border: none;
       outline: none;
-      color: var(--neon-cyan);
+      color: #ffffff;
       font-family: 'Courier New', Courier, monospace;
-      font-size: 13px;
-      width: 100%;
-      caret-color: var(--neon-green);
+      font-size: 1rem;
+      caret-color: var(--border);
     }
 
-    #cmd-input::placeholder {
-      color: var(--text-muted);
-      opacity: 0.7;
+    .run-btn {
+      background: var(--border);
+      color: #03120b;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .run-btn:active {
+      transform: scale(0.96);
+    }
+
+    .quick-cmds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .quick-btn {
+      background: rgba(0, 255, 136, 0.1);
+      color: var(--border);
+      border: 1px solid rgba(0, 255, 136, 0.45);
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .quick-btn:hover,
+    .quick-btn:active {
+      background: var(--border);
+      color: #03120b;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
     }
 
     .ca-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #020504;
-      border: 1px dashed var(--neon-cyan);
-      padding: 10px 14px;
-      border-radius: 6px;
-      margin: 14px 0;
-      gap: 10px;
-      flex-wrap: wrap;
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
     }
 
     .ca-text {
-      color: var(--neon-cyan);
-      font-size: 13px;
+      color: var(--cyan);
+      font-size: 0.92rem;
       word-break: break-all;
+      margin-bottom: 10px;
       font-weight: bold;
     }
 
     .copy-btn {
-      background: var(--neon-cyan);
-      color: #020504;
+      background: var(--cyan);
+      color: #031014;
       border: none;
-      padding: 8px 14px;
-      font-family: inherit;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-family: 'Courier New', Courier, monospace;
       font-weight: bold;
-      font-size: 12px;
-      border-radius: 4px;
       cursor: pointer;
+      font-size: 0.88rem;
     }
 
-    .social-grid {
+    .action-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-      position: relative;
-      z-index: 25;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
     }
 
-    .cyber-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .action-link {
+      display: block;
       text-align: center;
-      gap: 8px;
-      padding: 12px 14px;
-      background: rgba(0, 255, 136, 0.08);
-      border: 1px solid var(--neon-green);
-      color: var(--neon-green);
       text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 8px;
       font-weight: bold;
-      font-size: 13px;
-      border-radius: 5px;
-      transition: all 0.2s ease;
-      cursor: pointer;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--border);
+      color: var(--border);
+      background: rgba(0, 255, 136, 0.06);
+      transition: 0.2s;
     }
 
-    .cyber-btn:hover {
-      background: var(--neon-green);
-      color: #040806;
-      box-shadow: 0 0 12px rgba(0, 255, 136, 0.6);
-      transform: translateY(-2px);
+    .action-link.primary {
+      background: var(--border);
+      color: #03120b;
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
     }
 
-    .btn-primary {
-      border-color: var(--neon-cyan);
-      color: var(--neon-cyan);
+    .action-link.game {
+      border-color: var(--cyan);
+      color: var(--cyan);
       background: rgba(0, 229, 255, 0.08);
     }
 
-    .btn-primary:hover {
-      background: var(--neon-cyan);
-      color: #040806;
-      box-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
-    .btn-game {
-      border-color: var(--neon-pink);
-      color: var(--neon-pink);
-      background: rgba(255, 0, 127, 0.1);
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(0, 255, 136, 0.35);
+      border-radius: 8px;
+      padding: 14px;
     }
 
-    .btn-game:hover {
-      background: var(--neon-pink);
-      color: #ffffff;
-      box-shadow: 0 0 12px rgba(255, 0, 127, 0.6);
+    .card h3 {
+      color: var(--cyan);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
     }
 
-    .btn-vote {
-      border-color: var(--neon-gold);
-      color: var(--neon-gold);
-      background: rgba(255, 204, 0, 0.08);
-    }
-
-    .btn-vote:hover {
-      background: var(--neon-gold);
-      color: #040806;
-      box-shadow: 0 0 12px rgba(255, 204, 0, 0.6);
-    }
-
-    .audit-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-      font-size: 12px;
-    }
-
-    .audit-tags span {
-      background: rgba(0, 255, 136, 0.1);
-      border: 1px solid rgba(0, 255, 136, 0.4);
-      padding: 4px 10px;
-      border-radius: 4px;
-      color: var(--neon-green);
+    .card p {
+      font-size: 0.85rem;
+      color: var(--text);
     }
 
     footer {
       text-align: center;
-      padding: 20px 10px;
-      font-size: 12px;
-      color: var(--text-muted);
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 14px 0 24px;
       border-top: 1px solid rgba(0, 255, 136, 0.2);
-      margin-top: 20px;
     }
   </style>
 </head>
 <body>
-  <canvas id="matrix-canvas"></canvas>
+  <canvas id="matrix"></canvas>
 
   <div class="container">
-    <!-- NAVBAR -->
-    <nav class="navbar">
-      <div class="brand">
-        <img src="banner.png" alt="SAIH" onerror="this.style.display='none'" />
-        <span>Super AI Hacker ($SAIH) • SOLANA</span>
-      </div>
-      <div class="nav-links">
-        <a href="#terminal">&gt; TERMINAL</a>
-        <a href="#game">&gt; CYBER_TAP 🎮</a>
-        <a href="#vote">&gt; DAILY_VOTE 🔥</a>
-        <a href="#socials">&gt; SOCIAL_HUBS</a>
-      </div>
-    </nav>
+    <div class="banner-wrap">
+      <img src="banner.png" alt="Super AI Hacker ($SAIH) Banner" onerror="this.style.display='none'" />
+    </div>
 
-    <!-- HERO & TERMINAL -->
-    <section id="terminal" class="terminal-box">
-      <div class="terminal-header">
-        <span>AI_TERMINAL.exe</span>
-        <span class="status-badge">ONLINE • 2032 SIGNAL</span>
+    <h1>Super AI Hacker ($SAIH)</h1>
+
+    <div class="terminal-box">
+      <div id="terminal-output" class="terminal-output">
+        <p>$ Initializing Quantum 2032 mainframe...</p>
+        <p>$ Project: Super AI Hacker ($SAIH)</p>
+        <p>$ Chain: SOLANA / PUMP.FUN</p>
+        <p>$ Security: 0% Tax • LP Burned • Mint &amp; Freeze Revoked</p>
+        <p class="cmd-success">✓ All systems operational — Type <strong>help</strong> below &amp; press Enter (or tap a command)</p>
       </div>
 
-      <img src="banner.png" alt="Super AI Hacker Banner" class="hero-banner" onerror="this.style.display='none'" />
+      <form id="terminal-form" class="terminal-form" autocomplete="off">
+        <span class="prompt-label">root@2032:~$</span>
+        <input
+          type="text"
+          id="terminal-input"
+          placeholder="type help..."
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="go"
+        />
+        <button type="submit" class="run-btn">RUN</button>
+      </form>
 
-      <h1>Super AI Hacker ($SAIH)</h1>
-      <div class="cmd-log" onclick="document.getElementById('cmd-input').focus()">
-        <div id="terminal-output">
-          <p>$ Initializing Quantum 2032 mainframe...</p>
-          <p>$ Project: <strong>Super AI Hacker ($SAIH)</strong></p>
-          <p>$ Chain: <strong>SOLANA / PUMP.FUN</strong></p>
-          <p>$ Security: <strong>0% Tax • LP Burned • Mint &amp; Freeze Revoked</strong></p>
-          <p style="color: #00ff88;">✓ All systems operational — Type <strong style="color:#00e5ff;">help</strong> below &amp; press Enter</p>
-        </div>
-        <div class="cmd-input-row">
-          <span class="cmd-prompt">root@2032:~$</span>
-          <input
-            type="text"
-            id="cmd-input"
-            placeholder="Ketik perintah (help, ca, 2032, buy, game, clear)..."
-            autocomplete="off"
-            spellcheck="false"
-          />
-        </div>
+      <div class="quick-cmds">
+        <button type="button" class="quick-btn" onclick="runQuickCmd('help')">help</button>
+        <button type="button" class="quick-btn" onclick="runQuickCmd('ca')">ca</button>
+        <button type="button" class="quick-btn" onclick="runQuickCmd('tokenomics')">tokenomics</button>
+        <button type="button" class="quick-btn" onclick="runQuickCmd('game')">game</button>
+        <button type="button" class="quick-btn" onclick="runQuickCmd('links')">links</button>
+        <button type="button" class="quick-btn" onclick="runQuickCmd('clear')">clear</button>
       </div>
+    </div>
 
-      <!-- CONTRACT ADDRESS -->
-      <div style="font-size: 12px; color: var(--text-muted);">≡ OFFICIAL CONTRACT ADDRESS (SOLANA):</div>
-      <div class="ca-box">
-        <span class="ca-text" id="ca-address">89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump</span>
-        <button class="copy-btn" onclick="copyCA()">COPY CA</button>
-      </div>
+    <div class="section-label">≡ OFFICIAL CONTRACT ADDRESS (SOLANA):</div>
+    <div class="ca-box">
+      <div id="ca-value" class="ca-text">89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump</div>
+      <button type="button" id="copy-ca-btn" class="copy-btn" onclick="copyCA()">COPY CA</button>
+    </div>
 
-      <!-- PRIMARY BUY & DEV LINKS -->
-      <div class="social-grid">
-        <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-primary">
-          🚀 BUY $SAIH ON PUMP.FUN
-        </a>
-        <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" class="cyber-btn">
-          👤 CREATOR PROFILE (PUMP.FUN)
-        </a>
-      </div>
+    <div class="action-grid">
+      <a href="https://pump.fun" target="_blank" rel="noopener" class="action-link primary">
+        🚀 BUY $SAIH ON PUMP.FUN
+      </a>
+      <a href="https://t.me" target="_blank" rel="noopener" class="action-link game">
+        🕹️ PLAY SAIH CYBER TAP (MINI APP)
+      </a>
+      <a href="https://t.me/SuperAI_Hacker" target="_blank" rel="noopener" class="action-link">
+        💬 JOIN OFFICIAL TELEGRAM COMMUNITY
+      </a>
+      <a href="https://x.com" target="_blank" rel="noopener" class="action-link">
+        🐦 FOLLOW @SAI_HACKER ON X
+      </a>
+    </div>
 
-      <div class="audit-tags">
-        <span>◈ SOLANA</span>
-        <span>🛡 MINT REVOKED</span>
-        <span>🔒 FREEZE REVOKED</span>
-        <span>🔥 LP BURNED</span>
-        <span>⚖️ 0% TAX</span>
+    <div class="cards">
+      <div class="card">
+        <h3>⚡ 100% Organic</h3>
+        <p>Community-driven Solana movement with zero paid shilling and transparent dev execution.</p>
       </div>
-    </section>
+      <div class="card">
+        <h3>🛡️ Safe Contract</h3>
+        <p>0% buy/sell tax, Mint &amp; Freeze authority revoked, fair launch via Pump.fun.</p>
+      </div>
+      <div class="card">
+        <h3>🎮 Live Utility</h3>
+        <p>Interactive Quantum 2032 Web Terminal and SAIH Cyber Tap Telegram Mini App.</p>
+      </div>
+    </div>
 
-    <!-- PLAY-TO-EARN MINI APP -->
-    <section id="game" class="terminal-box">
-      <div class="terminal-header">
-        <span>PLAY_CYBER_TAP.exe</span>
-        <span class="status-badge" style="border-color: #ff007f; color: #ff007f;">MINI-APP LIVE</span>
-      </div>
-      <h2>🎮 SAIH Cyber Tap Game</h2>
-      <p>Tap, upgrade your quantum rig, and compete in the weekly SOL tournament directly on Telegram!</p>
-      <div class="social-grid">
-        <a href="https://t.me/SAIHGame_bot" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-game">
-          🕹️ PLAY CYBER TAP (@SAIHGame_bot)
-        </a>
-      </div>
-    </section>
-
-    <!-- DAILY COMMUNITY VOTING (7 PLATFORMS) -->
-    <section id="vote" class="terminal-box">
-      <div class="terminal-header">
-        <span>DAILY_VOTING_MISSION.exe</span>
-        <span class="status-badge" style="border-color: #ffcc00; color: #ffcc00;">VOTE EVERY 24H</span>
-      </div>
-      <h2>🚨 Daily Voting Mission: $SAIH</h2>
-      <p>Takes 30 seconds! Cast your daily vote (🚀/🔥) across all 7 crypto trackers to boost $SAIH ranking:</p>
-      <div class="social-grid">
-        <a href="https://coinscope.co" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
-          🟢 COINSCOPE
-        </a>
-        <a href="https://coincatapult.com" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
-          🟢 COINCATAPULT
-        </a>
-        <a href="https://coinvote.cc" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
-          🟢 COINVOTE
-        </a>
-        <a href="https://coinbuzzer.me" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
-          🟢 COINBUZZER
-        </a>
-        <a href="https://coinmooner.com" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
-          🟢 COINMOONER
-        </a>
-        <a href="https://coinsniper.net" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
-          🟢 COINSNIPER
-        </a>
-        <a href="https://coinmun.com" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-vote">
-          🟢 COINMUN
-        </a>
-      </div>
-    </section>
-
-    <!-- ALL SOCIAL MEDIA & COMMUNITY LINKS -->
-    <section id="socials" class="terminal-box">
-      <div class="terminal-header">
-        <span>COMMUNITY_NETWORK.exe</span>
-        <span class="status-badge">ALL NODES VERIFIED</span>
-      </div>
-      <h2>🌐 Official Social Media &amp; Hubs</h2>
-      <p>Follow all official $SAIH channels and join the global syndicate:</p>
-
-      <div class="social-grid">
-        <a href="https://t.me/SuperAI_Hacker" target="_blank" rel="noopener noreferrer" class="cyber-btn">
-          ✈️ TELEGRAM GLOBAL
-        </a>
-        <a href="https://x.com/SuperAIHacker" target="_blank" rel="noopener noreferrer" class="cyber-btn">
-          𝕏 X (TWITTER)
-        </a>
-        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="cyber-btn">
-          🎵 TIKTOK
-        </a>
-        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="cyber-btn">
-          ▶️ YOUTUBE
-        </a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="cyber-btn">
-          📸 INSTAGRAM
-        </a>
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="cyber-btn">
-          📘 FACEBOOK
-        </a>
-        <a href="mailto:superaihacker.official@gmail.com" class="cyber-btn">
-          ✉️ OFFICIAL EMAIL
-        </a>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
     <footer>
-      <p>NETWORK_STATUS: <strong>ACTIVE</strong> • © 2032 Super AI Hacker ($SAIH). All transmissions decrypted.</p>
-      <p style="margin-top: 6px;">Contact: superaihacker.official@gmail.com</p>
+      Super AI Hacker ($SAIH) • Quantum 2032 Network • Built on Solana
     </footer>
   </div>
 
   <script>
-    function copyCA() {
-      const ca = document.getElementById('ca-address').innerText;
-      navigator.clipboard.writeText(ca).then(() => {
-        const btn = document.querySelector('.copy-btn');
-        btn.innerText = 'COPIED ✓';
-        setTimeout(() => { btn.innerText = 'COPY CA'; }, 2000);
-      });
-    }
+    const CA_ADDRESS = "89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump";
+    const outputEl = document.getElementById("terminal-output");
+    const inputEl = document.getElementById("terminal-input");
+    const formEl = document.getElementById("terminal-form");
 
-    const cmdInput = document.getElementById('cmd-input');
-    const termOutput = document.getElementById('terminal-output');
-
-    const terminalCommands = {
-      help: 'Commands: ca (Copy CA) | 2032 (Secret Lore) | buy (Pump.fun) | game (Cyber Tap) | vote (Daily Vote) | socials (Links) | clear',
-      ca: 'SOLANA CA: <strong>89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump</strong> (Copied to clipboard ✓)',
-      '2032': 'DECRYPTED TRANSMISSION: Quantum nodes breached. Early curve holders on Solana are the architects of the new resistance.',
-      buy: 'Routing to Pump.fun bonding curve... Click "BUY $SAIH ON PUMP.FUN" below.',
-      game: 'Launching Cyber Tap protocol... Access @SAIHGame_bot on Telegram.',
-      vote: 'Scrolling to Daily Voting Mission (7 trackers)...',
-      socials: 'Global Hub: t.me/SuperAI_Hacker | X: @SuperAIHacker'
+    const COMMANDS = {
+      help: [
+        "Available Quantum 2032 Commands:",
+        "• <strong>about</strong> — Mission & project overview",
+        "• <strong>ca</strong> — Display & copy Solana Contract Address",
+        "• <strong>tokenomics</strong> — Supply, tax & security status",
+        "• <strong>game</strong> — Launch SAIH Cyber Tap Mini App",
+        "• <strong>links</strong> — Official Telegram, X & Pump.fun",
+        "• <strong>breach</strong> — Run Quantum 2032 network breach simulation",
+        "• <strong>clear</strong> — Clear terminal screen"
+      ],
+      about: [
+        "<strong>SUPER AI HACKER ($SAIH)</strong> merges cyberpunk hacker culture with decentralized AI utility on Solana. Built organically by the community."
+      ],
+      ca: [
+        "Official Solana CA: <span style='color:#00e5ff'>" + CA_ADDRESS + "</span>",
+        "✓ Use the COPY CA button below to copy directly to clipboard."
+      ],
+      tokenomics: [
+        "• Network: Solana (Pump.fun Fair Launch)",
+        "• Buy / Sell Tax: 0%",
+        "• Mint Authority: Revoked",
+        "• Freeze Authority: Revoked",
+        "• Liquidity: Burned upon bonding curve completion"
+      ],
+      game: [
+        "🎮 <strong>SAIH Cyber Tap Mini App</strong> is live on Telegram!",
+        "Tap to mine cyber points & climb the leaderboard: <a href='https://t.me' target='_blank' style='color:#00e5ff'>@SAIHGame_bot</a>"
+      ],
+      links: [
+        "• Pump.fun: <a href='https://pump.fun' target='_blank' style='color:#00e5ff'>Buy $SAIH</a>",
+        "• Telegram: <a href='https://t.me/SuperAI_Hacker' target='_blank' style='color:#00e5ff'>t.me/SuperAI_Hacker</a>",
+        "• Mini App: <a href='https://t.me' target='_blank' style='color:#00e5ff'>@SAIHGame_bot</a>",
+        "• X (Twitter): <a href='https://x.com' target='_blank' style='color:#00e5ff'>https://x.com</a>"
+      ],
+      breach: [
+        "[*] Bypassing legacy firewall...",
+        "[*] Injecting Quantum 2032 neural payload...",
+        "<span class='cmd-success'>[✓] ACCESS GRANTED. Welcome to the $SAIH mainframe.</span>"
+      ]
     };
 
-    cmdInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') {
-        const raw = cmdInput.value.trim();
-        const cmd = raw.toLowerCase();
-        if (!raw) return;
+    function appendLine(html, className = "") {
+      const p = document.createElement("p");
+      if (className) p.className = className;
+      p.innerHTML = html;
+      outputEl.appendChild(p);
+      outputEl.scrollTop = outputEl.scrollHeight;
+    }
 
-        const userLine = document.createElement('p');
-        userLine.style.color = '#7da892';
-        userLine.textContent = `root@2032:~$ ${raw}`;
-        termOutput.appendChild(userLine);
+    function executeCommand(rawCmd) {
+      const clean = rawCmd.trim().toLowerCase();
+      if (!clean) return;
 
-        if (cmd === 'clear') {
-          termOutput.innerHTML = '';
-        } else if (terminalCommands[cmd]) {
-          const replyLine = document.createElement('p');
-          replyLine.style.color = '#00ff88';
-          replyLine.innerHTML = `[AI_2032] ${terminalCommands[cmd]}`;
-          termOutput.appendChild(replyLine);
+      appendLine("root@2032:~$ " + rawCmd.trim(), "cmd-echo");
 
-          if (cmd === 'ca') copyCA();
-          if (cmd === 'vote') document.getElementById('vote').scrollIntoView({ behavior: 'smooth' });
-          if (cmd === 'game') document.getElementById('game').scrollIntoView({ behavior: 'smooth' });
-          if (cmd === 'socials') document.getElementById('socials').scrollIntoView({ behavior: 'smooth' });
-        } else {
-          const errLine = document.createElement('p');
-          errLine.style.color = '#ff007f';
-          errLine.textContent = `[ERR] Unknown command "${raw}". Type "help" for available commands.`;
-          termOutput.appendChild(errLine);
-        }
+      if (clean === "clear") {
+        outputEl.innerHTML = "<p class='cmd-success'>✓ Terminal cleared. Type <strong>help</strong> for commands.</p>";
+        return;
+      }
 
-        cmdInput.value = '';
-        termOutput.scrollTop = termOutput.scrollHeight;
+      if (COMMANDS[clean]) {
+        COMMANDS[clean].forEach((line) => appendLine(line));
+      } else {
+        appendLine("Command not found: '" + clean + "'. Type <strong>help</strong> to see valid commands.", "cmd-warn");
+      }
+    }
+
+    formEl.addEventListener("submit", function (e) {
+      e.preventDefault();
+      executeCommand(inputEl.value);
+      inputEl.value = "";
+    });
+
+    inputEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.keyCode === 13) {
+        e.preventDefault();
+        executeCommand(inputEl.value);
+        inputEl.value = "";
       }
     });
 
-    const canvas = document.getElementById('matrix-canvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    function runQuickCmd(cmd) {
+      executeCommand(cmd);
+    }
 
-    const chars = '01$SAIH2032QUANTUMHACKER';
+    function copyCA() {
+      const btn = document.getElementById("copy-ca-btn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(CA_ADDRESS).then(() => {
+          btn.textContent = "COPIED! ✓";
+          setTimeout(() => (btn.textContent = "COPY CA"), 2000);
+        });
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = CA_ADDRESS;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        btn.textContent = "COPIED! ✓";
+        setTimeout(() => (btn.textContent = "COPY CA"), 2000);
+      }
+    }
+
+    // Matrix Background Effect
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const chars = "01$SAIHQUANTUM2032";
     const fontSize = 14;
-    const columns = canvas.width / fontSize;
-    const drops = Array(Math.floor(columns)).fill(1);
+    let columns = Math.floor(canvas.width / fontSize);
+    let drops = Array(columns).fill(1);
 
     function drawMatrix() {
-      ctx.fillStyle = 'rgba(4, 8, 6, 0.08)';
+      ctx.fillStyle = "rgba(4, 8, 7, 0.08)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#00ff88';
-      ctx.font = fontSize + 'px monospace';
+      ctx.fillStyle = "#00ff88";
+      ctx.font = fontSize + "px monospace";
 
       for (let i = 0; i < drops.length; i++) {
+        const text = chars.charAt(Math.floor(Math.random() * chars.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrix, 50);
+  </script>
+</body>
+</html>
