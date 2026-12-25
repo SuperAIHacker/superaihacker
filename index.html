@@ -85,7 +85,7 @@
       color: #34d399; font-weight: 700; font-size: 12px; letter-spacing: 1px;
       border-radius: 6px; margin-bottom: 10px;
     }
-    .btn-cyan { border-color: #22d3ee; color: #67e8f9; background: rgba(34, 211, 238, 0.1); }
+    .btn-cyan { border-color: #22d3ee; color: #67e8f9; background: rgba(34, 211, 238, 0.12); }
     .vote-row { display: flex; justify-content: space-between; align-items: center; text-align: left; }
     .badge { border: 1px solid rgba(16,185,129,0.45); background: rgba(16,185,129,0.08); color: #34d399; padding: 5px 10px; border-radius: 8px; font-size: 11px; }
   </style>
@@ -113,7 +113,6 @@
   </header>
 
   <main>
-    <!-- 1. HERO, BANNER & AI TERMINAL -->
     <section id="terminal" class="card">
       <div class="win-bar">
         <div class="dots">
@@ -123,7 +122,6 @@
         <span class="status-live mono"><span class="pulse"></span> ONLINE • DAY 13+</span>
       </div>
 
-      <!-- Banner Utama -->
       <div class="banner-box">
         <img src="banner.png" alt="Super AI Hacker Banner" />
       </div>
@@ -145,7 +143,6 @@
 
       <h1 style="text-align:center; font-size:34px; font-weight:800; color:#34d399; line-height:1.15; margin-bottom:16px;">Super AI Hacker</h1>
 
-      <!-- Console Terminal -->
       <div class="sub-box logs mono">
         <p>$ Initializing AI analysis...</p>
         <p>$ Analyzing project: <strong style="color:#fff">Super AI Hacker ($SAIH)</strong></p>
@@ -154,7 +151,6 @@
         <p style="margin-top:6px;">&#10003; All systems operational - Resistance active</p>
       </div>
 
-      <!-- Wave Visualizer -->
       <div class="sub-box">
         <div class="win-bar" style="margin-bottom:8px; padding-bottom:6px;">
           <span class="mono" style="font-size:11px; color:#9ca3af;">AI_VISUALIZER</span>
@@ -169,17 +165,39 @@
         </div>
       </div>
 
-      <!-- Tombol Utama -->
       <a href="https://pump.fun" target="_blank" rel="noopener" class="btn mono">&rsaquo; BUY $SAIH ON PUMP.FUN</a>
       <a href="https://dexscreener.com" target="_blank" rel="noopener" class="btn mono" style="color:#fff;">&rsaquo; VIEW LIVE CHART (DEXSCREENER)</a>
       <a href="#vote-mission" class="btn mono" style="border-color:#f59e0b; color:#fcd34d;">&rsaquo; DAILY VOTING MISSION (7 TRACKERS) &#128640;</a>
 
-      <!-- KARTU KHUSUS GAME SAIH CYBER TAP -->
       <div id="cyber-game" class="sub-box" style="border-color:#22d3ee; text-align:center; margin-top:14px;">
         <p class="mono" style="font-size:11px; color:#67e8f9; margin-bottom:4px;">&#127918; PLAY-TO-EARN MINI APP</p>
         <h3 style="font-size:18px; font-weight:800; color:#fff; margin-bottom:6px;">SAIH Cyber Tap Game</h3>
-```html
-    <!-- 2. DAILY VOTING MISSION (7 TRACKERS) -->
+        <p style="font-size:12px; color:#d1d5db; margin-bottom:12px;">Tap, upgrade your quantum rig, and compete in the weekly SOL tournament!</p>
+        <a href="https://t.me" target="_blank" rel="noopener" class="btn btn-cyan mono" style="margin-bottom:8px;">
+          &rsaquo; PLAY ON TELEGRAM BOT (@SAIHGame_bot)
+        </a>
+        <a href="https://github.io" target="_blank" rel="noopener" class="btn mono" style="margin-bottom:0;">
+          &rsaquo; PLAY IN WEB BROWSER
+        </a>
+      </div>
+
+      <div class="sub-box" style="margin-top:14px;">
+        <p class="mono" style="text-align:center; font-size:12px; color:#9ca3af; margin-bottom:10px;">&#8801; CONTRACT_ADDRESS:</p>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0c1619; border:1px solid #143326; border-radius:8px; padding:10px 12px;">
+          <code id="contractText" class="mono" style="font-size:12px; color:#fff; word-break:break-all;">89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump</code>
+          <button onclick="copyContract()" style="background:rgba(16,185,129,0.18); border:1px solid #10b981; color:#34d399; padding:6px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; shrink:0;" class="mono">
+            <span id="copyLabel">COPY</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;" class="mono">
+        <span class="badge">&#9672; SOLANA</span>
+        <span class="badge">&#128737; MINT LOCKED</span>
+        <span class="badge">&#128274; FREEZE LOCKED</span>
+        <span class="badge">&#9881; UPDATE LOCKED</span>
+      </div>
+    </section>
     <section id="vote-mission" class="card" style="border-color:#10b981;">
       <div class="win-bar">
         <div class="dots">
@@ -224,13 +242,12 @@
       </a>
 
       <div style="text-align:center; margin-top:10px;">
-        <a href="https://t.me/SuperAI_Hacker" target="_blank" rel="noopener" class="mono" style="font-size:12px; color:#34d399;">
+        <a href="https://t.me" target="_blank" rel="noopener" class="mono" style="font-size:12px; color:#34d399;">
           Done voting? Drop "VOTED &#9889;" in our Telegram Chat &rarr;
         </a>
       </div>
     </section>
 
-    <!-- 3. TOKEN CORE & STATUS -->
     <section id="token-core" class="card">
       <div class="win-bar">
         <div class="dots">
@@ -259,7 +276,6 @@
       </div>
     </section>
 
-    <!-- 4. HOW TO BUY $SAIH -->
     <section id="how-to-buy" class="card" style="text-align:center;">
       <span class="mono" style="font-size:11px; color:#34d399; border:1px solid #143326; padding:4px 12px; border-radius:99px;">TRADING_GUIDE.exe</span>
       <h2 style="font-size:22px; font-weight:800; color:#fff; margin:12px 0 6px;">How to Buy $SAIH</h2>
@@ -288,14 +304,13 @@
       </div>
     </section>
 
-    <!-- 5. COMMUNITY & FOOTER -->
     <section id="community" class="card" style="text-align:center;">
       <span class="mono" style="font-size:11px; color:#34d399; border:1px solid #143326; padding:4px 12px; border-radius:99px;">COMMUNITY_NETWORK.exe</span>
       <h2 style="font-size:22px; font-weight:800; color:#fff; margin:12px 0 6px;">Join the Community</h2>
       <p style="font-size:13px; color:#9ca3af; margin-bottom:16px;">Connect with the $SAIH community and be part of the future</p>
 
-      <a href="https://t.me/SuperAI_Hacker" target="_blank" rel="noopener" class="btn mono">&rsaquo; JOIN TELEGRAM (@SUPERAI_HACKER)</a>
-      <a href="https://x.com/SuperAIHacker" target="_blank" rel="noopener" class="btn mono">&rsaquo; FOLLOW X (@SUPERAIHACKER)</a>
+      <a href="https://t.me" target="_blank" rel="noopener" class="btn mono">&rsaquo; JOIN TELEGRAM (@SUPERAI_HACKER)</a>
+      <a href="https://x.com" target="_blank" rel="noopener" class="btn mono">&rsaquo; FOLLOW X (@SUPERAIHACKER)</a>
 
       <div style="margin-top:18px; padding-top:14px; border-top:1px solid #143326;">
         <div class="mono" style="display:inline-flex; align-items:center; gap:8px; background:#050a08; border:1px solid #143326; padding:6px 14px; border-radius:99px; font-size:12px; color:#34d399;">
@@ -352,4 +367,10 @@
 
     (function() {
       var el = document.getElementById('visitorCount');
-      var count = parseInt(localStorage.
+      var count = parseInt(localStorage.getItem('saih_visits') || '1342', 10) + 1;
+      localStorage.setItem('saih_visits', count);
+      el.innerText = count.toLocaleString('en-US');
+    })();
+  </script>
+</body>
+</html>
