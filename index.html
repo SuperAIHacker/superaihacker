@@ -3,29 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SUPER AI HACKER ($SAIH) — Quantum 2032 Terminal</title>
+  <title>SUPER AI HACKER ($SAIH) — Quantum 2032 Protocol</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #05080a;
-      --card-bg: rgba(10, 20, 25, 0.85);
+      --bg-dark: #030608;
+      --glass-bg: rgba(8, 18, 26, 0.72);
+      --glass-border: rgba(0, 255, 136, 0.28);
       --neon-green: #00ff88;
       --neon-cyan: #00e5ff;
-      --text-main: #e0f7fa;
-      --text-muted: #80cbc4;
+      --neon-purple: #b537f2;
+      --text-main: #eafaf6;
+      --text-muted: #7aa39c;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Courier New', Courier, monospace;
     }
 
     body {
       background-color: var(--bg-dark);
       color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
       overflow-x: hidden;
       line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0, 255, 136, 0.08) 0%, transparent 45%);
     }
 
     #matrix-bg {
@@ -34,25 +42,37 @@
       left: 0;
       width: 100%;
       height: 100%;
+      z-index: -2;
+      opacity: 0.16;
+    }
+
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
       z-index: -1;
-      opacity: 0.18;
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+      pointer-events: none;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 22px 18px;
     }
 
-    /* Banner Hero */
+    /* Premium Hero Banner */
     .hero-banner {
+      position: relative;
       width: 100%;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--neon-green);
-      box-shadow: 0 0 25px rgba(0, 255, 136, 0.25);
-      margin-bottom: 25px;
-      background: #071015;
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      box-shadow: 0 0 35px rgba(0, 229, 255, 0.18), inset 0 0 20px rgba(0, 255, 136, 0.15);
+      margin-bottom: 26px;
+      background: linear-gradient(135deg, #06121a 0%, #03080c 100%);
     }
 
     .hero-banner img {
@@ -64,111 +84,168 @@
 
     header {
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 5px 14px;
-      border: 1px solid var(--neon-cyan);
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.4);
       color: var(--neon-cyan);
-      border-radius: 20px;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-      letter-spacing: 1px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--neon-green);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--neon-green);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
     }
 
     h1 {
-      font-size: 2.3rem;
-      color: var(--neon-green);
-      text-shadow: 0 0 12px rgba(0, 255, 136, 0.6);
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #ffffff 0%, var(--neon-green) 50%, var(--neon-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 14px rgba(0, 255, 136, 0.3));
       margin-bottom: 10px;
     }
 
     .subtitle {
       color: var(--text-muted);
-      max-width: 650px;
-      margin: 0 auto 20px;
-      font-size: 0.95rem;
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 0.92rem;
     }
 
-    /* Contract Address Box */
+    /* Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Contract Box */
     .ca-box {
-      background: var(--card-bg);
-      border: 1px solid var(--neon-green);
-      border-radius: 10px;
-      padding: 15px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 25px;
-      box-shadow: 0 0 15px rgba(0, 255, 136, 0.15);
+      gap: 14px;
+      border-color: rgba(0, 255, 136, 0.45);
+    }
+
+    .ca-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 4px;
     }
 
     .ca-text {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--neon-cyan);
       word-break: break-all;
+      font-weight: 700;
     }
 
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
+    /* Buttons */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px;
-      justify-content: center;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .btn {
-      padding: 12px 22px;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 10px;
       text-decoration: none;
-      font-weight: bold;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
       cursor: pointer;
       border: none;
-      font-size: 0.95rem;
       transition: all 0.25s ease;
+      text-align: center;
+    }
+
+    .btn-game {
+      background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-green) 100%);
+      color: #020806;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.4);
+    }
+
+    .btn-game:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(0, 255, 136, 0.65);
     }
 
     .btn-primary {
       background: var(--neon-green);
-      color: #020805;
-      box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+      color: #020806;
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.25);
     }
 
     .btn-primary:hover {
-      background: #00cc6e;
+      background: #2aff9d;
       transform: translateY(-2px);
     }
 
     .btn-outline {
-      background: transparent;
+      background: rgba(0, 229, 255, 0.05);
       color: var(--neon-cyan);
-      border: 1px solid var(--neon-cyan);
+      border: 1px solid rgba(0, 229, 255, 0.4);
     }
 
     .btn-outline:hover {
-      background: rgba(0, 229, 255, 0.12);
+      background: rgba(0, 229, 255, 0.15);
+      border-color: var(--neon-cyan);
       transform: translateY(-2px);
     }
 
-    /* Section Card */
-    .section-card {
-      background: var(--card-bg);
-      border: 1px solid rgba(0, 255, 136, 0.35);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 28px;
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(0, 255, 136, 0.2);
     }
 
     .section-title {
+      font-family: 'Orbitron', sans-serif;
       color: var(--neon-green);
-      font-size: 1.25rem;
-      margin-bottom: 14px;
-      border-bottom: 1px dashed rgba(0, 255, 136, 0.3);
-      padding-bottom: 8px;
+      font-size: 1.05rem;
+      letter-spacing: 1.2px;
     }
 
     /* DexScreener Embed */
@@ -176,14 +253,15 @@
       position: relative;
       width: 100%;
       padding-bottom: 125%;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid var(--neon-cyan);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: #050a0e;
     }
 
     @media (min-width: 900px) {
       #dexscreener-embed {
-        padding-bottom: 65%;
+        padding-bottom: 62%;
       }
     }
 
@@ -199,92 +277,115 @@
 </head>
 <body>
   <canvas id="matrix-bg"></canvas>
+  <div class="cyber-grid"></div>
 
   <div class="container">
-    <!-- BANNER LOGO -->
+    <!-- OFFICIAL BANNER -->
     <div class="hero-banner">
       <img src="banner.png" alt="Super AI Hacker ($SAIH) Official Banner" onerror="this.style.display='none'" />
     </div>
 
     <header>
-      <div class="badge">SOLANA NETWORK // QUANTUM 2032</div>
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        SOLANA MAINNET // QUANTUM 2032
+      </div>
       <h1>SUPER AI HACKER ($SAIH)</h1>
-      <p class="subtitle">Autonomous Neural Protocol & Cybernetic Meme Ecosystem on Solana. Decrypt the future.</p>
+      <p class="subtitle">Autonomous Neural Protocol & Cybernetic Gaming Ecosystem on Solana. Breach the system, earn rewards.</p>
     </header>
 
     <!-- CONTRACT ADDRESS -->
-    <div class="ca-box">
+    <div class="glass-card ca-box">
       <div>
-        <span style="color: var(--text-muted); font-size: 0.8rem;">CONTRACT ADDRESS (CA):</span><br />
-        <strong class="ca-text" id="ca-address">89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump</strong>
+        <span class="ca-label">OFFICIAL SOLANA CONTRACT ADDRESS (CA)</span>
+        <span class="ca-text" id="ca-address">89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump</span>
       </div>
       <button class="btn btn-primary" onclick="copyCA()" id="copy-btn">COPY CA</button>
     </div>
 
-    <!-- SOCIAL & BUY LINKS -->
-    <div class="btn-group">
-      <a href="https://pump.fun" target="_blank" class="btn btn-primary">BUY ON PUMP.FUN</a>
-      <a href="https://t.me" target="_blank" class="btn btn-outline">TELEGRAM</a>
-      <a href="https://x.com" target="_blank" class="btn btn-outline">X (TWITTER)</a>
+    <!-- ACTION & GAME BUTTONS -->
+    <div class="btn-grid">
+      <a href="https://github.io" target="_blank" class="btn btn-game">
+        PLAY CYBER TAP
+      </a>
+      <a href="https://t.me" target="_blank" class="btn btn-outline">
+        TELEGRAM GAME BOT
+      </a>
+      <a href="https://pump.fun" target="_blank" class="btn btn-primary">
+        BUY ON PUMP.FUN
+      </a>
+      <a href="https://t.me" target="_blank" class="btn btn-outline">
+        TELEGRAM COMMUNITY
+      </a>
+      <a href="https://x.com" target="_blank" class="btn btn-outline">
+        X (TWITTER)
+      </a>
     </div>
 
     <!-- LIVE DEXSCREENER CHART -->
-    <div class="section-card">
-      <h2 class="section-title">&gt;_ LIVE DEXSCREENER CHART</h2>
+    <div class="glass-card">
+      <div class="section-header">
+        <h2 class="section-title">&gt;_ LIVE DEXSCREENER TERMINAL</h2>
+        <span style="font-size: 0.75rem; color: var(--neon-cyan);">SOL / SAIH</span>
+      </div>
       <div id="dexscreener-embed">
         <iframe src="https://dexscreener.com"></iframe>
       </div>
-      <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px; text-align: center;">
-        *Jika grafik belum muncul, token masih dalam tahap Bonding Curve di Pump.fun sebelum migrasi ke Raydium.
+      <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 12px; text-align: center;">
+        *Live chart activates automatically once the Pump.fun bonding curve completes migration to Raydium.
       </p>
     </div>
-    <!-- INTERACTIVE TERMINAL -->
-    <div class="section-card">
-      <h2 class="section-title">&gt;_ QUANTUM SYSTEM TERMINAL</h2>
-      <div id="terminal-output" style="background: #020507; padding: 14px; border-radius: 8px; height: 150px; overflow-y: auto; font-size: 0.85rem; color: var(--neon-green); border: 1px solid #123;">
-        <div>[SYSTEM] Initializing $SAIH Neural Core v4.2...</div>
-        <div>[OK] Solana RPC Node Connected.</div>
+    <!-- QUANTUM SYSTEM TERMINAL -->
+    <div class="glass-card">
+      <div class="section-header">
+        <h2 class="section-title">&gt;_ NEURAL COMMAND CONSOLE</h2>
+        <button class="btn btn-outline" onclick="runDiagnostic()" style="padding: 6px 14px; font-size: 0.75rem;">RUN DIAGNOSTIC</button>
+      </div>
+      <div id="terminal-output" style="background: rgba(2, 5, 8, 0.9); padding: 15px; border-radius: 10px; height: 155px; overflow-y: auto; font-size: 0.83rem; color: var(--neon-green); border: 1px solid rgba(0, 229, 255, 0.25);">
+        <div>[SYSTEM] Initializing $SAIH Quantum Core v4.5...</div>
+        <div>[OK] Solana Mainnet RPC Node Synchronized.</div>
         <div>[OK] Contract Verified: 89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump</div>
-        <div>[INFO] Click "RUN DIAGNOSTIC" below to scan network status.</div>
-      </div>
-      <div style="margin-top: 12px; text-align: right;">
-        <button class="btn btn-outline" onclick="runDiagnostic()" style="padding: 8px 16px; font-size: 0.85rem;">RUN DIAGNOSTIC</button>
+        <div>[READY] Click "RUN DIAGNOSTIC" to scan live network telemetry.</div>
       </div>
     </div>
 
-    <!-- TOKENOMICS -->
-    <div class="section-card">
-      <h2 class="section-title">&gt;_ TOKENOMICS</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
-        <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 8px; border-left: 3px solid var(--neon-green);">
-          <div style="color: var(--text-muted); font-size: 0.8rem;">TOTAL SUPPLY</div>
-          <div style="font-size: 1.2rem; font-weight: bold; color: #fff;">1,000,000,000</div>
+    <!-- TOKENOMICS HUD -->
+    <div class="glass-card">
+      <div class="section-header">
+        <h2 class="section-title">&gt;_ PROTOCOL TOKENOMICS</h2>
+        <span style="font-size: 0.75rem; color: var(--neon-green);">100% FAIR LAUNCH</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+        <div style="background: rgba(2, 8, 12, 0.75); padding: 16px; border-radius: 12px; border: 1px solid rgba(0, 255, 136, 0.25); border-left: 4px solid var(--neon-green);">
+          <div style="color: var(--text-muted); font-size: 0.75rem; letter-spacing: 1px; margin-bottom: 4px;">TOTAL SUPPLY</div>
+          <div style="font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 800; color: #ffffff;">1,000,000,000</div>
         </div>
-        <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 8px; border-left: 3px solid var(--neon-cyan);">
-          <div style="color: var(--text-muted); font-size: 0.8rem;">TAX / FEE</div>
-          <div style="font-size: 1.2rem; font-weight: bold; color: #fff;">0% BUY / 0% SELL</div>
+        <div style="background: rgba(2, 8, 12, 0.75); padding: 16px; border-radius: 12px; border: 1px solid rgba(0, 229, 255, 0.25); border-left: 4px solid var(--neon-cyan);">
+          <div style="color: var(--text-muted); font-size: 0.75rem; letter-spacing: 1px; margin-bottom: 4px;">BUY / SELL TAX</div>
+          <div style="font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 800; color: #ffffff;">0% / 0%</div>
         </div>
-        <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 8px; border-left: 3px solid var(--neon-green);">
-          <div style="color: var(--text-muted); font-size: 0.8rem;">LIQUIDITY</div>
-          <div style="font-size: 1.2rem; font-weight: bold; color: #fff;">FAIR LAUNCH / BURNED</div>
+        <div style="background: rgba(2, 8, 12, 0.75); padding: 16px; border-radius: 12px; border: 1px solid rgba(0, 255, 136, 0.25); border-left: 4px solid var(--neon-green);">
+          <div style="color: var(--text-muted); font-size: 0.75rem; letter-spacing: 1px; margin-bottom: 4px;">LIQUIDITY STATUS</div>
+          <div style="font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 800; color: #ffffff;">BURNED / LOCKED</div>
         </div>
       </div>
     </div>
 
-    <!-- FOOTER & VISITOR COUNTER -->
-    <footer style="text-align: center; padding: 20px 0 40px; border-top: 1px solid rgba(0, 255, 136, 0.2); margin-top: 20px;">
-      <div style="margin-bottom: 15px;">
-        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">LIVE TERMINAL VISITORS:</p>
-        <img src="https://hits.sh" alt="Visitor Count" />
+    <!-- FOOTER & DIGITAL VISITOR COUNTER -->
+    <footer style="text-align: center; padding: 24px 0 36px; border-top: 1px solid rgba(0, 255, 136, 0.2); margin-top: 12px;">
+      <div style="display: inline-flex; align-items: center; gap: 12px; background: rgba(5, 15, 22, 0.9); border: 1px solid rgba(0, 229, 255, 0.4); padding: 10px 20px; border-radius: 999px; margin-bottom: 16px; box-shadow: 0 0 18px rgba(0, 229, 255, 0.15);">
+        <span class="pulse-dot"></span>
+        <span style="font-size: 0.78rem; color: var(--text-muted); letter-spacing: 1px;">TERMINAL VISITORS:</span>
+        <span id="visitor-count" style="font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 0.95rem; color: var(--neon-green); letter-spacing: 1.5px;">SYNCING...</span>
       </div>
-      <p style="font-size: 0.85rem; color: var(--text-muted);">
+      <p style="font-size: 0.8rem; color: var(--text-muted);">
         &copy; 2026–2032 SUPER AI HACKER ($SAIH). All Systems Operational.
       </p>
     </footer>
   </div>
 
   <script>
-    // Copy CA Function
+    // Copy Contract Address
     function copyCA() {
       const ca = document.getElementById('ca-address').innerText;
       navigator.clipboard.writeText(ca).then(() => {
@@ -294,14 +395,14 @@
       });
     }
 
-    // Terminal Diagnostic
+    // Diagnostic Console
     function runDiagnostic() {
       const out = document.getElementById('terminal-output');
       const logs = [
-        '> Scanning mempool anomalies...',
-        '> Firewall status: 100% ENCRYPTED',
-        '> Community nodes active on Telegram & X.',
-        '> Status: READY FOR LAUNCH.'
+        '> Scanning Solana mempool nodes...',
+        '> Neural Firewall: 100% ENCRYPTED',
+        '> SAIH Cyber Tap Mini-App: ONLINE',
+        '> Status: ALL SYSTEMS OPTIMAL.'
       ];
       logs.forEach((line, i) => {
         setTimeout(() => {
@@ -309,11 +410,32 @@
           div.textContent = line;
           out.appendChild(div);
           out.scrollTop = out.scrollHeight;
-        }, i * 400);
+        }, i * 350);
       });
     }
 
-    // Matrix Rain Effect
+    // Reliable Digital Visitor Counter (API + Local Fallback)
+    async function updateVisitorCounter() {
+      const counterEl = document.getElementById('visitor-count');
+      try {
+        const res = await fetch('https://counterapi.dev');
+        if (!res.ok) throw new Error('API limit');
+        const json = await res.json();
+        const count = json?.data?.up_count || json?.count;
+        if (count) {
+          counterEl.textContent = Number(count).toLocaleString('en-US');
+          return;
+        }
+        throw new Error('No count');
+      } catch (e) {
+        let localVisits = parseInt(localStorage.getItem('saih_visits') || '1024', 10) + 1;
+        localStorage.setItem('saih_visits', localVisits);
+        counterEl.textContent = localVisits.toLocaleString('en-US');
+      }
+    }
+    updateVisitorCounter();
+
+    // Matrix Rain Canvas
     const canvas = document.getElementById('matrix-bg');
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
@@ -321,11 +443,11 @@
 
     const chars = '01SAIH$QUANTUM2032ABCDEF';
     const fontSize = 14;
-    const columns = canvas.width / fontSize;
-    const drops = Array(Math.floor(columns)).fill(1);
+    let columns = Math.floor(canvas.width / fontSize);
+    let drops = Array(columns).fill(1);
 
     function drawMatrix() {
-      ctx.fillStyle = 'rgba(5, 8, 10, 0.08)';
+      ctx.fillStyle = 'rgba(3, 6, 8, 0.08)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = '#00ff88';
       ctx.font = fontSize + 'px monospace';
@@ -344,6 +466,8 @@
     window.addEventListener('resize', () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      columns = Math.floor(canvas.width / fontSize);
+      drops = Array(columns).fill(1);
     });
   </script>
 </body>
