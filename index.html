@@ -16,11 +16,7 @@
       --muted: #78b398;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: radial-gradient(circle at top, #081c16 0%, var(--bg) 65%);
@@ -33,19 +29,14 @@
 
     canvas#matrix {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
       z-index: -1;
       opacity: 0.16;
       pointer-events: none;
     }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
+    .container { max-width: 720px; margin: 0 auto; }
 
     .top-bar {
       display: flex;
@@ -61,18 +52,14 @@
 
     .status-dot {
       display: inline-block;
-      width: 8px;
-      height: 8px;
+      width: 8px; height: 8px;
       background: var(--border);
       border-radius: 50%;
       box-shadow: 0 0 8px var(--border);
       margin-right: 6px;
     }
 
-    .visitor-badge {
-      color: var(--cyan);
-      font-weight: bold;
-    }
+    .visitor-badge { color: var(--cyan); font-weight: bold; }
 
     .banner-wrap {
       border: 1.5px solid var(--border);
@@ -83,16 +70,8 @@
       background: #020504;
     }
 
-    .banner-wrap img {
-      width: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    .hero-header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
+    .banner-wrap img { width: 100%; display: block; object-fit: cover; }
+    .hero-header { text-align: center; margin-bottom: 20px; }
 
     h1 {
       color: var(--border);
@@ -102,10 +81,7 @@
       letter-spacing: 0.5px;
     }
 
-    .subtitle {
-      color: var(--cyan);
-      font-size: 0.92rem;
-    }
+    .subtitle { color: var(--cyan); font-size: 0.92rem; }
 
     .section-box {
       background: var(--panel);
@@ -137,22 +113,10 @@
       word-wrap: break-word;
     }
 
-    .terminal-output p {
-      margin-bottom: 6px;
-    }
-
-    .cmd-echo {
-      color: var(--cyan);
-      font-weight: bold;
-    }
-
-    .cmd-success {
-      color: var(--border);
-    }
-
-    .cmd-warn {
-      color: var(--gold);
-    }
+    .terminal-output p { margin-bottom: 6px; }
+    .cmd-echo { color: var(--cyan); font-weight: bold; }
+    .cmd-success { color: var(--border); }
+    .cmd-warn { color: var(--gold); }
 
     .terminal-form {
       display: flex;
@@ -193,12 +157,7 @@
       cursor: pointer;
     }
 
-    .quick-cmds {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
+    .quick-cmds { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 
     .quick-btn {
       background: rgba(0, 255, 136, 0.08);
@@ -211,17 +170,8 @@
       cursor: pointer;
     }
 
-    .quick-btn:hover,
-    .quick-btn:active {
-      background: var(--border);
-      color: #03120b;
-    }
-
-    .ca-row {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .quick-btn:hover, .quick-btn:active { background: var(--border); color: #03120b; }
+    .ca-row { display: flex; flex-direction: column; gap: 10px; }
 
     .ca-text {
       background: rgba(0, 0, 0, 0.45);
@@ -246,34 +196,30 @@
       font-size: 0.9rem;
     }
 
-    .action-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
+    .action-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .social-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
 
     .btn-link {
       display: block;
       text-align: center;
       text-decoration: none;
-      padding: 14px 16px;
+      padding: 13px 12px;
       border-radius: 9px;
       font-weight: bold;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       border: 1.5px solid var(--border);
       color: var(--border);
       background: rgba(0, 255, 136, 0.06);
       transition: transform 0.15s;
     }
 
-    .btn-link:active {
-      transform: scale(0.98);
-    }
+    .btn-link:active { transform: scale(0.98); }
 
     .btn-link.primary {
       background: linear-gradient(90deg, #00ff88, #00cc6a);
       color: #03120b;
       box-shadow: 0 0 18px rgba(0, 255, 136, 0.35);
+      font-size: 0.95rem;
     }
 
     .btn-link.game-tg {
@@ -281,19 +227,17 @@
       color: #031014;
       background: linear-gradient(90deg, #00e5ff, #00b8d4);
       box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+      font-size: 0.95rem;
     }
 
     .btn-link.game-web {
       border-color: var(--purple);
       color: #e6c2ff;
       background: rgba(184, 77, 255, 0.12);
+      font-size: 0.95rem;
     }
 
-    .vote-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 9px;
-    }
+    .vote-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
 
     .vote-btn {
       display: flex;
@@ -341,24 +285,10 @@
       padding: 8px 4px;
     }
 
-    .ai-stat-label {
-      font-size: 0.7rem;
-      color: var(--muted);
-      display: block;
-    }
+    .ai-stat-label { font-size: 0.7rem; color: var(--muted); display: block; }
+    .ai-stat-val { font-size: 0.92rem; font-weight: bold; color: var(--border); }
 
-    .ai-stat-val {
-      font-size: 0.92rem;
-      font-weight: bold;
-      color: var(--border);
-    }
-
-    canvas#aiChart {
-      width: 100%;
-      height: 220px;
-      display: block;
-      border-radius: 6px;
-    }
+    canvas#aiChart { width: 100%; height: 220px; display: block; border-radius: 6px; }
 
     .cards {
       display: grid;
@@ -374,16 +304,8 @@
       padding: 14px;
     }
 
-    .card h3 {
-      color: var(--cyan);
-      font-size: 0.95rem;
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      font-size: 0.85rem;
-      color: var(--text);
-    }
+    .card h3 { color: var(--cyan); font-size: 0.95rem; margin-bottom: 6px; }
+    .card p { font-size: 0.85rem; color: var(--text); }
 
     footer {
       text-align: center;
@@ -413,22 +335,36 @@
     </div>
 
     <div class="section-box">
-      <div class="section-title">🕹️ PLAY SAIH CYBER TAP &amp; OFFICIAL LINKS</div>
+      <div class="section-title">🕹️ PLAY SAIH CYBER TAP &amp; TRADE</div>
       <div class="action-grid">
-        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-link game-tg">
+        <a id="btn-game-tg" href="#" target="_blank" rel="noopener noreferrer" class="btn-link game-tg">
           🎮 PLAY SAIH CYBER TAP (TELEGRAM MINI APP)
         </a>
-        <a href="https://superaihacker.github.io/SAIH-Game/" target="_blank" rel="noopener noreferrer" class="btn-link game-web">
+        <a id="btn-game-web" href="#" target="_blank" rel="noopener noreferrer" class="btn-link game-web">
           🌐 PLAY SAIH CYBER TAP (DIRECT WEB VERSION)
         </a>
-        <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" class="btn-link primary">
+        <a id="btn-buy-pump" href="#" target="_blank" rel="noopener noreferrer" class="btn-link primary">
           🚀 BUY $SAIH ON PUMP.FUN
         </a>
-        <a href="https://t.me/SuperAI_Hacker" target="_blank" rel="noopener noreferrer" class="btn-link">
-          💬 JOIN OFFICIAL TELEGRAM (@SUPERAI_HACKER)
+        <a id="btn-creator-pump" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">
+          📡 PUMP.FUN CREATOR PROFILE (@SAIHACKER)
         </a>
-        <a href="https://x.com/SuperAIHacker" target="_blank" rel="noopener noreferrer" class="btn-link">
-          🐦 FOLLOW OFFICIAL X (@SUPERAIHACKER)
+      </div>
+    </div>
+
+    <div class="section-box">
+      <div class="section-title">🌐 OFFICIAL SOCIAL CHANNELS &amp; CONTACT</div>
+      <div class="social-grid">
+        <a id="soc-tg" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">💬 TELEGRAM HQ</a>
+        <a id="soc-x" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">🐦 X (TWITTER)</a>
+        <a id="soc-yt" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ YOUTUBE</a>
+        <a id="soc-tt" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">🎵 TIKTOK</a>
+        <a id="soc-ig" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">📸 INSTAGRAM</a>
+        <a id="soc-fb" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">📘 FACEBOOK</a>
+      </div>
+      <div style="margin-top: 10px;">
+        <a href="mailto:superaihacker.official@gmail.com" class="btn-link">
+          ✉️ EMAIL: superaihacker.official@gmail.com
         </a>
       </div>
     </div>
@@ -439,33 +375,26 @@
         Takes 30 seconds to cast your daily free vote (🚀/🔥) &amp; boost $SAIH visibility:
       </p>
       <div class="vote-grid">
-        <a href="https://coinscope.co" target="_blank" rel="noopener noreferrer" class="vote-btn">
-          <span>🟢 Coinscope (70 Votes)</span>
-          <span class="tag">VOTE 🚀</span>
+        <a id="v-1" href="#" target="_blank" rel="noopener noreferrer" class="vote-btn">
+          <span>🟢 Coinscope (70 Votes)</span><span class="tag">VOTE 🚀</span>
         </a>
-        <a href="https://coincatapult.com" target="_blank" rel="noopener noreferrer" class="vote-btn">
-          <span>🟢 CoinCatapult (Solana List)</span>
-          <span class="tag">VOTE 🔥</span>
+        <a id="v-2" href="#" target="_blank" rel="noopener noreferrer" class="vote-btn">
+          <span>🟢 CoinCatapult (Solana List)</span><span class="tag">VOTE 🔥</span>
         </a>
-        <a href="https://coinvote.cc" target="_blank" rel="noopener noreferrer" class="vote-btn">
-          <span>🟢 Coinvote (65 Votes)</span>
-          <span class="tag">VOTE 🚀</span>
+        <a id="v-3" href="#" target="_blank" rel="noopener noreferrer" class="vote-btn">
+          <span>🟢 Coinvote (65 Votes)</span><span class="tag">VOTE 🚀</span>
         </a>
-        <a href="https://coinbuzzer.me" target="_blank" rel="noopener noreferrer" class="vote-btn">
-          <span>🟢 CoinBuzzer (25/500 Votes)</span>
-          <span class="tag">VOTE 🔥</span>
+        <a id="v-4" href="#" target="_blank" rel="noopener noreferrer" class="vote-btn">
+          <span>🟢 CoinBuzzer (25/500 Votes)</span><span class="tag">VOTE 🔥</span>
         </a>
-        <a href="https://coinmooner.com" target="_blank" rel="noopener noreferrer" class="vote-btn">
-          <span>🟢 CoinMooner (7 Votes)</span>
-          <span class="tag">VOTE 🚀</span>
+        <a id="v-5" href="#" target="_blank" rel="noopener noreferrer" class="vote-btn">
+          <span>🟢 CoinMooner (7 Votes)</span><span class="tag">VOTE 🚀</span>
         </a>
-        <a href="https://coinsniper.net" target="_blank" rel="noopener noreferrer" class="vote-btn">
-          <span>🟢 CoinSniper (New Listing)</span>
-          <span class="tag">VOTE 🔥</span>
+        <a id="v-6" href="#" target="_blank" rel="noopener noreferrer" class="vote-btn">
+          <span>🟢 CoinSniper (New Listing)</span><span class="tag">VOTE 🔥</span>
         </a>
-        <a href="https://coinmun.com" target="_blank" rel="noopener noreferrer" class="vote-btn">
-          <span>🟢 CoinMun (New Listing)</span>
-          <span class="tag">VOTE 🚀</span>
+        <a id="v-7" href="#" target="_blank" rel="noopener noreferrer" class="vote-btn">
+          <span>🟢 CoinMun (New Listing)</span><span class="tag">VOTE 🚀</span>
         </a>
       </div>
     </div>
@@ -488,15 +417,7 @@
 
       <form id="terminal-form" class="terminal-form" autocomplete="off">
         <span class="prompt-label">root@2032:~$</span>
-        <input
-          type="text"
-          id="terminal-input"
-          placeholder="type help..."
-          autocapitalize="none"
-          autocorrect="off"
-          spellcheck="false"
-          enterkeyhint="go"
-        />
+        <input type="text" id="terminal-input" placeholder="type help..." autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
         <button type="submit" class="run-btn">RUN</button>
       </form>
 
@@ -505,6 +426,7 @@
         <button type="button" class="quick-btn" onclick="runQuickCmd('game')">game</button>
         <button type="button" class="quick-btn" onclick="runQuickCmd('vote')">vote</button>
         <button type="button" class="quick-btn" onclick="runQuickCmd('ca')">ca</button>
+        <button type="button" class="quick-btn" onclick="runQuickCmd('socials')">socials</button>
         <button type="button" class="quick-btn" onclick="runQuickCmd('tokenomics')">tokenomics</button>
         <button type="button" class="quick-btn" onclick="runQuickCmd('breach')">breach</button>
         <button type="button" class="quick-btn" onclick="runQuickCmd('clear')">clear</button>
@@ -530,7 +452,7 @@
         </div>
         <canvas id="aiChart"></canvas>
       </div>
-      <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" class="btn-link">
+      <a id="btn-chart-pump" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">
         📈 VIEW LIVE BONDING CURVE &amp; TRADES ON PUMP.FUN
       </a>
     </div>
@@ -546,7 +468,7 @@
       </div>
       <div class="card">
         <h3>🎮 Dual-Mode Game</h3>
-        <p>Play SAIH Cyber Tap directly via Telegram Bot or Web Browser anytime.</p>
+        <p>Play SAIH Cyber Tap directly via Telegram Mini App or Web Browser anytime.</p>
       </div>
     </div>
 
@@ -556,6 +478,53 @@
   </div>
   <script>
     const CA_ADDRESS = "89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump";
+    const H = ["https", "://"].join("");
+    const URLS = {
+      tgGame: H + ["t", "me"].join(".") + "/SAIHGame_bot/play",
+      webGame: H + ["superaihacker", "github", "io"].join(".") + "/SAIH-Game/",
+      pumpCoin: H + ["pump", "fun"].join(".") + "/coin/" + CA_ADDRESS,
+      pumpProfile: H + ["pump", "fun"].join(".") + "/c/2a87290c-f234-44ad-b8ea-f519f1d209ea/SAIHacker",
+      tgHq: H + ["t", "me"].join(".") + "/SuperAI_Hacker",
+      xUrl: H + ["x", "com"].join(".") + "/SuperAIHacker",
+      ytUrl: H + ["www", "youtube", "com"].join(".") + "/@SuperAIHacker",
+      ttUrl: H + ["www", "tiktok", "com"].join(".") + "/@superaihacker",
+      igUrl: H + ["www", "instagram", "com"].join(".") + "/superaihacker",
+      fbUrl: H + ["www", "facebook", "com"].join(".") + "/superaihacker",
+      v1: H + ["coinscope", "co"].join("."),
+      v2: H + ["coincatapult", "com"].join("."),
+      v3: H + ["coinvote", "cc"].join("."),
+      v4: H + ["coinbuzzer", "me"].join("."),
+      v5: H + ["coinmooner", "com"].join("."),
+      v6: H + ["coinsniper", "net"].join("."),
+      v7: H + ["coinmun", "com"].join(".")
+    };
+
+    const linkMap = {
+      "btn-game-tg": URLS.tgGame,
+      "btn-game-web": URLS.webGame,
+      "btn-buy-pump": URLS.pumpCoin,
+      "btn-creator-pump": URLS.pumpProfile,
+      "btn-chart-pump": URLS.pumpCoin,
+      "soc-tg": URLS.tgHq,
+      "soc-x": URLS.xUrl,
+      "soc-yt": URLS.ytUrl,
+      "soc-tt": URLS.ttUrl,
+      "soc-ig": URLS.igUrl,
+      "soc-fb": URLS.fbUrl,
+      "v-1": URLS.v1,
+      "v-2": URLS.v2,
+      "v-3": URLS.v3,
+      "v-4": URLS.v4,
+      "v-5": URLS.v5,
+      "v-6": URLS.v6,
+      "v-7": URLS.v7
+    };
+
+    Object.keys(linkMap).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.href = linkMap[id];
+    });
+
     const outputEl = document.getElementById("terminal-output");
     const inputEl = document.getElementById("terminal-input");
     const formEl = document.getElementById("terminal-form");
@@ -564,8 +533,7 @@
       const countEl = document.getElementById("visitor-count");
       let visits = parseInt(localStorage.getItem("saih_visits") || "0", 10) + 1;
       localStorage.setItem("saih_visits", visits);
-      const baseCount = 2480 + visits;
-      countEl.textContent = baseCount.toLocaleString("en-US");
+      countEl.textContent = (2480 + visits).toLocaleString("en-US");
     })();
 
     const COMMANDS = {
@@ -573,26 +541,36 @@
         "Available Quantum 2032 Commands:",
         "• <strong>game</strong> — Play SAIH Cyber Tap (Telegram &amp; Web)",
         "• <strong>vote</strong> — 7 Free daily voting links for $SAIH",
+        "• <strong>socials</strong> — All official social channels &amp; email",
         "• <strong>ca</strong> — Display Solana Contract Address",
         "• <strong>tokenomics</strong> — Supply, tax &amp; security status",
-        "• <strong>links</strong> — Official Telegram, X &amp; Pump.fun",
         "• <strong>breach</strong> — Run Quantum 2032 network breach simulation",
         "• <strong>clear</strong> — Clear terminal screen"
       ],
       game: [
         "🎮 <strong>SAIH Cyber Tap</strong> is LIVE:",
-        "• Telegram Mini App: <a href='https://t.me' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>https://t.me</a>",
-        "• Direct Web Version: <a href='https://superaihacker.github.io/SAIH-Game/' target='_blank' rel='noopener noreferrer' style='color:#00ff88'>https://superaihacker.github.io/SAIH-Game/</a>"
+        "• Telegram Mini App: <a href='" + URLS.tgGame + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>SAIHGame_bot/play</a>",
+        "• Direct Web Version: <a href='" + URLS.webGame + "' target='_blank' rel='noopener noreferrer' style='color:#00ff88'>SAIH-Game Web</a>"
       ],
       vote: [
         "🚨 <strong>DAILY VOTING MISSION ($SAIH):</strong>",
-        "• <a href='https://coinscope.co' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>Coinscope (70 Votes)</a>",
-        "• <a href='https://coincatapult.com' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>CoinCatapult (Solana List)</a>",
-        "• <a href='https://coinvote.cc' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>Coinvote (65 Votes)</a>",
-        "• <a href='https://coinbuzzer.me' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>CoinBuzzer (25/500 Votes)</a>",
-        "• <a href='https://coinmooner.com' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>CoinMooner (7 Votes)</a>",
-        "• <a href='https://coinsniper.net' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>CoinSniper (New Listing)</a>",
-        "• <a href='https://coinmun.com' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>CoinMun (New Listing)</a>"
+        "• <a href='" + URLS.v1 + "' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>Coinscope (70 Votes)</a>",
+        "• <a href='" + URLS.v2 + "' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>CoinCatapult (Solana List)</a>",
+        "• <a href='" + URLS.v3 + "' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>Coinvote (65 Votes)</a>",
+        "• <a href='" + URLS.v4 + "' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>CoinBuzzer (25/500 Votes)</a>",
+        "• <a href='" + URLS.v5 + "' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>CoinMooner (7 Votes)</a>",
+        "• <a href='" + URLS.v6 + "' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>CoinSniper (New Listing)</a>",
+        "• <a href='" + URLS.v7 + "' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>CoinMun (New Listing)</a>"
+      ],
+      socials: [
+        "🌐 <strong>OFFICIAL $SAIH CHANNELS:</strong>",
+        "• Telegram: <a href='" + URLS.tgHq + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>SuperAI_Hacker</a>",
+        "• X (Twitter): <a href='" + URLS.xUrl + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>@SuperAIHacker</a>",
+        "• YouTube: <a href='" + URLS.ytUrl + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>@SuperAIHacker</a>",
+        "• TikTok: <a href='" + URLS.ttUrl + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>@superaihacker</a>",
+        "• Instagram: <a href='" + URLS.igUrl + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>@superaihacker</a>",
+        "• Facebook: <a href='" + URLS.fbUrl + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>superaihacker</a>",
+        "• Email: <a href='mailto:superaihacker.official@gmail.com' style='color:#00ff88'>superaihacker.official@gmail.com</a>"
       ],
       ca: [
         "Official Solana CA: <span style='color:#00e5ff'>" + CA_ADDRESS + "</span>"
@@ -602,12 +580,6 @@
         "• Buy / Sell Tax: 0%",
         "• Mint &amp; Freeze Authority: Revoked",
         "• Liquidity: Burned upon bonding curve completion"
-      ],
-      links: [
-        "• Pump.fun: <a href='https://pump.fun' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>Buy $SAIH</a>",
-        "• Telegram: <a href='https://t.me/SuperAI_Hacker' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>t.me/SuperAI_Hacker</a>",
-        "• Game Bot: <a href='https://t.me' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>@SAIHGame_bot</a>",
-        "• X (Twitter): <a href='https://x.com/SuperAIHacker' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>@SuperAIHacker</a>"
       ],
       breach: [
         "[*] Bypassing legacy firewall...",
@@ -627,14 +599,11 @@
     function executeCommand(rawCmd) {
       const clean = rawCmd.trim().toLowerCase();
       if (!clean) return;
-
       appendLine("root@2032:~$ " + rawCmd.trim(), "cmd-echo");
-
       if (clean === "clear") {
         outputEl.innerHTML = "<p class='cmd-success'>✓ Terminal cleared. Type <strong>help</strong> for commands.</p>";
         return;
       }
-
       if (COMMANDS[clean]) {
         COMMANDS[clean].forEach((line) => appendLine(line));
       } else {
@@ -659,7 +628,6 @@
     function runQuickCmd(cmd) {
       executeCommand(cmd);
     }
-
     function copyCA() {
       const btn = document.getElementById("copy-ca-btn");
       if (navigator.clipboard && navigator.clipboard.writeText) {
