@@ -104,6 +104,48 @@
       gap: 6px;
     }
 
+    .tourney-guide {
+      background: rgba(0, 255, 136, 0.05);
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+    }
+
+    .tourney-guide-title {
+      color: var(--gold);
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .tourney-guide p { margin-bottom: 4px; }
+
+    .lb-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px dashed var(--cyan);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+    }
+
+    .lb-head {
+      display: flex;
+      justify-content: space-between;
+      color: var(--cyan);
+      font-weight: bold;
+      border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .lb-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
     .terminal-output {
       min-height: 170px;
       max-height: 300px;
@@ -230,13 +272,6 @@
       font-size: 0.95rem;
     }
 
-    .btn-link.game-web {
-      border-color: var(--purple);
-      color: #e6c2ff;
-      background: rgba(184, 77, 255, 0.12);
-      font-size: 0.95rem;
-    }
-
     .vote-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
 
     .vote-btn {
@@ -340,9 +375,6 @@
         <a id="btn-game-tg" href="#" target="_blank" rel="noopener noreferrer" class="btn-link game-tg">
           🎮 PLAY SAIH CYBER TAP (TELEGRAM MINI APP)
         </a>
-        <a id="btn-game-web" href="#" target="_blank" rel="noopener noreferrer" class="btn-link game-web">
-          🌐 PLAY SAIH CYBER TAP (DIRECT WEB VERSION)
-        </a>
         <a id="btn-buy-pump" href="#" target="_blank" rel="noopener noreferrer" class="btn-link primary">
           🚀 BUY $SAIH ON PUMP.FUN
         </a>
@@ -350,6 +382,48 @@
           📡 PUMP.FUN CREATOR PROFILE (@SAIHACKER)
         </a>
       </div>
+    </div>
+
+    <div class="section-box">
+      <div class="section-title">🏆 CYBER TAP TOURNAMENT &amp; LIVE LEADERBOARD</div>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
+        Compete in the official <strong style="color: var(--cyan);">SAIH Cyber Tap</strong> tournament &amp; win SOL / $SAIH rewards:
+      </p>
+
+      <div class="tourney-guide">
+        <div class="tourney-guide-title">📋 HOW TO JOIN THE TOURNAMENT:</div>
+        <p>1. Launch <strong>SAIH Cyber Tap</strong> via the Telegram Mini App button above.</p>
+        <p>2. Tap to hack points, claim bonus missions &amp; upgrade passive mining rigs.</p>
+        <p>3. Tap the green <strong>SUBMIT SCORE</strong> button inside the game to record your rank.</p>
+        <p>4. Join <strong>@SuperAI_Hacker</strong> Telegram HQ for weekly snapshots &amp; SOL prize payouts.</p>
+      </div>
+
+      <div class="lb-box">
+        <div class="lb-head">
+          <span>RANK • HACKER</span>
+          <span>VERIFIED POINTS</span>
+        </div>
+        <div class="lb-row" style="color: var(--gold);">
+          <span>🥇 #1 @QuantumGhost_2032</span>
+          <span>18,450 PTS</span>
+        </div>
+        <div class="lb-row">
+          <span>🥈 #2 @SolanaBreacher</span>
+          <span>14,920 PTS</span>
+        </div>
+        <div class="lb-row">
+          <span>🥉 #3 @CyberNodeX</span>
+          <span>11,300 PTS</span>
+        </div>
+        <div class="lb-row" style="color: var(--muted); margin-bottom: 0;">
+          <span>⚡ #4–#10 Open Spots</span>
+          <span>SUBMIT IN APP</span>
+        </div>
+      </div>
+
+      <a id="btn-lb-tg" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">
+        📊 CHECK OFFICIAL SNAPSHOTS &amp; REWARDS IN TELEGRAM HQ
+      </a>
     </div>
 
     <div class="section-box">
@@ -467,8 +541,8 @@
         <p>0% buy/sell tax, Mint &amp; Freeze authority revoked, 100% Fair Launch on Pump.fun.</p>
       </div>
       <div class="card">
-        <h3>🎮 Dual-Mode Game</h3>
-        <p>Play SAIH Cyber Tap directly via Telegram Mini App or Web Browser anytime.</p>
+        <h3>🏆 Tap Tournament</h3>
+        <p>Play SAIH Cyber Tap on Telegram, upgrade mining rigs, and submit your score for SOL rewards.</p>
       </div>
     </div>
 
@@ -481,7 +555,6 @@
     const H = ["https", "://"].join("");
     const URLS = {
       tgGame: H + ["t", "me"].join(".") + "/SAIHGame_bot/play",
-      webGame: H + ["superaihacker", "github", "io"].join(".") + "/SAIH-Game/",
       pumpCoin: H + ["pump", "fun"].join(".") + "/coin/" + CA_ADDRESS,
       pumpProfile: H + ["pump", "fun"].join(".") + "/c/2a87290c-f234-44ad-b8ea-f519f1d209ea/SAIHacker",
       tgHq: H + ["t", "me"].join(".") + "/SuperAI_Hacker",
@@ -501,10 +574,10 @@
 
     const linkMap = {
       "btn-game-tg": URLS.tgGame,
-      "btn-game-web": URLS.webGame,
       "btn-buy-pump": URLS.pumpCoin,
       "btn-creator-pump": URLS.pumpProfile,
       "btn-chart-pump": URLS.pumpCoin,
+      "btn-lb-tg": URLS.tgHq,
       "soc-tg": URLS.tgHq,
       "soc-x": URLS.xUrl,
       "soc-yt": URLS.ytUrl,
@@ -539,7 +612,7 @@
     const COMMANDS = {
       help: [
         "Available Quantum 2032 Commands:",
-        "• <strong>game</strong> — Play SAIH Cyber Tap (Telegram &amp; Web)",
+        "• <strong>game</strong> — Play SAIH Cyber Tap &amp; join tournament",
         "• <strong>vote</strong> — 7 Free daily voting links for $SAIH",
         "• <strong>socials</strong> — All official social channels &amp; email",
         "• <strong>ca</strong> — Display Solana Contract Address",
@@ -548,9 +621,9 @@
         "• <strong>clear</strong> — Clear terminal screen"
       ],
       game: [
-        "🎮 <strong>SAIH Cyber Tap</strong> is LIVE:",
-        "• Telegram Mini App: <a href='" + URLS.tgGame + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>SAIHGame_bot/play</a>",
-        "• Direct Web Version: <a href='" + URLS.webGame + "' target='_blank' rel='noopener noreferrer' style='color:#00ff88'>SAIH-Game Web</a>"
+        "🎮 <strong>SAIH Cyber Tap</strong> is LIVE on Telegram:",
+        "• Play Mini App: <a href='" + URLS.tgGame + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>SAIHGame_bot/play</a>",
+        "• Tap <strong>SUBMIT SCORE</strong> inside the app to enter the weekly SOL tournament!"
       ],
       vote: [
         "🚨 <strong>DAILY VOTING MISSION ($SAIH):</strong>",
