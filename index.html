@@ -350,6 +350,8 @@
       border-top: 1px solid rgba(0, 255, 136, 0.2);
     }
   </style>
+ <script src="https://plugin.jup.ag/plugin-v1.js" data-preload defer></script>
+
 </head>
 <body>
   <canvas id="matrix"></canvas>
@@ -545,6 +547,32 @@
         <p>Play SAIH Cyber Tap on Telegram, upgrade mining rigs, and submit your score for SOL rewards.</p>
       </div>
     </div>
+<!-- QUANTUM 2032 JUPITER SWAP TERMINAL -->
+<section style="max-width: 440px; margin: 28px auto; padding: 18px; background: rgba(5, 12, 10, 0.9); border: 1px solid #00ff88; border-radius: 12px; box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);">
+  <div style="text-align: center; margin-bottom: 12px; font-family: monospace; color: #00ff88; font-weight: bold; letter-spacing: 1px;">
+    ⚡ QUANTUM INSTANT SWAP ($SAIH)
+  </div>
+  <div id="saih-jupiter-terminal" style="width: 100%; min-height: 460px;"></div>
+</section>
+
+<script>
+  window.addEventListener('load', function () {
+    if (window.Jupiter) {
+      window.Jupiter.init({
+        displayMode: "integrated",
+        integratedTargetId: "saih-jupiter-terminal",
+        branding: {
+          logoUri: "https://superaihacker.netlify.app/banner.png",
+          name: "Super AI Hacker ($SAIH)"
+        },
+        formProps: {
+          initialInputMint: "So11111111111111111111111111111111111111112",
+          initialOutputMint: "89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump"
+        }
+      });
+    }
+  });
+</script>
 
     <footer>
       Super AI Hacker ($SAIH) • Quantum 2032 Network • Built on Solana
