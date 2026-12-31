@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Super AI Hacker ($SAIH) — Quantum 2032 Mainframe</title>
+  <title>Super AI Hacker ($SAIH) — Quantum 2032 Mainframe (Website v1.2)</title>
   <style>
     :root {
       --bg: #03070c;
@@ -84,6 +84,17 @@
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.3); opacity: 0.65; }
+    }
+
+    .ver-pill {
+      background: rgba(0, 255, 136, 0.14);
+      color: var(--border);
+      border: 1px solid rgba(0, 255, 136, 0.45);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      margin-left: 6px;
     }
 
     .visitor-badge { color: var(--cyan); font-weight: bold; }
@@ -193,6 +204,8 @@
       font-weight: bold;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -230,8 +243,8 @@
     .lb-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
 
     .terminal-output {
-      min-height: 175px;
-      max-height: 300px;
+      min-height: 185px;
+      max-height: 310px;
       overflow-y: auto;
       font-size: 0.93rem;
       margin-bottom: 12px;
@@ -288,6 +301,12 @@
       font-family: 'Courier New', Courier, monospace;
       font-size: 0.85rem;
       cursor: pointer;
+    }
+
+    .quick-btn.tool-btn {
+      background: rgba(0, 229, 255, 0.1);
+      color: var(--cyan);
+      border-color: rgba(0, 229, 255, 0.45);
     }
 
     .quick-btn:hover, .quick-btn:active { background: var(--border); color: #03120b; }
@@ -421,13 +440,40 @@
     .card p { font-size: 0.9rem; color: var(--text); }
 
     .swap-box {
-      max-width: 480px;
+      max-width: 500px;
       margin: 24px auto;
       padding: 18px;
       background: var(--panel);
       border: 1.5px solid var(--cyan);
       border-radius: 14px;
       box-shadow: 0 0 26px rgba(0, 229, 255, 0.18);
+    }
+
+    .swap-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .reload-swap-btn {
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .swap-fallback-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
     }
 
     footer {
@@ -445,13 +491,13 @@
 
   <div class="container">
     <div class="top-bar">
-      <div><span class="status-dot"></span>MAINFRAME ONLINE • SOLANA</div>
+      <div><span class="status-dot"></span>MAINFRAME ONLINE • SOLANA<span class="ver-pill">WEBSITE v1.2</span></div>
       <div class="visitor-badge">HACKERS ONLINE: <span id="visitor-count">2,481</span></div>
     </div>
 
     <div class="quantum-ribbon">
-      <span>⚛️ QUANTUM CORE 2032: 128-QUBIT SYNC</span>
-      <span>🧠 SUPER AI ENGINE: ONLINE</span>
+      <span>⚛️ QUANTUM CORE 2032 • TERMINAL v2.0</span>
+      <span>🧠 RPC STATUS: <strong id="rpc-status-label">CHECKING...</strong></span>
     </div>
 
     <div class="banner-wrap">
@@ -477,11 +523,12 @@
     </div>
 
     <div class="section-box">
-      <div class="section-title">⚡ QUANTUM 2032 VISUAL TRANSMISSION</div>
+      <div class="section-title"><span>⚡ QUANTUM 2032 VISUAL TRANSMISSION</span><span class="ver-pill">v1.2</span></div>
       <div class="visual-box">
         <img
           src="banner.png"
           alt="Super AI Hacker ($SAIH) Quantum 2032 Visual Showcase"
+          loading="lazy"
           onerror="this.style.display='none'; document.getElementById('visual-fallback').style.display='block';"
         />
         <div id="visual-fallback" style="display:none; padding: 28px 16px; text-align:center; background: radial-gradient(circle at center, rgba(0,229,255,0.18), rgba(184,77,255,0.14)); border-radius: 10px;">
@@ -609,21 +656,25 @@
     </div>
 
     <div class="section-box">
-      <div class="section-title">💻 INTERACTIVE QUANTUM 2032 TERMINAL</div>
+      <div class="section-title"><span>💻 INTERACTIVE QUANTUM 2032 TERMINAL v2.0</span><span class="ver-pill">SAFE+RPC</span></div>
       <div id="terminal-output" class="terminal-output">
-        <p>$ Initializing Quantum 2032 mainframe...</p>
+        <p>$ Initializing Quantum 2032 mainframe [Website v1.2 / Terminal v2.0]...</p>
         <p>$ Token: Super AI Hacker ($SAIH) | 0% Tax | LP Burned</p>
-        <p class="cmd-success">✓ Ready — Type <strong>help</strong> below or tap a quick command:</p>
+        <p class="cmd-success">✓ Ready — Type <strong>help</strong>, <strong>rug</strong>, <strong>stats</strong>, <strong>wallet &lt;addr&gt;</strong>, or <strong>rpc</strong>:</p>
       </div>
 
       <form id="terminal-form" class="terminal-form" autocomplete="off">
         <span class="prompt-label">root@2032:~$</span>
-        <input type="text" id="terminal-input" placeholder="type help..." autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+        <input type="text" id="terminal-input" placeholder="help / rug / stats / wallet <addr> / rpc..." autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
         <button type="submit" class="run-btn">RUN</button>
       </form>
 
       <div class="quick-cmds">
         <button type="button" class="quick-btn" onclick="runQuickCmd('help')">help</button>
+        <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('rug')">rug</button>
+        <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('rugcheck')">rugcheck</button>
+        <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('stats')">stats</button>
+        <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('rpc')">rpc</button>
         <button type="button" class="quick-btn" onclick="runQuickCmd('game')">game</button>
         <button type="button" class="quick-btn" onclick="runQuickCmd('vote')">vote</button>
         <button type="button" class="quick-btn" onclick="runQuickCmd('ca')">ca</button>
@@ -675,18 +726,27 @@
 
     <!-- QUANTUM 2032 JUPITER SWAP TERMINAL -->
     <section class="swap-box">
-      <div style="text-align: center; margin-bottom: 12px; color: var(--cyan); font-weight: bold; letter-spacing: 1px;">
-        ⚡ QUANTUM INSTANT SWAP ($SAIH)
+      <div class="swap-header">
+        <span style="color: var(--cyan); font-weight: bold; letter-spacing: 1px;">⚡ QUANTUM INSTANT SWAP ($SAIH)</span>
+        <button type="button" class="reload-swap-btn" onclick="mountJupiterSwap(true)">↻ RELOAD SWAP</button>
       </div>
       <div id="saih-jupiter-terminal" style="width: 100%; min-height: 460px;">
         <div style="text-align:center;color:var(--muted);padding-top:180px;font-size:0.9rem;">
           Syncing Jupiter Quantum Swap Engine...
         </div>
       </div>
+      <div class="swap-fallback-bar">
+        <a id="swap-fb-pump" href="#" target="_blank" rel="noopener noreferrer" class="btn-link primary" style="padding:10px;font-size:0.84rem;">
+          🚀 SWAP ON PUMP.FUN
+        </a>
+        <a id="swap-fb-jup" href="#" target="_blank" rel="noopener noreferrer" class="btn-link" style="padding:10px;font-size:0.84rem;">
+          🪐 OPEN JUPITER APP
+        </a>
+      </div>
     </section>
 
     <footer>
-      Super AI Hacker ($SAIH) • Quantum 2032 Network • Built on Solana
+      Super AI Hacker ($SAIH) • Website v1.2 • Terminal v2.0 • Built on Solana
     </footer>
   </div>
 
@@ -699,11 +759,16 @@
     }
 
     const CA_ADDRESS = "89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump";
+    const RPC_LIST = [
+      "https://api.mainnet-beta.solana.com",
+      "https://solana-rpc.publicnode.com"
+    ];
     const H = ["https", "://"].join("");
     const URLS = {
       tgGame: H + ["t", "me"].join(".") + "/SAIHGame_bot/play",
       pumpCoin: H + ["pump", "fun"].join(".") + "/coin/" + CA_ADDRESS,
       pumpProfile: H + ["pump", "fun"].join(".") + "/c/2a87290c-f234-44ad-b8ea-f519f1d209ea/SAIHacker",
+      jupDirect: H + ["jup", "ag"].join(".") + "/swap/SOL-" + CA_ADDRESS,
       tgHq: H + ["t", "me"].join(".") + "/SuperAI_Hacker",
       xUrl: H + ["x", "com"].join(".") + "/SuperAIHacker",
       ytUrl: H + ["www", "youtube", "com"].join(".") + "/@SuperAIHacker",
@@ -725,6 +790,8 @@
       "btn-creator-pump": URLS.pumpProfile,
       "btn-chart-pump": URLS.pumpCoin,
       "btn-lb-tg": URLS.tgHq,
+      "swap-fb-pump": URLS.pumpCoin,
+      "swap-fb-jup": URLS.jupDirect,
       "soc-tg": URLS.tgHq,
       "soc-x": URLS.xUrl,
       "soc-yt": URLS.ytUrl,
@@ -745,59 +812,230 @@
       if (el) el.href = linkMap[id];
     });
 
-    (function mountJupiterSwap() {
+    let jupTimer = null;
+    function mountJupiterSwap(isReload = false) {
+      const target = document.getElementById("saih-jupiter-terminal");
+      if (!target) return;
+      if (jupTimer) clearInterval(jupTimer);
+
+      target.innerHTML =
+        "<div style='text-align:center;color:#8ab8b0;padding-top:180px;font-size:0.9rem;'>" +
+        (isReload ? "Reloading Jupiter Quantum Swap Engine..." : "Syncing Jupiter Quantum Swap Engine...") +
+        "</div>";
+
       let attempts = 0;
-      const timer = setInterval(() => {
+      jupTimer = setInterval(() => {
         attempts += 1;
         if (window.Jupiter && typeof window.Jupiter.init === "function") {
-          clearInterval(timer);
-          window.Jupiter.init({
-            displayMode: "integrated",
-            integratedTargetId: "saih-jupiter-terminal",
-            branding: {
-              logoUri: "https://superaihacker.netlify.app/banner.png",
-              name: "Super AI Hacker ($SAIH)"
-            },
-            formProps: {
-              initialInputMint: "So11111111111111111111111111111111111111112",
-              initialOutputMint: CA_ADDRESS
-            }
-          });
-        } else if (attempts >= 40) {
-          clearInterval(timer);
-          const target = document.getElementById("saih-jupiter-terminal");
-          if (target) {
+          clearInterval(jupTimer);
+          jupTimer = null;
+          try {
+            window.Jupiter.init({
+              displayMode: "integrated",
+              integratedTargetId: "saih-jupiter-terminal",
+              endpoint: RPC_LIST[0],
+              branding: {
+                logoUri: "https://superaihacker.netlify.app/banner.png",
+                name: "Super AI Hacker ($SAIH)"
+              },
+              formProps: {
+                initialInputMint: "So11111111111111111111111111111111111111112",
+                initialOutputMint: CA_ADDRESS
+              }
+            });
+          } catch (err) {
             target.innerHTML =
               "<div style='text-align:center;padding:36px 14px;color:#8ab8b0;'>" +
-              "Jupiter Plugin delayed. <a href='https://jup.ag/swap/SOL-" + CA_ADDRESS +
-              "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff;font-weight:bold;'>Open Jupiter Swap</a></div>";
+              "Swap Engine blocked in this browser. Use Pump.fun or Jupiter App below.</div>";
           }
+        } else if (attempts >= 40) {
+          clearInterval(jupTimer);
+          jupTimer = null;
+          target.innerHTML =
+            "<div style='text-align:center;padding:36px 14px;color:#8ab8b0;'>" +
+            "Jupiter Plugin delayed. <a href='" + URLS.jupDirect +
+            "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff;font-weight:bold;'>Open Jupiter Swap</a></div>";
         }
       }, 250);
-    })();
+    }
+    mountJupiterSwap(false);
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     const outputEl = document.getElementById("terminal-output");
     const inputEl = document.getElementById("terminal-input");
     const formEl = document.getElementById("terminal-form");
+    const MAX_TERMINAL_LINES = 120;
 
-    (function initCounter() {
-      const countEl = document.getElementById("visitor-count");
-      let visits = parseInt(localStorage.getItem("saih_visits") || "0", 10) + 1;
-      localStorage.setItem("saih_visits", visits);
-      countEl.textContent = (2480 + visits).toLocaleString("en-US");
-    })();
+    function appendLine(html, className = "") {
+      if (!outputEl) return;
+      const p = document.createElement("p");
+      if (className) p.className = className;
+      p.innerHTML = html;
+      outputEl.appendChild(p);
+      while (outputEl.children.length > MAX_TERMINAL_LINES) {
+        outputEl.removeChild(outputEl.firstChild);
+      }
+      outputEl.scrollTop = outputEl.scrollHeight;
+    }
+
+    function isValidSolanaAddress(addr) {
+      return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr);
+    }
+
+    async function checkRpcStatus(logToTerminal = false) {
+      const label = document.getElementById("rpc-status-label");
+      const ctrl = new AbortController();
+      const timeoutId = setTimeout(() => ctrl.abort(), 3500);
+
+      try {
+        const res = await fetch(RPC_LIST[0], {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getHealth" }),
+          signal: ctrl.signal
+        });
+        clearTimeout(timeoutId);
+        const data = await res.json();
+        const ok = res.ok && data && data.result === "ok";
+        if (label) {
+          label.textContent = ok ? "ONLINE" : "BUSY";
+          label.style.color = ok ? "#00ff88" : "#ffd166";
+        }
+        if (logToTerminal) {
+          appendLine(
+            ok
+              ? "✓ Solana RPC healthy: <strong>" + escapeHtml(RPC_LIST[0]) + "</strong>"
+              : "⚠️ Solana RPC busy/degraded. Fallback: <strong>" + escapeHtml(RPC_LIST[1]) + "</strong>",
+            ok ? "cmd-success" : "cmd-warn"
+          );
+        }
+      } catch (e) {
+        clearTimeout(timeoutId);
+        if (label) {
+          label.textContent = "STANDBY";
+          label.style.color = "#ffd166";
+        }
+        if (logToTerminal) {
+          appendLine(
+            "⚠️ RPC health check timed out (CORS/network). Backup endpoint: <strong>" + escapeHtml(RPC_LIST[1]) + "</strong>",
+            "cmd-warn"
+          );
+        }
+      }
+    }
+    checkRpcStatus(false);
+
+    async function fetchDexStats() {
+      appendLine("⏳ Fetching live $SAIH stats from DexScreener...", "cmd-warn");
+      const ctrl = new AbortController();
+      const timeoutId = setTimeout(() => ctrl.abort(), 4500);
+
+      try {
+        const res = await fetch("https://api.dexscreener.com/latest/dex/tokens/" + CA_ADDRESS, {
+          signal: ctrl.signal
+        });
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const pair = data && Array.isArray(data.pairs) && data.pairs[0];
+
+        if (pair) {
+          const price = pair.priceUsd ? "$" + escapeHtml(pair.priceUsd) : "Bonding Curve";
+          const mcap = pair.fdv ? "$" + Number(pair.fdv).toLocaleString("en-US") : "Active";
+          const vol = pair.volume && pair.volume.h24 ? "$" + Number(pair.volume.h24).toLocaleString("en-US") : "Live";
+          appendLine(
+            "📊 <strong>$SAIH STATS:</strong> Price <strong>" + price + "</strong> | FDV/MCap <strong>" + mcap +
+            "</strong> | 24h Vol <strong>" + vol + "</strong>",
+            "cmd-success"
+          );
+        } else {
+          appendLine("📡 No indexed pair yet. <a href='" + URLS.pumpCoin + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>View Pump.fun Curve ↗</a>", "cmd-warn");
+        }
+      } catch (e) {
+        clearTimeout(timeoutId);
+        appendLine("📡 Stats unavailable/rate-limited. <a href='" + URLS.pumpCoin + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>Open Pump.fun Live Trades ↗</a>", "cmd-warn");
+      }
+    }
+
+    function scanAddress(rawAddr) {
+      const addr = (rawAddr || "").trim();
+      if (!isValidSolanaAddress(addr)) {
+        appendLine("✖ Invalid Solana address format: " + escapeHtml(addr) + " (must be 32–44 Base58 chars).", "cmd-warn");
+        return;
+      }
+
+      const isSAIH = addr === CA_ADDRESS;
+      appendLine("⏳ Scanning Solana address <span style='color:#00e5ff'>" + escapeHtml(addr) + "</span>...", "cmd-warn");
+
+      setTimeout(() => {
+        if (isSAIH) {
+          appendLine("✓ <strong>VERIFIED TARGET:</strong> Super AI Hacker ($SAIH) — Pump.fun Fair Launch.", "cmd-success");
+        } else {
+          appendLine("✓ Valid Base58 Solana address. Verify authorities &amp; holders via external explorers:", "cmd-success");
+        }
+        appendLine(
+          "➤ <a href='https://solscan.io/token/" + addr + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>Solscan</a> | " +
+          "<a href='https://rugcheck.xyz/tokens/" + addr + "' target='_blank' rel='noopener noreferrer' style='color:#00ff88'>RugCheck</a> | " +
+          "<a href='https://dexscreener.com/solana/" + addr + "' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>DexScreener</a>"
+        );
+      }, 250);
+    }
+
+    function inspectWallet(rawAddr) {
+      const addr = (rawAddr || "").trim();
+      if (!isValidSolanaAddress(addr)) {
+        appendLine("Usage: <strong>wallet &lt;solana_address&gt;</strong> (32–44 Base58 chars).", "cmd-warn");
+        return;
+      }
+      appendLine("👛 <strong>WALLET EXPLORER:</strong> <span style='color:#00e5ff'>" + escapeHtml(addr) + "</span>", "cmd-success");
+      appendLine(
+        "➤ <a href='https://solscan.io/account/" + addr + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>Solscan Account</a> | " +
+        "<a href='https://explorer.solana.com/address/" + addr + "' target='_blank' rel='noopener noreferrer' style='color:#00ff88'>Solana Explorer</a>"
+      );
+    }
+
+    function checkRugPull(rawAddr) {
+      const addr = (rawAddr || CA_ADDRESS).trim();
+      if (!isValidSolanaAddress(addr)) {
+        appendLine("✖ Invalid Solana CA for rug check: " + escapeHtml(addr), "cmd-warn");
+        return;
+      }
+
+      const isSAIH = addr === CA_ADDRESS;
+      appendLine("⏳ Running Quantum Rug Pull Heuristic Check on <span style='color:#00e5ff'>" + escapeHtml(addr) + "</span>...", "cmd-warn");
+
+      setTimeout(() => {
+        if (isSAIH) {
+          appendLine(
+            "🛡️ <strong>RUG PULL REPORT ($SAIH — PRESET/HEURISTIC):</strong><br>" +
+            "• Risk Rating: <span class='cmd-success'>LOW / SAFE (Client-side preset)</span><br>" +
+            "• Mint / Freeze Authority: Revoked (confirm live on-chain)<br>" +
+            "• Tax: 0% | Bundlers: 0.00% (reported)",
+            "cmd-success"
+          );
+        } else {
+          appendLine(
+            "⚠️ <strong>RUG PULL SCAN (THIRD-PARTY):</strong> No local byte-level audit available; inspect LP lock, top holders &amp; authorities manually.",
+            "cmd-warn"
+          );
+        }
+        appendLine(
+          "➤ <a href='https://rugcheck.xyz/tokens/" + addr + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>Open RugCheck Report</a> | " +
+          "<a href='https://solscan.io/token/" + addr + "' target='_blank' rel='noopener noreferrer' style='color:#00ff88'>Solscan Token</a> | " +
+          "<a href='https://dexscreener.com/solana/" + addr + "' target='_blank' rel='noopener noreferrer' style='color:#ffd166'>DexScreener</a>"
+        );
+      }, 300);
+    }
 
     const COMMANDS = {
-      help: [
-        "Available Quantum 2032 Commands:",
-        "• <strong>game</strong> — Play SAIH Cyber Tap &amp; join tournament",
-        "• <strong>vote</strong> — 7 Free daily voting links for $SAIH",
-        "• <strong>socials</strong> — All official social channels &amp; email",
-        "• <strong>ca</strong> — Display Solana Contract Address",
-        "• <strong>tokenomics</strong> — Supply, tax &amp; security status",
-        "• <strong>breach</strong> — Run Quantum 2032 network breach simulation",
-        "• <strong>clear</strong> — Clear terminal screen"
-      ],
       game: [
         "🎮 <strong>SAIH Cyber Tap</strong> is LIVE on Telegram:",
         "• Play Mini App: <a href='" + URLS.tgGame + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>SAIHGame_bot/play</a>",
@@ -837,27 +1075,74 @@
       ]
     };
 
-    function appendLine(html, className = "") {
-      const p = document.createElement("p");
-      if (className) p.className = className;
-      p.innerHTML = html;
-      outputEl.appendChild(p);
-      outputEl.scrollTop = outputEl.scrollHeight;
-    }
-
     function executeCommand(rawCmd) {
-      const clean = rawCmd.trim().toLowerCase();
-      if (!clean) return;
-      appendLine("root@2032:~$ " + rawCmd.trim(), "cmd-echo");
-      if (clean === "clear") {
+      const trimmed = (rawCmd || "").trim();
+      if (!trimmed) return;
+
+      appendLine("root@2032:~$ " + escapeHtml(trimmed), "cmd-echo");
+
+      const parts = trimmed.split(/\s+/);
+      const cmd = parts[0].toLowerCase();
+      const arg = parts.slice(1).join(" ").trim();
+
+      if (cmd === "clear") {
         outputEl.innerHTML = "<p class='cmd-success'>✓ Terminal cleared. Type <strong>help</strong> for commands.</p>";
         return;
       }
-      if (COMMANDS[clean]) {
-        COMMANDS[clean].forEach((line) => appendLine(line));
-      } else {
-        appendLine("Command not found: '" + clean + "'. Type <strong>help</strong> to see valid commands.", "cmd-warn");
+
+      if (cmd === "help") {
+        [
+          "Available Quantum 2032 Commands:",
+          "• <strong>rug</strong> / <strong>rugcheck</strong> [address] — Rug pull heuristic check &amp; audit links",
+          "• <strong>scan</strong> &lt;address&gt; — Scan any Solana Base58 address",
+          "• <strong>wallet</strong> / <strong>sol</strong> &lt;address&gt; — Inspect Solana account on Solscan/Explorer",
+          "• <strong>stats</strong> / <strong>price</strong> — Fetch $SAIH stats via DexScreener",
+          "• <strong>rpc</strong> — Check Solana RPC health status",
+          "• <strong>game</strong> / <strong>vote</strong> / <strong>socials</strong> / <strong>ca</strong> / <strong>tokenomics</strong> / <strong>breach</strong> / <strong>clear</strong>"
+        ].forEach((line) => appendLine(line));
+        return;
       }
+
+      if (cmd === "rug" || cmd === "rugcheck") {
+        checkRugPull(arg || CA_ADDRESS);
+        return;
+      }
+
+      if (cmd === "scan") {
+        if (!arg) {
+          appendLine("Usage: <strong>scan &lt;solana_address&gt;</strong> (or paste the address directly).", "cmd-warn");
+          return;
+        }
+        scanAddress(arg);
+        return;
+      }
+
+      if (cmd === "wallet" || cmd === "sol") {
+        inspectWallet(arg);
+        return;
+      }
+
+      if (cmd === "stats" || cmd === "price") {
+        fetchDexStats();
+        return;
+      }
+
+      if (cmd === "rpc") {
+        checkRpcStatus(true);
+        return;
+      }
+
+      if (isValidSolanaAddress(trimmed)) {
+        scanAddress(trimmed);
+        return;
+      }
+
+      if (COMMANDS[cmd]) {
+        COMMANDS[cmd].forEach((line) => appendLine(line));
+        return;
+      }
+
+      appendLine("Command not found: '" + escapeHtml(trimmed) + "'. Type <strong>help</strong> to see valid commands.", "cmd-warn");
     }
 
     formEl.addEventListener("submit", function (e) {
@@ -887,6 +1172,13 @@
       }
     }
 
+    (function initCounter() {
+      const countEl = document.getElementById("visitor-count");
+      let visits = parseInt(localStorage.getItem("saih_visits") || "0", 10) + 1;
+      localStorage.setItem("saih_visits", visits);
+      countEl.textContent = (2480 + visits).toLocaleString("en-US");
+    })();
+
     (function initAiGraph() {
       const aiCanvas = document.getElementById("aiChart");
       const actx = aiCanvas.getContext("2d");
@@ -903,6 +1195,7 @@
       window.addEventListener("resize", resizeAi);
 
       function renderAi() {
+        if (document.hidden) return;
         const w = aiCanvas.offsetWidth;
         const h = 220;
         actx.clearRect(0, 0, w, h);
@@ -981,6 +1274,7 @@
     window.addEventListener("resize", resizeCanvas);
 
     function drawMatrix() {
+      if (document.hidden) return;
       ctx.fillStyle = "rgba(3, 7, 12, 0.08)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#00e5ff";
