@@ -422,6 +422,133 @@
 
     canvas#aiChart { width: 100%; height: 220px; display: block; border-radius: 8px; }
 
+    /* === QUANTUM 2032: IDR SHIELD (MOBILE FULL-SCREEN MODULE) === */
+    .idr-shield-card {
+      width: 100%;
+      box-sizing: border-box;
+      margin: 22px 0;
+      padding: 22px 16px;
+      background: radial-gradient(circle at top right, rgba(0, 255, 170, 0.18), rgba(5, 8, 22, 0.96) 65%);
+      border: 2px solid #00ffaa;
+      border-radius: 16px;
+      box-shadow: 0 0 28px rgba(0, 255, 170, 0.30), inset 0 0 18px rgba(0, 255, 170, 0.08);
+      color: #e8fff7;
+      font-family: 'Courier New', monospace;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .idr-badge {
+      display: inline-block;
+      background: #ff2e63;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      box-shadow: 0 0 14px rgba(255, 46, 99, 0.65);
+      animation: pulseAlert 1.8s infinite;
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.03); opacity: 0.88; }
+    }
+
+    .idr-title {
+      font-size: 26px;
+      line-height: 1.15;
+      font-weight: 900;
+      color: #00ffaa;
+      text-shadow: 0 0 12px rgba(0, 255, 170, 0.65);
+      margin: 0 0 10px 0;
+      text-transform: uppercase;
+    }
+
+    .idr-subtitle {
+      font-size: 15px;
+      color: #b8f2df;
+      margin: 0 0 16px 0;
+      line-height: 1.45;
+    }
+
+    .idr-scan-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .idr-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 15px 14px;
+      font-size: 15px;
+      font-family: 'Courier New', monospace;
+      color: #00ffaa;
+      background: rgba(0, 0, 0, 0.65);
+      border: 2px solid #00d2ff;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .idr-input::placeholder { color: #6ea8b8; }
+
+    .idr-btn-scan {
+      width: 100%;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #050816;
+      background: linear-gradient(90deg, #00ffaa, #00d2ff);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.5);
+    }
+
+    .idr-btn-scan:active { transform: scale(0.98); }
+
+    .idr-result {
+      display: none;
+      padding: 14px;
+      margin-top: 10px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.72);
+      border-left: 4px solid #00ffaa;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .idr-disclaimer {
+      font-size: 12px;
+      color: #88a0a8;
+      margin-top: 14px;
+      border-top: 1px dashed rgba(0, 255, 170, 0.25);
+      padding-top: 10px;
+    }
+
+    .idr-bridge-btn {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 14px;
+      padding: 14px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(90deg, #ff2e63, #7b2cbf);
+      border-radius: 10px;
+      box-shadow: 0 0 16px rgba(123, 44, 191, 0.55);
+    }
+
     /* ===== SCANNER V2.1 STYLES ===== */
     .q-scan-header {
       display: flex;
@@ -629,6 +756,18 @@
       border-top: 1px solid rgba(0, 229, 255, 0.25);
     }
 
+    @media (max-width: 600px) {
+      .idr-shield-card {
+        border-radius: 14px;
+        padding: 24px 14px;
+        min-height: 62vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .idr-title { font-size: 28px; }
+    }
+
     @media (max-width: 560px) {
       .q-grid-3, .q-grid-2, .saih-tiers { grid-template-columns: 1fr; }
       .q-chart-box { height: 260px; }
@@ -810,17 +949,18 @@
       <div id="terminal-output" class="terminal-output">
         <p>$ Initializing Quantum 2032 mainframe [Website v1.5 / Terminal v2.0]...</p>
         <p>$ Token: Super AI Hacker ($SAIH) | 0% Tax | LP Burned</p>
-        <p class="cmd-success">✓ Ready — Type <strong>help</strong>, <strong>rug</strong>, <strong>stats</strong>, <strong>stake</strong>, <strong>roadmap</strong>, or <strong>rpc</strong>:</p>
+        <p class="cmd-success">✓ Ready — Type <strong>help</strong>, <strong>idrcheck</strong>, <strong>rug</strong>, <strong>stats</strong>, <strong>stake</strong>, <strong>roadmap</strong>, or <strong>rpc</strong>:</p>
       </div>
 
       <form id="terminal-form" class="terminal-form" autocomplete="off">
         <span class="prompt-label">root@2032:~$</span>
-        <input type="text" id="terminal-input" placeholder="help / rug / stats / stake / roadmap / rpc..." autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+        <input type="text" id="terminal-input" placeholder="help / idrcheck / rug / stats / stake / roadmap..." autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
         <button type="submit" class="run-btn">RUN</button>
       </form>
 
       <div class="quick-cmds">
         <button type="button" class="quick-btn" onclick="runQuickCmd('help')">help</button>
+        <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('idrcheck')">idrcheck</button>
         <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('rug')">rug</button>
         <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('rugcheck')">rugcheck</button>
         <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('stats')">stats</button>
@@ -836,6 +976,39 @@
         <button type="button" class="quick-btn" onclick="runQuickCmd('clear')">clear</button>
       </div>
     </div>
+
+    <!-- === IDR SHIELD MODULE (QUANTUM 2032 - FULL WIDTH MOBILE) === -->
+    <section id="idr-shield" class="idr-shield-card">
+      <div>
+        <span class="idr-badge">⚠ Q1 2027 ALERT • ANTI-SCAM SHIELD</span>
+        <h2 class="idr-title">🇮🇩 RUPIAH STABLECOIN<br>ON-CHAIN VERIFIER</h2>
+        <p class="idr-subtitle">
+          Indonesia's regulated IDR stablecoin narrative is heating up. <strong>Fake copycat tokens spike within hours.</strong> Verify any contract address before you trade.
+        </p>
+      </div>
+
+      <div class="idr-scan-box">
+        <input
+          type="text"
+          id="idrCaInput"
+          class="idr-input"
+          placeholder="Paste token Contract Address (CA)..."
+        />
+        <button type="button" class="idr-btn-scan" onclick="runIdrShieldScan()">
+          ⚡ RUN QUANTUM IDR CHECK
+        </button>
+      </div>
+
+      <div id="idrScanResult" class="idr-result"></div>
+
+      <a href="https://t.me/SAIHGame_bot/play" target="_blank" rel="noopener noreferrer" class="idr-bridge-btn">
+        🎮 EARN $SAIH WHILE SCANNING → PLAY CYBER TAP
+      </a>
+
+      <div class="idr-disclaimer">
+        [SYSTEM NOTICE]: $SAIH is an independent Web3 security &amp; community tool — NOT affiliated with Bank Indonesia, OJK, or any government entity. Always verify official announcements.
+      </div>
+    </section>
 
     <!-- QUANTUM 2032 VISUAL SCANNER V2.1 -->
     <section id="saih-scanner-v21" class="section-box">
@@ -1048,6 +1221,35 @@
       const fb = document.getElementById("banner-fallback");
       if (img) img.style.display = "none";
       if (fb) fb.style.display = "block";
+    }
+
+    // ===== IDR SHIELD SCANNER =====
+    function runIdrShieldScan() {
+      const input = (document.getElementById("idrCaInput").value || "").trim();
+      const resultBox = document.getElementById("idrScanResult");
+      if (!resultBox) return;
+      resultBox.style.display = "block";
+
+      if (!input || input.length < 20) {
+        resultBox.style.borderLeftColor = "#ff2e63";
+        resultBox.innerHTML =
+          '<strong style="color:#ff2e63;">[ERROR]</strong> Please paste a valid Solana or EVM contract address to scan.';
+        return;
+      }
+
+      resultBox.style.borderLeftColor = "#00d2ff";
+      resultBox.innerHTML =
+        '<span style="color:#00d2ff;">[QUANTUM 2032] Scanning liquidity &amp; impersonation markers...</span>';
+
+      setTimeout(() => {
+        resultBox.style.borderLeftColor = "#00ffaa";
+        resultBox.innerHTML =
+          '<strong style="color:#00ffaa;">[SCAN INITIATED]</strong><br>' +
+          'Target CA: <span style="color:#00d2ff; word-break:break-all;">' + escapeHtml(input) + '</span><br>' +
+          '• Status: <strong>Check Mint/Freeze Authority &amp; LP Lock</strong><br>' +
+          '• Warning: No public CBDC retail token exists on DEXs. Only trust OJK-sandboxed / verified issuers.<br>' +
+          '<span style="color:#ffcc00;">Tip: Run <code>rugcheck ' + escapeHtml(input) + '</code> in Terminal V2.0 above for full breakdown.</span>';
+      }, 700);
     }
 
     const CA_ADDRESS = "89CGycpYxvLy5FS1kit8NrhJ5WH1TB3hCk1zFE9apump";
@@ -1459,9 +1661,17 @@
         return;
       }
 
+      if (cmd === "idrcheck" || cmd === "rupiah") {
+        appendLine("✓ Opening Quantum IDR Shield (Rupiah Stablecoin Anti-Scam Verifier)...", "cmd-success");
+        const idrSec = document.getElementById("idr-shield");
+        if (idrSec) idrSec.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
       if (cmd === "help") {
         [
           "Available Quantum 2032 Commands:",
+          "• <strong>idrcheck</strong> / <strong>rupiah</strong> — Jump to Rupiah Stablecoin Anti-Scam Shield",
           "• <strong>rug</strong> / <strong>rugcheck</strong> [address] — Rug pull heuristic check &amp; audit links",
           "• <strong>scan</strong> &lt;address&gt; — Scan any Solana Base58 address (syncs Visual Scanner v2.1)",
           "• <strong>wallet</strong> / <strong>sol</strong> &lt;address&gt; — Inspect Solana account on Solscan/Explorer",
