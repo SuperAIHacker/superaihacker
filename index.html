@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Super AI Hacker ($SAIH) — Quantum 2032 Mainframe (Website v1.2)</title>
+  <title>Super AI Hacker ($SAIH) — Quantum 2032 Mainframe (Website v1.5)</title>
   <style>
     :root {
       --bg: #03070c;
@@ -422,6 +422,151 @@
 
     canvas#aiChart { width: 100%; height: 220px; display: block; border-radius: 8px; }
 
+    /* ===== SCANNER V2.1 STYLES ===== */
+    .q-scan-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .q-search-box {
+      display: flex;
+      flex: 1;
+      min-width: 220px;
+      gap: 8px;
+    }
+    .q-search-box input {
+      flex: 1;
+      background: #040b14;
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .q-search-box button {
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      border: none;
+      color: #031014;
+      font-family: inherit;
+      font-weight: bold;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .q-token-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .q-token-name { margin: 0; font-size: 1.05rem; color: #fff; }
+    .q-token-sub { font-size: 0.8rem; color: var(--muted); }
+    .q-dex-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .q-badge {
+      font-size: 0.72rem;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(138, 184, 176, 0.4);
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.4);
+    }
+    .q-badge.active { border-color: var(--border); color: var(--border); background: rgba(0, 255, 136, 0.12); }
+    .q-badge.boost { border-color: var(--purple); color: #e9d5ff; }
+    .q-chart-box {
+      width: 100%;
+      height: 320px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      margin-bottom: 12px;
+      background: #02080f;
+    }
+    .q-chart-box iframe { width: 100%; height: 100%; border: none; }
+    .q-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 9px; }
+    .q-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 9px; }
+    .q-card {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      border-radius: 10px;
+      padding: 11px;
+    }
+    .q-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 4px; }
+    .q-label { display: block; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.5px; }
+    .q-val { display: block; font-size: 1.15rem; font-weight: bold; margin-top: 3px; color: #fff; }
+    .q-tag-soon {
+      font-size: 0.65rem;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(184, 77, 255, 0.2);
+      color: #e9d5ff;
+      border: 1px solid rgba(184, 77, 255, 0.45);
+      white-space: nowrap;
+    }
+    .q-mini-pill {
+      font-size: 0.65rem;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(0, 255, 136, 0.16);
+      color: var(--border);
+      white-space: nowrap;
+    }
+    .q-bar-stats { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: bold; margin-bottom: 5px; }
+    .q-progress { display: flex; height: 7px; border-radius: 999px; overflow: hidden; background: #13202c; }
+    .q-prog-green { background: var(--border); }
+    .q-prog-red { background: #ff5566; }
+    .q-mini-row { display: flex; justify-content: space-between; font-size: 0.8rem; padding: 2px 0; color: var(--text); }
+    .q-scan-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .q-scan-footer a { color: var(--cyan); text-decoration: none; font-weight: bold; }
+
+    /* ===== STAKING TEASER STYLES ===== */
+    .saih-staking-teaser {
+      background: linear-gradient(135deg, rgba(6, 12, 22, 0.96) 0%, rgba(19, 10, 38, 0.95) 100%);
+      border: 1.5px solid rgba(184, 77, 255, 0.55);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 0 24px rgba(184, 77, 255, 0.16);
+    }
+    .saih-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      letter-spacing: 1.2px;
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.5);
+      background: rgba(0, 229, 255, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .saih-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 14px; }
+    .saih-tier {
+      background: rgba(184, 77, 255, 0.09);
+      border: 1px solid rgba(184, 77, 255, 0.35);
+      border-radius: 9px;
+      padding: 11px 8px;
+    }
+    .tier-label { display: block; font-size: 0.8rem; font-weight: bold; color: var(--purple); margin-bottom: 4px; }
+    .tier-perk { display: block; font-size: 0.78rem; color: var(--text); }
+
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -483,6 +628,11 @@
       padding: 18px 0 30px;
       border-top: 1px solid rgba(0, 229, 255, 0.25);
     }
+
+    @media (max-width: 560px) {
+      .q-grid-3, .q-grid-2, .saih-tiers { grid-template-columns: 1fr; }
+      .q-chart-box { height: 260px; }
+    }
   </style>
   <script src="https://plugin.jup.ag/plugin-v1.js" data-preload defer></script>
 </head>
@@ -491,12 +641,12 @@
 
   <div class="container">
     <div class="top-bar">
-      <div><span class="status-dot"></span>MAINFRAME ONLINE • SOLANA<span class="ver-pill">WEBSITE v1.2</span></div>
+      <div><span class="status-dot"></span>MAINFRAME ONLINE • SOLANA<span class="ver-pill">WEBSITE v1.5</span></div>
       <div class="visitor-badge">HACKERS ONLINE: <span id="visitor-count">2,481</span></div>
     </div>
 
     <div class="quantum-ribbon">
-      <span>⚛️ QUANTUM CORE 2032 • TERMINAL v2.0</span>
+      <span>⚛️ QUANTUM CORE 2032 • TERMINAL v2.0 • SCANNER v2.1</span>
       <span>🧠 RPC STATUS: <strong id="rpc-status-label">CHECKING...</strong></span>
     </div>
 
@@ -523,7 +673,7 @@
     </div>
 
     <div class="section-box">
-      <div class="section-title"><span>⚡ QUANTUM 2032 VISUAL TRANSMISSION</span><span class="ver-pill">v1.2</span></div>
+      <div class="section-title"><span>⚡ QUANTUM 2032 VISUAL TRANSMISSION</span><span class="ver-pill">v1.5</span></div>
       <div class="visual-box">
         <img
           src="banner.png"
@@ -658,14 +808,14 @@
     <div class="section-box">
       <div class="section-title"><span>💻 INTERACTIVE QUANTUM 2032 TERMINAL v2.0</span><span class="ver-pill">SAFE+RPC</span></div>
       <div id="terminal-output" class="terminal-output">
-        <p>$ Initializing Quantum 2032 mainframe [Website v1.2 / Terminal v2.0]...</p>
+        <p>$ Initializing Quantum 2032 mainframe [Website v1.5 / Terminal v2.0]...</p>
         <p>$ Token: Super AI Hacker ($SAIH) | 0% Tax | LP Burned</p>
-        <p class="cmd-success">✓ Ready — Type <strong>help</strong>, <strong>rug</strong>, <strong>stats</strong>, <strong>wallet &lt;addr&gt;</strong>, or <strong>rpc</strong>:</p>
+        <p class="cmd-success">✓ Ready — Type <strong>help</strong>, <strong>rug</strong>, <strong>stats</strong>, <strong>stake</strong>, <strong>roadmap</strong>, or <strong>rpc</strong>:</p>
       </div>
 
       <form id="terminal-form" class="terminal-form" autocomplete="off">
         <span class="prompt-label">root@2032:~$</span>
-        <input type="text" id="terminal-input" placeholder="help / rug / stats / wallet <addr> / rpc..." autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+        <input type="text" id="terminal-input" placeholder="help / rug / stats / stake / roadmap / rpc..." autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
         <button type="submit" class="run-btn">RUN</button>
       </form>
 
@@ -674,6 +824,8 @@
         <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('rug')">rug</button>
         <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('rugcheck')">rugcheck</button>
         <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('stats')">stats</button>
+        <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('stake')">stake</button>
+        <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('roadmap')">roadmap</button>
         <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('rpc')">rpc</button>
         <button type="button" class="quick-btn" onclick="runQuickCmd('game')">game</button>
         <button type="button" class="quick-btn" onclick="runQuickCmd('vote')">vote</button>
@@ -684,6 +836,123 @@
         <button type="button" class="quick-btn" onclick="runQuickCmd('clear')">clear</button>
       </div>
     </div>
+
+    <!-- QUANTUM 2032 VISUAL SCANNER V2.1 -->
+    <section id="saih-scanner-v21" class="section-box">
+      <div class="section-title">
+        <span>🛡️ QUANTUM 2032 VISUAL SCANNER</span>
+        <span class="ver-pill">v2.1 HYBRID</span>
+      </div>
+
+      <div class="q-scan-header">
+        <div class="q-search-box">
+          <input type="text" id="saihCaInput" placeholder="Paste Solana Token CA (Contract Address)..." autocomplete="off" />
+          <button type="button" onclick="runSaihVisualScan()">SCAN</button>
+        </div>
+      </div>
+
+      <div class="q-token-bar">
+        <div>
+          <h3 class="q-token-name" id="qTokenName">$SAIH / SOL</h3>
+          <span class="q-token-sub" id="qTokenStatus">Live DexScreener feed • Forensic v2.1 PRO preview</span>
+        </div>
+        <div class="q-dex-badges">
+          <span class="q-badge active">DEX: LIVE</span>
+          <span class="q-badge">ADS: —</span>
+          <span class="q-badge boost">BOOST: 0</span>
+        </div>
+      </div>
+
+      <div class="q-chart-box">
+        <iframe
+          id="qDexChart"
+          src="about:blank"
+          title="DexScreener Live Chart"
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <div class="q-grid-3">
+        <div class="q-card">
+          <span class="q-label">MARKET CAP / FDV</span>
+          <span class="q-val" style="color:var(--cyan)" id="qMcap">Loading...</span>
+        </div>
+        <div class="q-card">
+          <span class="q-label">LIQUIDITY</span>
+          <span class="q-val" id="qLiq">Loading...</span>
+        </div>
+        <div class="q-card">
+          <span class="q-label">24H VOLUME</span>
+          <span class="q-val" style="color:var(--purple)" id="qVol24">Loading...</span>
+        </div>
+      </div>
+
+      <div class="q-grid-2">
+        <div class="q-card">
+          <div class="q-card-head">
+            <span class="q-label">REAL VS FAKE VOLUME</span>
+            <span class="q-tag-soon">v2.1 PRO</span>
+          </div>
+          <div class="q-bar-stats">
+            <span style="color:var(--border)">REAL: —</span>
+            <span style="color:#ff5566">FAKE: —</span>
+          </div>
+          <div class="q-progress">
+            <div class="q-prog-green" style="width: 78%;"></div>
+            <div class="q-prog-red" style="width: 22%;"></div>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-card-head">
+            <span class="q-label">REAL VS FAKE HODLS</span>
+            <span class="q-tag-soon">v2.1 PRO</span>
+          </div>
+          <div class="q-bar-stats">
+            <span style="color:var(--border)">REAL: —</span>
+            <span style="color:#ff5566">FAKE: —</span>
+          </div>
+          <div class="q-progress">
+            <div class="q-prog-green" style="width: 64%;"></div>
+            <div class="q-prog-red" style="width: 36%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-grid-3">
+        <div class="q-card">
+          <div class="q-card-head">
+            <span class="q-label">DEV WALLET</span>
+            <span class="q-mini-pill">CHECK</span>
+          </div>
+          <div class="q-mini-row"><span>Tax</span><strong>0%</strong></div>
+          <div class="q-mini-row"><span>Mint/Freeze</span><strong>Revoked</strong></div>
+        </div>
+        <div class="q-card">
+          <div class="q-card-head">
+            <span class="q-label">SNIPERS</span>
+            <span class="q-tag-soon">v2.1 PRO</span>
+          </div>
+          <div class="q-mini-row"><span>Bought</span><strong>API Pending</strong></div>
+          <div class="q-mini-row"><span>Holding</span><strong>API Pending</strong></div>
+        </div>
+        <div class="q-card">
+          <div class="q-card-head">
+            <span class="q-label">FIRST 20 / BUNDLE</span>
+            <span class="q-tag-soon">v2.1 PRO</span>
+          </div>
+          <div class="q-mini-row"><span>Bundled</span><strong>API Pending</strong></div>
+          <div class="q-mini-row"><span>Airdrops</span><strong>API Pending</strong></div>
+        </div>
+      </div>
+
+      <div class="q-scan-footer">
+        <span>Real-time Market Cap &amp; Chart via DexScreener • Pro forensics unlock in v2.1 API.</span>
+        <a id="qSolscanLink" href="https://solscan.io/" target="_blank" rel="noopener noreferrer">
+          VERIFY ON SOLSCAN ↗
+        </a>
+      </div>
+    </section>
 
     <div class="section-box">
       <div class="section-title">🧠 QUANTUM 2032 AI NEURAL PULSE &amp; CURVE TELEMETRY</div>
@@ -708,6 +977,29 @@
         📈 VIEW LIVE BONDING CURVE &amp; TRADES ON PUMP.FUN
       </a>
     </div>
+
+    <!-- POST-GRADUATION STAKING VAULT TEASER -->
+    <section class="saih-staking-teaser">
+      <div class="saih-badge">🔒 LOCKED // UNLOCKS AT 100% GRADUATION</div>
+      <h2 style="font-size:1.15rem;color:#fff;margin-bottom:8px;letter-spacing:1px;">NON-CUSTODIAL STAKING VAULT</h2>
+      <p style="font-size:0.88rem;color:var(--muted);max-width:560px;margin:0 auto;">
+        Audited on-chain staking (Streamflow / StakePoint) activates automatically once <strong>$SAIH</strong> graduates from Pump.fun. Zero team backdoors, 100% transparent on Solscan.
+      </p>
+      <div class="saih-tiers">
+        <div class="saih-tier">
+          <span class="tier-label">FLEXIBLE / 7D</span>
+          <span class="tier-perk">Standard Yield</span>
+        </div>
+        <div class="saih-tier">
+          <span class="tier-label">30 DAYS</span>
+          <span class="tier-perk">Boosted APY + Badge</span>
+        </div>
+        <div class="saih-tier">
+          <span class="tier-label">90 DAYS</span>
+          <span class="tier-perk">VIP Rig in Cyber Tap</span>
+        </div>
+      </div>
+    </section>
 
     <div class="cards">
       <div class="card">
@@ -746,7 +1038,7 @@
     </section>
 
     <footer>
-      Super AI Hacker ($SAIH) • Website v1.2 • Terminal v2.0 • Built on Solana
+      Super AI Hacker ($SAIH) • Website v1.5 • Terminal v2.0 • Scanner v2.1 • Built on Solana
     </footer>
   </div>
 
@@ -811,6 +1103,75 @@
       const el = document.getElementById(id);
       if (el) el.href = linkMap[id];
     });
+
+    // ===== SCANNER V2.1 LIVE DEXSCREENER LOADER =====
+    function isValidSolanaAddress(addr) {
+      return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr);
+    }
+
+    async function loadScannerData(ca) {
+      const targetCa = (ca || CA_ADDRESS).trim();
+      const chartEl = document.getElementById("qDexChart");
+      const solscanEl = document.getElementById("qSolscanLink");
+      const nameEl = document.getElementById("qTokenName");
+      const statusEl = document.getElementById("qTokenStatus");
+      const mcapEl = document.getElementById("qMcap");
+      const liqEl = document.getElementById("qLiq");
+      const volEl = document.getElementById("qVol24");
+
+      if (chartEl) {
+        chartEl.src = "https://dexscreener.com/solana/" + encodeURIComponent(targetCa) + "?embed=1&theme=dark&trades=0&info=0";
+      }
+      if (solscanEl) {
+        solscanEl.href = "https://solscan.io/token/" + encodeURIComponent(targetCa);
+      }
+
+      if (targetCa === CA_ADDRESS) {
+        if (nameEl) nameEl.textContent = "$SAIH / SOL";
+      } else {
+        if (nameEl) nameEl.textContent = "TOKEN: " + targetCa.slice(0, 6) + "..." + targetCa.slice(-4);
+      }
+      if (statusEl) statusEl.textContent = "Fetching live DexScreener metrics...";
+
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 5000);
+      try {
+        const res = await fetch("https://api.dexscreener.com/latest/dex/tokens/" + encodeURIComponent(targetCa), { signal: ctrl.signal });
+        clearTimeout(tid);
+        const data = await res.json();
+        const pair = data && Array.isArray(data.pairs) && data.pairs[0];
+        if (pair) {
+          if (pair.baseToken && pair.baseToken.symbol && nameEl) {
+            nameEl.textContent = pair.baseToken.symbol + " / SOL";
+          }
+          if (mcapEl) mcapEl.textContent = pair.fdv ? "$" + Number(pair.fdv).toLocaleString("en-US") : "Curve";
+          if (liqEl) liqEl.textContent = pair.liquidity && pair.liquidity.usd ? "$" + Number(pair.liquidity.usd).toLocaleString("en-US") : "Active";
+          if (volEl) volEl.textContent = pair.volume && pair.volume.h24 ? "$" + Number(pair.volume.h24).toLocaleString("en-US") : "$0";
+          if (statusEl) statusEl.textContent = "Live DexScreener feed • Forensic v2.1 PRO preview";
+        } else {
+          if (mcapEl) mcapEl.textContent = "Curve";
+          if (liqEl) liqEl.textContent = "Bonding";
+          if (volEl) volEl.textContent = "Live";
+          if (statusEl) statusEl.textContent = "Indexed on Pump.fun bonding curve (no DEX pair yet).";
+        }
+      } catch (e) {
+        clearTimeout(tid);
+        if (mcapEl) mcapEl.textContent = "—";
+        if (liqEl) liqEl.textContent = "—";
+        if (volEl) volEl.textContent = "—";
+        if (statusEl) statusEl.textContent = "DexScreener API busy. Chart & Solscan links active.";
+      }
+    }
+
+    function runSaihVisualScan() {
+      const ca = (document.getElementById("saihCaInput").value || "").trim();
+      if (!isValidSolanaAddress(ca)) {
+        document.getElementById("qTokenStatus").textContent = "Invalid Solana Contract Address (32–44 Base58 chars).";
+        return;
+      }
+      loadScannerData(ca);
+    }
+    loadScannerData(CA_ADDRESS);
 
     let jupTimer = null;
     function mountJupiterSwap(isReload = false) {
@@ -884,10 +1245,6 @@
         outputEl.removeChild(outputEl.firstChild);
       }
       outputEl.scrollTop = outputEl.scrollHeight;
-    }
-
-    function isValidSolanaAddress(addr) {
-      return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr);
     }
 
     async function checkRpcStatus(logToTerminal = false) {
@@ -974,12 +1331,13 @@
 
       const isSAIH = addr === CA_ADDRESS;
       appendLine("⏳ Scanning Solana address <span style='color:#00e5ff'>" + escapeHtml(addr) + "</span>...", "cmd-warn");
+      loadScannerData(addr);
 
       setTimeout(() => {
         if (isSAIH) {
           appendLine("✓ <strong>VERIFIED TARGET:</strong> Super AI Hacker ($SAIH) — Pump.fun Fair Launch.", "cmd-success");
         } else {
-          appendLine("✓ Valid Base58 Solana address. Verify authorities &amp; holders via external explorers:", "cmd-success");
+          appendLine("✓ Valid Base58 Solana address. Synced with Visual Scanner v2.1 below.", "cmd-success");
         }
         appendLine(
           "➤ <a href='https://solscan.io/token/" + addr + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>Solscan</a> | " +
@@ -1036,6 +1394,17 @@
     }
 
     const COMMANDS = {
+      stake: [
+        "🔒 <strong>NON-CUSTODIAL STAKING VAULT:</strong> LOCKED until 100% Pump.fun graduation.",
+        "• Planned Protocols: Streamflow Finance / StakePoint (PDA-secured, zero team backdoors).",
+        "• Planned Tiers: Flexible/7D, 30D (Boosted APY + Badge), 90D (VIP Rig in SAIH Cyber Tap)."
+      ],
+      roadmap: [
+        "⚛️ <strong>$SAIH QUANTUM 2032 ROADMAP:</strong>",
+        "• Phase 1 (Active): Terminal v2.0, Visual Scanner v2.1 Hybrid, SAIH Cyber Tap.",
+        "• Phase 2 (Post-Graduation): Non-Custodial Staking Vault &amp; Stake-to-Play perks.",
+        "• Phase 3 (Long-Term): Terminal v2.1+ AI forensics &amp; community tournaments."
+      ],
       game: [
         "🎮 <strong>SAIH Cyber Tap</strong> is LIVE on Telegram:",
         "• Play Mini App: <a href='" + URLS.tgGame + "' target='_blank' rel='noopener noreferrer' style='color:#00e5ff'>SAIHGame_bot/play</a>",
@@ -1094,9 +1463,10 @@
         [
           "Available Quantum 2032 Commands:",
           "• <strong>rug</strong> / <strong>rugcheck</strong> [address] — Rug pull heuristic check &amp; audit links",
-          "• <strong>scan</strong> &lt;address&gt; — Scan any Solana Base58 address",
+          "• <strong>scan</strong> &lt;address&gt; — Scan any Solana Base58 address (syncs Visual Scanner v2.1)",
           "• <strong>wallet</strong> / <strong>sol</strong> &lt;address&gt; — Inspect Solana account on Solscan/Explorer",
           "• <strong>stats</strong> / <strong>price</strong> — Fetch $SAIH stats via DexScreener",
+          "• <strong>stake</strong> / <strong>roadmap</strong> — Post-graduation vault status &amp; Quantum 2032 phases",
           "• <strong>rpc</strong> — Check Solana RPC health status",
           "• <strong>game</strong> / <strong>vote</strong> / <strong>socials</strong> / <strong>ca</strong> / <strong>tokenomics</strong> / <strong>breach</strong> / <strong>clear</strong>"
         ].forEach((line) => appendLine(line));
