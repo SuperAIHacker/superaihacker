@@ -67,8 +67,16 @@
       border-radius: 10px;
       padding: 10px 14px;
       margin-bottom: 14px;
-      font-size: 0.88rem;
+      font-size: clamp(0.78rem, 2.8vw, 0.88rem);
       box-shadow: 0 0 22px rgba(0, 229, 255, 0.12);
+    }
+
+    .top-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
     }
 
     .status-dot {
@@ -77,7 +85,8 @@
       background: var(--border);
       border-radius: 50%;
       box-shadow: 0 0 10px var(--border);
-      margin-right: 7px;
+      margin-right: 4px;
+      flex-shrink: 0;
       animation: pulseDot 2s infinite;
     }
 
@@ -87,17 +96,21 @@
     }
 
     .ver-pill {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      flex-shrink: 0;
       background: rgba(0, 255, 136, 0.14);
       color: var(--border);
       border: 1px solid rgba(0, 255, 136, 0.45);
       padding: 2px 8px;
       border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: bold;
-      margin-left: 6px;
+      margin-left: 4px;
     }
 
-    .visitor-badge { color: var(--cyan); font-weight: bold; }
+    .visitor-badge { color: var(--cyan); font-weight: bold; white-space: nowrap; }
 
     .quantum-ribbon {
       display: flex;
@@ -136,15 +149,60 @@
     .hero-header { text-align: center; margin-bottom: 20px; }
 
     .logo-emblem {
-      width: 84px;
-      height: 84px;
+      width: 96px;
+      height: 96px;
       margin: 0 auto 12px;
       display: grid;
       place-items: center;
-      border-radius: 22px;
-      background: rgba(8, 22, 34, 0.9);
+      border-radius: 24px;
+      background: rgba(8, 22, 34, 0.92);
       border: 1.5px solid var(--cyan);
       box-shadow: 0 0 26px rgba(0, 229, 255, 0.35), inset 0 0 18px rgba(184, 77, 255, 0.25);
+    }
+
+    .atom-svg { width: 78px; height: 78px; overflow: visible; }
+    .orbit-purple {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitPurpleSpin 7.2s linear infinite;
+    }
+    .orbit-green {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitGreenSpin 9.2s linear infinite reverse;
+    }
+    .atom-nucleus {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nucleusPulse 2.3s ease-in-out infinite;
+    }
+
+    @keyframes orbitPurpleSpin {
+      0% { transform: rotate(-30deg) scale(1); }
+      50% { transform: rotate(150deg) scale(1.05); }
+      100% { transform: rotate(330deg) scale(1); }
+    }
+    @keyframes orbitGreenSpin {
+      0% { transform: rotate(30deg) scale(1); }
+      50% { transform: rotate(-150deg) scale(1.05); }
+      100% { transform: rotate(-330deg) scale(1); }
+    }
+    @keyframes nucleusPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 209, 102, 0.7)); }
+      50% { transform: scale(1.18); filter: drop-shadow(0 0 14px rgba(255, 209, 102, 1)); }
+    }
+
+    .atom-toggle-btn {
+      margin-top: 8px;
+      background: rgba(0, 229, 255, 0.1);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     h1 {
@@ -152,7 +210,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      font-size: 2.1rem;
+      font-size: clamp(1.5rem, 6.2vw, 2.1rem);
       font-weight: 900;
       margin-bottom: 6px;
       letter-spacing: 1px;
@@ -780,7 +838,10 @@
 
   <div class="container">
     <div class="top-bar">
-      <div><span class="status-dot"></span>MAINFRAME ONLINE • SOLANA<span class="ver-pill">WEBSITE v1.5</span></div>
+      <div class="top-left">
+        <span><span class="status-dot"></span>MAINFRAME ONLINE • SOLANA</span>
+        <span class="ver-pill">WEBSITE v1.5</span>
+      </div>
       <div class="visitor-badge">HACKERS ONLINE: <span id="visitor-count">2,481</span></div>
     </div>
 
@@ -799,14 +860,21 @@
     </div>
 
     <div class="hero-header">
-      <div class="logo-emblem" aria-hidden="true">
-        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+      <div class="logo-emblem" aria-label="Animated SAIH Quantum Atom">
+        <svg class="atom-svg" viewBox="0 0 64 64" fill="none">
           <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="#00e5ff" stroke-width="2.5" fill="rgba(0,229,255,0.08)"/>
-          <ellipse cx="32" cy="32" rx="18" ry="8" stroke="#00ff88" stroke-width="2" transform="rotate(30 32 32)"/>
-          <ellipse cx="32" cy="32" rx="18" ry="8" stroke="#b84dff" stroke-width="2" transform="rotate(-30 32 32)"/>
-          <circle cx="32" cy="32" r="5" fill="#ffd166"/>
+          <g class="orbit-green">
+            <ellipse cx="32" cy="32" rx="18" ry="8" stroke="#00ff88" stroke-width="2.2"/>
+            <circle cx="50" cy="32" r="2.6" fill="#b8ffd6"/>
+          </g>
+          <g class="orbit-purple">
+            <ellipse cx="32" cy="32" rx="18" ry="8" stroke="#b84dff" stroke-width="2.2"/>
+            <circle cx="14" cy="32" r="2.6" fill="#e8b8ff"/>
+          </g>
+          <circle class="atom-nucleus" cx="32" cy="32" r="5.5" fill="#ffd166"/>
         </svg>
       </div>
+      <button type="button" class="atom-toggle-btn" id="atom-toggle-btn" onclick="toggleAtomMotion()">⏸ PAUSE ATOM</button>
       <h1>SUPER AI HACKER ($SAIH)</h1>
       <p class="subtitle">Transmission from Year 2032 • Quantum Bitcoin Hack Protocol</p>
     </div>
@@ -948,13 +1016,13 @@
       <div class="section-title"><span>💻 INTERACTIVE QUANTUM 2032 TERMINAL v2.0</span><span class="ver-pill">SAFE+RPC</span></div>
       <div id="terminal-output" class="terminal-output">
         <p>$ Initializing Quantum 2032 mainframe [Website v1.5 / Terminal v2.0]...</p>
-        <p>$ Token: Super AI Hacker ($SAIH) | 0% Tax | LP Burned</p>
-        <p class="cmd-success">✓ Ready — Type <strong>help</strong>, <strong>idrcheck</strong>, <strong>rug</strong>, <strong>stats</strong>, <strong>stake</strong>, <strong>roadmap</strong>, or <strong>rpc</strong>:</p>
+        <p>$ Token: Super AI Hacker ($SAIH) | 0% Tax | LP Burned | Solana-Only Scanner</p>
+        <p class="cmd-success">✓ Ready — Type <strong>help</strong>, <strong>idrcheck</strong>, <strong>rug</strong>, <strong>stats</strong>, <strong>stake</strong>, <strong>roadmap</strong>, <strong>network</strong>, <strong>idrp-info</strong>, or <strong>rpc</strong>:</p>
       </div>
 
       <form id="terminal-form" class="terminal-form" autocomplete="off">
         <span class="prompt-label">root@2032:~$</span>
-        <input type="text" id="terminal-input" placeholder="help / idrcheck / rug / stats / stake / roadmap..." autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+        <input type="text" id="terminal-input" placeholder="help / idrcheck / rug / stats / stake / roadmap / network..." autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
         <button type="submit" class="run-btn">RUN</button>
       </form>
 
@@ -966,6 +1034,8 @@
         <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('stats')">stats</button>
         <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('stake')">stake</button>
         <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('roadmap')">roadmap</button>
+        <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('network')">network</button>
+        <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('idrp-info')">idrp-info</button>
         <button type="button" class="quick-btn tool-btn" onclick="runQuickCmd('rpc')">rpc</button>
         <button type="button" class="quick-btn" onclick="runQuickCmd('game')">game</button>
         <button type="button" class="quick-btn" onclick="runQuickCmd('vote')">vote</button>
@@ -980,10 +1050,10 @@
     <!-- === IDR SHIELD MODULE (QUANTUM 2032 - FULL WIDTH MOBILE) === -->
     <section id="idr-shield" class="idr-shield-card">
       <div>
-        <span class="idr-badge">⚠ Q1 2027 ALERT • ANTI-SCAM SHIELD</span>
-        <h2 class="idr-title">🇮🇩 RUPIAH STABLECOIN<br>ON-CHAIN VERIFIER</h2>
+        <span class="idr-badge">⚠ Q1 2027 ALERT • SOLANA COPYCAT SHIELD</span>
+        <h2 class="idr-title">🇮🇩 RUPIAH / IDRP<br>SOLANA COPYCAT VERIFIER</h2>
         <p class="idr-subtitle">
-          Indonesia's regulated IDR stablecoin narrative is heating up. <strong>Fake copycat tokens spike within hours.</strong> Verify any contract address before you trade.
+          Indonesia's digital Rupiah &amp; <strong>IDRP stablecoin</strong> narrative draws copycats. <strong>This verifier is Solana-only</strong>—official IDRP contracts run on Kaia, Ethereum, Polygon, BNB Smart Chain, and Tron.
         </p>
       </div>
 
@@ -992,7 +1062,7 @@
           type="text"
           id="idrCaInput"
           class="idr-input"
-          placeholder="Paste token Contract Address (CA)..."
+          placeholder="Paste Solana CA (Base58) or test 0x... / T... chain guard..."
         />
         <button type="button" class="idr-btn-scan" onclick="runIdrShieldScan()">
           ⚡ RUN QUANTUM IDR CHECK
@@ -1006,7 +1076,7 @@
       </a>
 
       <div class="idr-disclaimer">
-        [SYSTEM NOTICE]: $SAIH is an independent Web3 security &amp; community tool — NOT affiliated with Bank Indonesia, OJK, or any government entity. Always verify official announcements.
+        [SYSTEM NOTICE]: $SAIH is an independent Web3 security &amp; community tool for Solana checks — NOT affiliated with Bank Indonesia, OJK, or official IDRP issuers. Always verify official contract addresses directly on each chain's explorer.
       </div>
     </section>
 
@@ -1014,12 +1084,12 @@
     <section id="saih-scanner-v21" class="section-box">
       <div class="section-title">
         <span>🛡️ QUANTUM 2032 VISUAL SCANNER</span>
-        <span class="ver-pill">v2.1 HYBRID</span>
+        <span class="ver-pill">v2.1 SOLANA ONLY</span>
       </div>
 
       <div class="q-scan-header">
         <div class="q-search-box">
-          <input type="text" id="saihCaInput" placeholder="Paste Solana Token CA (Contract Address)..." autocomplete="off" />
+          <input type="text" id="saihCaInput" placeholder="Paste Solana Token CA (Base58)..." autocomplete="off" />
           <button type="button" onclick="runSaihVisualScan()">SCAN</button>
         </div>
       </div>
@@ -1027,7 +1097,7 @@
       <div class="q-token-bar">
         <div>
           <h3 class="q-token-name" id="qTokenName">$SAIH / SOL</h3>
-          <span class="q-token-sub" id="qTokenStatus">Live DexScreener feed • Forensic v2.1 PRO preview</span>
+          <span class="q-token-sub" id="qTokenStatus">Live DexScreener feed • Solana network only • Forensic v2.1 PRO preview</span>
         </div>
         <div class="q-dex-badges">
           <span class="q-badge active">DEX: LIVE</span>
@@ -1120,7 +1190,7 @@
       </div>
 
       <div class="q-scan-footer">
-        <span>Real-time Market Cap &amp; Chart via DexScreener • Pro forensics unlock in v2.1 API.</span>
+        <span>Real-time Market Cap &amp; Chart via DexScreener (Solana) • Pro forensics unlock in v2.1 API.</span>
         <a id="qSolscanLink" href="https://solscan.io/" target="_blank" rel="noopener noreferrer">
           VERIFY ON SOLSCAN ↗
         </a>
@@ -1223,6 +1293,55 @@
       if (fb) fb.style.display = "block";
     }
 
+    let atomPaused = false;
+    function toggleAtomMotion() {
+      atomPaused = !atomPaused;
+      const state = atomPaused ? "paused" : "running";
+      document.querySelectorAll(".orbit-purple, .orbit-green, .atom-nucleus").forEach((el) => {
+        el.style.animationPlayState = state;
+      });
+      const btn = document.getElementById("atom-toggle-btn");
+      if (btn) btn.textContent = atomPaused ? "▶ RESUME ATOM" : "⏸ PAUSE ATOM";
+    }
+
+    // ===== MULTI-CHAIN FORMAT DETECTOR (SOLANA-ONLY SCANNER GUARD) =====
+    function detectCaNetwork(rawInput) {
+      const ca = (rawInput || "").trim();
+      if (!ca) {
+        return { network: "empty", supported: false, label: "EMPTY", message: "Please paste a Solana Base58 contract address." };
+      }
+      if (/^0x[a-fA-F0-9]{40}$/.test(ca)) {
+        return {
+          network: "evm",
+          supported: false,
+          label: "EVM / BNB / KAIA / ETH / POLYGON",
+          message: "Non-Solana EVM address detected. This scanner is Solana-only—verify IDRP/EVM contracts on their native explorer (Kaia, BSC, Etherscan, Polygonscan)."
+        };
+      }
+      if (/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(ca)) {
+        return {
+          network: "tron",
+          supported: false,
+          label: "TRON",
+          message: "Tron address detected. This scanner is Solana-only—verify Tron contracts on TronScan."
+        };
+      }
+      if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(ca)) {
+        return {
+          network: "solana",
+          supported: true,
+          label: "SOLANA (BASE58)",
+          message: "Valid Solana Base58 address. Ready for Solana Scanner v2.1 check."
+        };
+      }
+      return {
+        network: "invalid",
+        supported: false,
+        label: "INVALID",
+        message: "Unrecognized contract format. Use a valid Solana Base58 mint address (32–44 chars)."
+      };
+    }
+
     // ===== IDR SHIELD SCANNER =====
     function runIdrShieldScan() {
       const input = (document.getElementById("idrCaInput").value || "").trim();
@@ -1230,25 +1349,28 @@
       if (!resultBox) return;
       resultBox.style.display = "block";
 
-      if (!input || input.length < 20) {
-        resultBox.style.borderLeftColor = "#ff2e63";
+      const info = detectCaNetwork(input);
+      if (!info.supported) {
+        resultBox.style.borderLeftColor = "#ffcc00";
         resultBox.innerHTML =
-          '<strong style="color:#ff2e63;">[ERROR]</strong> Please paste a valid Solana or EVM contract address to scan.';
+          '<strong style="color:#ffcc00;">[' + escapeHtml(info.label) + ' — OUTSIDE SOLANA SCANNER]</strong><br>' +
+          escapeHtml(info.message) + '<br>' +
+          '<span style="color:#8ab8b0;">Official IDRP reference chains: Kaia, Ethereum, Polygon, BNB Smart Chain, Tron.</span>';
         return;
       }
 
       resultBox.style.borderLeftColor = "#00d2ff";
       resultBox.innerHTML =
-        '<span style="color:#00d2ff;">[QUANTUM 2032] Scanning liquidity &amp; impersonation markers...</span>';
+        '<span style="color:#00d2ff;">[QUANTUM 2032] Scanning Solana liquidity &amp; impersonation markers...</span>';
 
       setTimeout(() => {
         resultBox.style.borderLeftColor = "#00ffaa";
         resultBox.innerHTML =
-          '<strong style="color:#00ffaa;">[SCAN INITIATED]</strong><br>' +
+          '<strong style="color:#00ffaa;">[SOLANA COPYCAT SCAN INITIATED]</strong><br>' +
           'Target CA: <span style="color:#00d2ff; word-break:break-all;">' + escapeHtml(input) + '</span><br>' +
           '• Status: <strong>Check Mint/Freeze Authority &amp; LP Lock</strong><br>' +
-          '• Warning: No public CBDC retail token exists on DEXs. Only trust OJK-sandboxed / verified issuers.<br>' +
-          '<span style="color:#ffcc00;">Tip: Run <code>rugcheck ' + escapeHtml(input) + '</code> in Terminal V2.0 above for full breakdown.</span>';
+          '• Notice: Official IDRP is NOT native to Solana. Treat Solana IDR/IDRP tickers as unverified copycats unless proven otherwise.<br>' +
+          '<span style="color:#ffcc00;">Tip: Run <code>rugcheck ' + escapeHtml(input) + '</code> in Terminal v2.0 above for full breakdown.</span>';
       }, 700);
     }
 
@@ -1349,7 +1471,7 @@
           if (mcapEl) mcapEl.textContent = pair.fdv ? "$" + Number(pair.fdv).toLocaleString("en-US") : "Curve";
           if (liqEl) liqEl.textContent = pair.liquidity && pair.liquidity.usd ? "$" + Number(pair.liquidity.usd).toLocaleString("en-US") : "Active";
           if (volEl) volEl.textContent = pair.volume && pair.volume.h24 ? "$" + Number(pair.volume.h24).toLocaleString("en-US") : "$0";
-          if (statusEl) statusEl.textContent = "Live DexScreener feed • Forensic v2.1 PRO preview";
+          if (statusEl) statusEl.textContent = "Live DexScreener feed • Solana network only • Forensic v2.1 PRO preview";
         } else {
           if (mcapEl) mcapEl.textContent = "Curve";
           if (liqEl) liqEl.textContent = "Bonding";
@@ -1367,8 +1489,9 @@
 
     function runSaihVisualScan() {
       const ca = (document.getElementById("saihCaInput").value || "").trim();
-      if (!isValidSolanaAddress(ca)) {
-        document.getElementById("qTokenStatus").textContent = "Invalid Solana Contract Address (32–44 Base58 chars).";
+      const info = detectCaNetwork(ca);
+      if (!info.supported) {
+        document.getElementById("qTokenStatus").textContent = info.message;
         return;
       }
       loadScannerData(ca);
@@ -1526,8 +1649,9 @@
 
     function scanAddress(rawAddr) {
       const addr = (rawAddr || "").trim();
-      if (!isValidSolanaAddress(addr)) {
-        appendLine("✖ Invalid Solana address format: " + escapeHtml(addr) + " (must be 32–44 Base58 chars).", "cmd-warn");
+      const info = detectCaNetwork(addr);
+      if (!info.supported) {
+        appendLine("✖ [" + escapeHtml(info.label) + "] " + escapeHtml(info.message), "cmd-warn");
         return;
       }
 
@@ -1564,8 +1688,9 @@
 
     function checkRugPull(rawAddr) {
       const addr = (rawAddr || CA_ADDRESS).trim();
-      if (!isValidSolanaAddress(addr)) {
-        appendLine("✖ Invalid Solana CA for rug check: " + escapeHtml(addr), "cmd-warn");
+      const info = detectCaNetwork(addr);
+      if (!info.supported) {
+        appendLine("✖ [" + escapeHtml(info.label) + "] " + escapeHtml(info.message), "cmd-warn");
         return;
       }
 
@@ -1596,6 +1721,12 @@
     }
 
     const COMMANDS = {
+      network: [
+        "🌐 <strong>SCANNER SCOPE:</strong> SOLANA NETWORK ONLY (non-Solana addresses such as 0x... or T... are blocked from false checks)."
+      ],
+      "idrp-info": [
+        "ℹ️ <strong>IDRP REFERENCE CHAINS:</strong> Kaia (primary), Ethereum, Polygon, BNB Smart Chain, and Tron — NOT native to Solana."
+      ],
       stake: [
         "🔒 <strong>NON-CUSTODIAL STAKING VAULT:</strong> LOCKED until 100% Pump.fun graduation.",
         "• Planned Protocols: Streamflow Finance / StakePoint (PDA-secured, zero team backdoors).",
@@ -1662,7 +1793,7 @@
       }
 
       if (cmd === "idrcheck" || cmd === "rupiah") {
-        appendLine("✓ Opening Quantum IDR Shield (Rupiah Stablecoin Anti-Scam Verifier)...", "cmd-success");
+        appendLine("✓ Opening Quantum IDR Shield (Solana Copycat Verifier)...", "cmd-success");
         const idrSec = document.getElementById("idr-shield");
         if (idrSec) idrSec.scrollIntoView({ behavior: "smooth" });
         return;
@@ -1671,12 +1802,13 @@
       if (cmd === "help") {
         [
           "Available Quantum 2032 Commands:",
-          "• <strong>idrcheck</strong> / <strong>rupiah</strong> — Jump to Rupiah Stablecoin Anti-Scam Shield",
+          "• <strong>idrcheck</strong> / <strong>rupiah</strong> — Jump to Solana Copycat IDR Shield",
           "• <strong>rug</strong> / <strong>rugcheck</strong> [address] — Rug pull heuristic check &amp; audit links",
           "• <strong>scan</strong> &lt;address&gt; — Scan any Solana Base58 address (syncs Visual Scanner v2.1)",
           "• <strong>wallet</strong> / <strong>sol</strong> &lt;address&gt; — Inspect Solana account on Solscan/Explorer",
           "• <strong>stats</strong> / <strong>price</strong> — Fetch $SAIH stats via DexScreener",
           "• <strong>stake</strong> / <strong>roadmap</strong> — Post-graduation vault status &amp; Quantum 2032 phases",
+          "• <strong>network</strong> / <strong>idrp-info</strong> — Scanner network scope &amp; IDRP reference chains",
           "• <strong>rpc</strong> — Check Solana RPC health status",
           "• <strong>game</strong> / <strong>vote</strong> / <strong>socials</strong> / <strong>ca</strong> / <strong>tokenomics</strong> / <strong>breach</strong> / <strong>clear</strong>"
         ].forEach((line) => appendLine(line));
@@ -1712,7 +1844,7 @@
         return;
       }
 
-      if (isValidSolanaAddress(trimmed)) {
+      if (/^(0x[a-fA-F0-9]{40}|T[1-9A-HJ-NP-Za-km-z]{33})$/.test(trimmed) || isValidSolanaAddress(trimmed)) {
         scanAddress(trimmed);
         return;
       }
